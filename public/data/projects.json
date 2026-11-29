@@ -6275,14 +6275,43 @@
     },
     {
      "type": "strip",
-     "title": "Uma cidade por post",
+     "title": "Programação no feed",
      "images": [
-      "img/cases/conahist/cidade-montes-claros.jpg",
-      "img/cases/conahist/cidade-sao-francisco.jpg",
-      "img/cases/conahist/cidade-janauba.jpg",
-      "img/cases/conahist/feed-submissoes.jpg",
-      "img/cases/conahist/feed-quanto-custa.jpg",
-      "img/cases/conahist/feed-minicursos.jpg"
+      "img/cases/conahist/programacao/conf-abertura.webp",
+      "img/cases/conahist/programacao/mesa-1.webp",
+      "img/cases/conahist/programacao/mesa-2.webp",
+      "img/cases/conahist/programacao/conferencia-25.webp",
+      "img/cases/conahist/programacao/mesa-3-encerramento.webp",
+      "img/cases/conahist/programacao/encontro-egressos.webp",
+      "img/cases/conahist/programacao/acesse-caderno.webp",
+      "img/cases/conahist/programacao/minicursos-prorrogados.webp",
+      "img/cases/conahist/programacao/minicursos-24.webp",
+      "img/cases/conahist/programacao/minicursos-25.webp",
+      "img/cases/conahist/programacao/minicursos-26.webp",
+      "img/cases/conahist/programacao/minicursos-participe.webp",
+      "img/cases/conahist/programacao/ultimo-dia.webp"
+     ]
+    },
+    {
+     "type": "split",
+     "eyebrow": "Caderno de Programação",
+     "title": "49 páginas para se achar em três campi",
+     "text": [
+      "Programação dia a dia, os 11 Simpósios Temáticos com coordenação e salas, as ementas dos 16 minicursos e os links de acesso aos online, num caderno diagramado na identidade do congresso e com sumário clicável."
+     ],
+     "image": "img/cases/conahist/programacao/caderno-capa.webp",
+     "link": {
+      "href": "/docs/caderno-programacao-xiv-conahist.pdf",
+      "label": "Abrir o caderno (PDF)"
+     }
+    },
+    {
+     "type": "strip",
+     "title": "Stories da reta final",
+     "images": [
+      "img/cases/conahist/programacao/story-minicurso-1.webp",
+      "img/cases/conahist/programacao/story-amanha-ultimo-dia.webp",
+      "img/cases/conahist/programacao/story-ultimo-dia.webp"
      ]
     },
     {
