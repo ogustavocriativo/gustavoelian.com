@@ -4226,6 +4226,431 @@
    "coverVideo": "video/guaicui/capa.mp4"
   },
   {
+   "id": "driftkids",
+   "case": true,
+   "featured": true,
+   "title": "DriftKids",
+   "kind": "Marca, app web e painel de gestão",
+   "client": "DriftKids · Balneário Camboriú, SC",
+   "year": "2026",
+   "fronts": [
+    "branding",
+    "web"
+   ],
+   "summary": "Marca e sistema de aluguel de triciclos elétricos de drift para crianças: o pai lê o QR do totem, escolhe, paga no Pix e acompanha a corrida pelo celular, sem baixar app. O dono controla frota, pontos, preços e caixa num painel ao vivo.",
+   "cover": "img/cases/driftkids/og.jpg",
+   "coverPoster": "img/cases/driftkids/og.jpg",
+   "theme": {
+    "bg": "#FFFFFF",
+    "ink": "#0B0B0F",
+    "soft": "#5B5E6B",
+    "panel": "#0B0B0F",
+    "onPanel": "#FFFFFF",
+    "accent": "#F2F55A",
+    "accentInk": "#0B0B0F",
+    "chip": "#F2F55A"
+   },
+   "sections": [
+    {
+     "type": "dkHero",
+     "eyebrow": "Marca · App web · Painel do dono",
+     "title": [
+      "Acelere",
+      "a diversão."
+     ],
+     "lead": "Marca e sistema completo para alugar triciclos elétricos de drift em praças e orlas: o pai aponta a câmera para o QR do totem e, em menos de dois minutos, a criança está na pista.",
+     "chips": [
+      "Identidade visual",
+      "App do pai",
+      "Painel do dono",
+      "Pix e cartão",
+      "Cidade-teste: Balneário Camboriú"
+     ],
+     "screens": [
+      "01-inicio",
+      "03-triciclo",
+      "04-tempo",
+      "07-pagamento",
+      "10-corrida",
+      "14-fim"
+     ],
+     "labels": [
+      "Leu o QR do totem",
+      "Escolheu o triciclo",
+      "15 min, o mais pedido",
+      "Pagou no Pix",
+      "Corrida ao vivo",
+      "Cupom para voltar"
+     ]
+    },
+    {
+     "type": "dkMarquee",
+     "items": [
+      "QR no totem",
+      "Pix na hora",
+      "Sem baixar app",
+      "Alerta no fim do tempo",
+      "Painel ao vivo",
+      "Termo assinado com o dedo",
+      "LGPD",
+      "Cupons de recompra"
+     ]
+    },
+    {
+     "type": "dkContext",
+     "eyebrow": "O desafio",
+     "title": "Fila, cronômetro no papel e maquininha não escalam.",
+     "text": [
+      "A DriftKids aluga triciclos elétricos de drift para crianças em pontos de grande circulação. O negócio precisava abrir novas cidades sem multiplicar a equipe: cobrar sem fila, controlar o tempo de cada corrida com precisão e saber, em tempo real, o que cada triciclo está rendendo.",
+      "Desenhei a marca e o produto juntos, para que a experiência do pai e a operação do dono falassem a mesma língua visual."
+     ],
+     "stats": [
+      {
+       "n": "0",
+       "l": "apps para baixar: tudo abre pelo QR"
+      },
+      {
+       "n": "7",
+       "l": "passos do totem até a pista"
+      },
+      {
+       "n": "9",
+       "l": "telas de gestão no painel do dono"
+      },
+      {
+       "n": "2 min",
+       "l": "antes do fim, o pai é avisado"
+      }
+     ],
+     "compare": [
+      {
+       "k": "Antes",
+       "items": [
+        "Fila para pagar na maquininha",
+        "Tempo anotado no papel ou no celular do monitor",
+        "Sem cadastro: cada pai é um desconhecido",
+        "Caixa conferido só no fim do dia"
+       ]
+      },
+      {
+       "k": "Com a DriftKids",
+       "items": [
+        "O pai escolhe, assina o termo e paga no Pix pelo próprio celular",
+        "Cronômetro ao vivo, com aviso por som, vibração e WhatsApp",
+        "Cadastro com LGPD: quem volta é reconhecido e ganha cupom",
+        "Faturamento, ticket médio e triciclos em uso no painel, na hora"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "dkJourney",
+     "eyebrow": "Jornada do pai",
+     "title": "Do QR à pista, uma tela de cada vez.",
+     "text": "Cada etapa tem uma cor da marca e só uma decisão. A barra de progresso no topo mostra quanto falta.",
+     "steps": [
+      {
+       "img": "01-inicio",
+       "c": "#3DD5F7",
+       "t": "Leu o QR do totem",
+       "d": "O link já abre no ponto certo da praça. Quem já alugou é recebido pelo nome.",
+       "tags": [
+        "Sem baixar app"
+       ]
+      },
+      {
+       "img": "03-triciclo",
+       "c": "#4DF59B",
+       "t": "Escolhe o triciclo",
+       "d": "Cada modelo mostra foto, classificação indicativa por idade, peso máximo e quantos estão livres agora.",
+       "tags": [
+        "6+ até 12 anos",
+        "até 60 kg"
+       ]
+      },
+      {
+       "img": "04-tempo",
+       "c": "#F2F55A",
+       "t": "Escolhe o tempo",
+       "d": "Pacotes de 10 a 30 minutos, com o mais pedido em destaque e o valor por minuto à vista.",
+       "tags": [
+        "mais pedido"
+       ]
+      },
+      {
+       "img": "05-cadastro",
+       "c": "#C9C2FF",
+       "t": "Cadastro rápido, uma vez só",
+       "d": "Responsável, WhatsApp, CPF e a criança. Aceite da LGPD obrigatório e ofertas opcionais, separados.",
+       "tags": [
+        "LGPD",
+        "opt-in"
+       ]
+      },
+      {
+       "img": "06-termo",
+       "c": "#FFFFFF",
+       "t": "Assina o termo com o dedo",
+       "d": "Termo de responsabilidade com a classificação do modelo, assinatura na tela e data registrada."
+      },
+      {
+       "img": "07-pagamento",
+       "c": "#3DD5F7",
+       "t": "Paga no Pix ou no cartão",
+       "d": "Checkout da InfinitePay com cupom: PRIMEIRA dá 15% na primeira corrida.",
+       "tags": [
+        "Pix",
+        "Cartão até 12x"
+       ]
+      },
+      {
+       "img": "10-corrida",
+       "c": "#4DF59B",
+       "t": "Acompanha a corrida",
+       "d": "Cronômetro grande, localização do triciclo e botão para pedir mais tempo sem sair da pista."
+      },
+      {
+       "img": "11-aviso",
+       "c": "#F2F55A",
+       "t": "É avisado antes do fim",
+       "d": "Faltando 2 minutos: som, vibração, notificação e mensagem no WhatsApp. A tela fica sempre acesa."
+      },
+      {
+       "img": "12-tempo-extra",
+       "c": "#F2F55A",
+       "t": "Mais tempo em um toque",
+       "d": "+5, +10 ou +15 minutos no mesmo triciclo, pagos na hora."
+      },
+      {
+       "img": "14-fim",
+       "c": "#F9B8E3",
+       "t": "Volta com cupom",
+       "d": "Resumo da corrida, comprovante no WhatsApp, avaliação e o cupom VOLTA10 para a próxima vez."
+      }
+     ]
+    },
+    {
+     "type": "dkDemo",
+     "eyebrow": "Teste de verdade",
+     "title": "Faça uma locação e veja chegar no painel.",
+     "text": "Este é o protótipo funcionando, não um vídeo. O celular e o painel estão ligados: o que você faz de um lado aparece do outro.",
+     "how": [
+      "No celular, toque em “Quero alugar” e siga até o pagamento (é simulado).",
+      "Toque em “Triciclo na pista” e use o modo simulação para ver o aviso do fim do tempo.",
+      "No painel, abra “Ao vivo”: a sua corrida aparece com cronômetro, pai e criança."
+     ],
+     "note": "Demonstração com dados fictícios. Nada é cobrado e nada sai do seu navegador; “Recomeçar” apaga tudo."
+    },
+    {
+     "type": "dkBrand",
+     "eyebrow": "Marca",
+     "title": "Bandeira quadriculada, drift e uma pílula amarela.",
+     "text": "O símbolo junta o piloto em derrapagem à bandeira de chegada que se desfaz em pixels, como poeira de pista. O “kids” vive dentro de uma pílula amarela: o mesmo formato dos botões e etiquetas do app.",
+     "palette": [
+      {
+       "name": "Ciano",
+       "hex": "#3DD5F7",
+       "role": "60% · fundo e home"
+      },
+      {
+       "name": "Rosa",
+       "hex": "#F9B8E3",
+       "role": "apoio · locais e fim"
+      },
+      {
+       "name": "Verde",
+       "hex": "#4DF59B",
+       "role": "apoio · corrida"
+      },
+      {
+       "name": "Amarelo",
+       "hex": "#F2F55A",
+       "role": "10% · ação e destaque"
+      },
+      {
+       "name": "Lilás",
+       "hex": "#C9C2FF",
+       "role": "apoio · cadastro"
+      },
+      {
+       "name": "Tinta",
+       "hex": "#0B0B0F",
+       "role": "30% · texto e contornos",
+       "light": true
+      }
+     ],
+     "paletteNote": "Regra 60-30-10: fundos chapados vibrantes, tinta preta na estrutura e amarelo só no que pede ação. Cada etapa do app tem a sua cor.",
+     "scale": [
+      {
+       "k": "Display",
+       "px": 44,
+       "t": "Acelere a diversão."
+      },
+      {
+       "k": "H1",
+       "px": 32,
+       "t": "Pagamento confirmado!"
+      },
+      {
+       "k": "H2",
+       "px": 24,
+       "t": "Quanto tempo de pista?"
+      },
+      {
+       "k": "Corpo",
+       "px": 16,
+       "t": "Escolha o local, o triciclo e o tempo."
+      }
+     ],
+     "icons": [
+      "estrela",
+      "coracao",
+      "eletrico",
+      "bandeira",
+      "tempo",
+      "local",
+      "alerta",
+      "capacete",
+      "pix",
+      "presente",
+      "largada",
+      "confirmado"
+     ],
+     "iconsNote": "Ícones desenhados em grade 8×8, com sombra deslocada: o mesmo pixel da marca, em tamanho de botão."
+    },
+    {
+     "type": "dkPanel",
+     "eyebrow": "Painel do dono",
+     "title": "A operação inteira, ao vivo.",
+     "text": "O dono acompanha cada triciclo, libera e encerra corridas, abre cidades e pontos, ajusta preços e cupons e exporta a base de clientes com opt-in.",
+     "tabs": [
+      {
+       "img": "painel",
+       "ic": "painel",
+       "t": "Visão geral",
+       "d": "Faturamento, locações, ticket médio e triciclos em uso, por período e por ponto."
+      },
+      {
+       "img": "monitor",
+       "ic": "ao-vivo",
+       "t": "Ao vivo",
+       "d": "Cartão por triciclo com cronômetro, bateria, pai e criança. No fim do tempo: alarme, cartão piscando e LED do triciclo."
+      },
+      {
+       "img": "frota",
+       "ic": "triciclo",
+       "t": "Triciclos & modelos",
+       "d": "Modelos com classificação indicativa e cada triciclo com ponto, status, bateria e rastreador."
+      },
+      {
+       "img": "locais",
+       "ic": "pontos",
+       "t": "Cidades & pontos",
+       "d": "Expansão por cidade, com horários de cada ponto e o QR do totem pronto para imprimir."
+      },
+      {
+       "img": "precos",
+       "ic": "precos",
+       "t": "Tempos & preços",
+       "d": "Pacotes, preço por minuto, tempo extra e com quantos minutos o pai é avisado."
+      },
+      {
+       "img": "cupons",
+       "ic": "cupons",
+       "t": "Cupons",
+       "d": "PRIMEIRA para aquisição, VOLTA10 para recompra, com regra, validade e limite de usos."
+      },
+      {
+       "img": "clientes",
+       "ic": "clientes",
+       "t": "Clientes",
+       "d": "Base com aceite da LGPD e de ofertas registrado, corridas por pai e exportação em CSV."
+      },
+      {
+       "img": "financeiro",
+       "ic": "financeiro",
+       "t": "Financeiro",
+       "d": "Cada locação com valor bruto, desconto, forma de pagamento, termo assinado e status."
+      },
+      {
+       "img": "config",
+       "ic": "config",
+       "t": "Configurações",
+       "d": "Checkout InfinitePay, webhook de pagamento, link base do totem e texto do termo de responsabilidade."
+      }
+     ]
+    },
+    {
+     "type": "dkFeatures",
+     "eyebrow": "O que foi entregue",
+     "title": "Pensado para a praça, não para a mesa.",
+     "items": [
+      {
+       "ic": "idade",
+       "t": "Classificação indicativa",
+       "d": "Idade e peso por modelo, conferidos no cadastro e no termo."
+      },
+      {
+       "ic": "confirmado",
+       "t": "Termo assinado na tela",
+       "d": "Assinatura com o dedo, nome e data guardados junto da locação."
+      },
+      {
+       "ic": "clientes",
+       "t": "LGPD de verdade",
+       "d": "Aceite obrigatório separado do opt-in de ofertas, com data de cada um."
+      },
+      {
+       "ic": "ola",
+       "t": "Reconhece quem volta",
+       "d": "O pai que volta só confirma a criança do dia e segue."
+      },
+      {
+       "ic": "pix",
+       "t": "Pix e cartão",
+       "d": "Checkout InfinitePay com confirmação automática do pagamento."
+      },
+      {
+       "ic": "alerta",
+       "t": "Aviso antes do fim",
+       "d": "Som, vibração, notificação e WhatsApp, com a tela sempre acesa."
+      },
+      {
+       "ic": "local",
+       "t": "GPS e LED no triciclo",
+       "d": "Rastreamento no mapa e LED que acende quando o tempo acaba (módulo IoT)."
+      },
+      {
+       "ic": "presente",
+       "t": "Cupons que trazem de volta",
+       "d": "Desconto na primeira vez e cupom de recompra no fim da corrida."
+      }
+     ]
+    },
+    {
+     "type": "dkCredits",
+     "items": [
+      {
+       "k": "Cliente",
+       "v": "DriftKids"
+      },
+      {
+       "k": "Ano",
+       "v": "2026"
+      },
+      {
+       "k": "Entregas",
+       "v": "Marca, app web do pai, painel do dono, manual de referências"
+      },
+      {
+       "k": "Direção, design e desenvolvimento",
+       "v": "Gustavo Elian"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "fazenda-encantada-loja",
    "title": "Fazenda Encantada",
    "kind": "Identidade visual, embalagens e loja",

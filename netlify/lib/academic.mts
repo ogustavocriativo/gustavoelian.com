@@ -11,7 +11,7 @@ export const ACAD_TYPES = {
   video: "Vídeos e lives",
 } as const;
 export type AcadType = keyof typeof ACAD_TYPES;
-export const LOGOS = ["unimontes", "ppgh", "uerj", "fcs", "ppgcom", "alcar", "senai", "fadenorte"] as const;
+export const LOGOS = ["unimontes", "ppgh", "uerj", "fcs", "ppgcom", "alcar", "senai", "fadenorte", "afyapp"] as const;
 
 const str = (v: any, n: number) => String(v ?? "").trim().slice(0, n);
 const list = (v: any, n: number, m: number) => (Array.isArray(v) ? v : String(v || "").split("\n")).map((x: any) => str(x, m)).filter(Boolean).slice(0, n);
@@ -67,7 +67,7 @@ export const DEFAULT_ACADEMIC = cleanAcademic({
   formacao: [
     { level: "Doutorado em Comunicação", org: "PPGCom · Faculdade de Comunicação Social · UERJ", years: "Aprovado em 2026", note: "Linha Tecnologias de Comunicação e Cultura.", thesis: "O tempo profundo da veridicção: uma anarqueologia entre mídia oitocentista e a dadosfera eleitoral contemporânea", logos: ["uerj", "fcs", "ppgcom"] },
     { level: "Mestrado em História Social", org: "PPGH · Universidade Estadual de Montes Claros", years: "2025–2026", note: "Orientação: Prof. Dr. César Henrique de Queiroz Porto.", thesis: "Performances semióticas na imprensa: signos intencionados pela Gazeta de Notícias na transição do Império à República (1888-1890)", logos: ["unimontes", "ppgh"] },
-    { level: "Comunicação Social · Publicidade e Propaganda", org: "Afya Montes Claros", years: "2020–2023", note: "Orientação: Prof. Dr. Gustavo Souza Santos.", thesis: "Projetos de país e identidade nacional em disputa: uma análise semiótica das eleições presidenciais de 2022", logos: [] },
+    { level: "Comunicação Social · Publicidade e Propaganda", org: "Afya Montes Claros", years: "2020–2023", note: "Orientação: Prof. Dr. Gustavo Souza Santos.", thesis: "Projetos de país e identidade nacional em disputa: uma análise semiótica das eleições presidenciais de 2022", logos: ["afyapp"] },
   ],
   palco: [
     { src: "/img/alcar.jpg", caption: "IX ALCAR Sudeste · ECO/UFRJ, 2026 · A invenção visual da República" },
@@ -83,8 +83,8 @@ export const DEFAULT_ACADEMIC = cleanAcademic({
     { id: "ap-alcar-2026", type: "apresentacao", title: "A invenção visual da República (1889): semiótica e disputas narrativas na Gazeta de Notícias", event: "IX ALCAR Sudeste de História da Mídia · GT História da Mídia Visual · ECO/UFRJ", year: "2026", status: "Inclusão nos anais confirmada", cover: "/img/academico/capas/alcar-sudeste-2026.webp" },
     { id: "ap-tetecult-2026", type: "apresentacao", title: "Das prensas rotativas às tecnologias algorítmicas: veridicção política nas eleições gerais de 1889 e presidenciais de 2022 no Brasil", event: "TETECULT 2026 · VI Congresso Discente do PPGCOM/UERJ · GT 2: Comunicação e Política", date: "24 set. 2026", year: "2026", cover: "/img/academico/capas/tetecult-2026.webp", featured: true },
     { id: "ap-pre-enehisp", type: "apresentacao", title: "A imagem como campo de disputa: experiências de pesquisa em História Política", event: "Pré-ENEHISP · Unimontes", year: "2026", role: "Mediação" },
-    { id: "ap-seminario-2025", type: "apresentacao", title: "Entre o dito e o instituído: mídia, poder simbólico e a invenção da república", event: "VI Seminário Nacional de Pesquisa em História Social · Unimontes", year: "2025", role: "Com S. M. F. Cardoso", slidesUrl: "/docs/slides/snphs-2025.pdf" },
-    { id: "ap-jornada-2025", type: "apresentacao", title: "O sonho da terra prometida: a publicização da identidade nacional por O Cortiço", event: "II Jornada de Estudos em História e Literatura · PUC Minas", year: "2025", cover: "/img/academico/capas/jornada-historia-literatura-2025.webp", slidesUrl: "/docs/slides/jornada-cortico.pdf" },
+    { id: "ap-seminario-2025", type: "apresentacao", title: "Entre o dito e o instituído: mídia, poder simbólico e a invenção da república", event: "VI Seminário Nacional de Pesquisa em História Social · Unimontes", year: "2025", role: "Com S. M. F. Cardoso", slidesUrl: "/docs/slides/snphs-2025.pdf", cover: "/img/academico/capas/seminario-snphs-slide-2025.webp" },
+    { id: "ap-jornada-2025", type: "apresentacao", title: "O sonho da terra prometida: a publicização da identidade nacional por O Cortiço", event: "II Jornada de Estudos em História e Literatura · PUC Minas", year: "2025", cover: "/img/academico/capas/jornada-cortico-slide-2025.webp", slidesUrl: "/docs/slides/jornada-cortico.pdf" },
     { id: "ap-projeto-gazeta-2025", type: "apresentacao", title: "Performances semióticas pela imprensa e no Estado: signos intencionados na Gazeta de Notícias, do Império à República", event: "Disciplina Cultura Visual, Imagens e Mídias · PPGH/Unimontes · Profa. Dra. Andréa Helena Puydinger de Fazio", date: "30 out. 2025", year: "2025", role: "Projeto de dissertação", cover: "/img/academico/capas/projeto-gazeta-2025.webp", slidesUrl: "/docs/slides/projeto-gazeta.pdf" },
     { id: "ap-maquina-memoria-2025", type: "apresentacao", title: "A máquina da memória: o tempo presente entre a história e o jornalismo, de Mateus Henrique de Faria Pereira", event: "Disciplina Espaço, Identidades e Sociabilidades · PPGH/Unimontes", date: "3 out. 2025", year: "2025", role: "Seminário, com Lucas Santos Gomes", cover: "/img/academico/capas/seminario-maquina-memoria-2025.webp", slidesUrl: "/docs/slides/maquina-da-memoria.pdf" },
     { id: "ap-plano-2024", type: "apresentacao", title: "Comunicação & Oportunidades: a arte de se apresentar", event: "Palestra no Colégio Plano · Montes Claros", year: "2024", role: "Palestrante", cover: "/img/academico/capas/palestra-plano-2024.webp", slidesUrl: "/docs/slides/comunicacao-oportunidades.pdf" },

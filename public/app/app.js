@@ -1972,7 +1972,7 @@ async function renderSiteContent() {
    Perfil, formação e produção (projetos, apresentações com slides, minicursos, publicações, docência, vídeos).
    Slides em PDF e capas sobem para /api/academico/upload; links do Google Slides, Canva e YouTube também valem. */
 const ACAD_T = { projeto: "Projetos e eventos", apresentacao: "Apresentações em eventos", minicurso: "Minicursos e oficinas", publicacao: "Publicações", docencia: "Docência e bancas", video: "Vídeos e lives" };
-const ACAD_LOGOS = { unimontes: "Unimontes", ppgh: "PPGH", uerj: "UERJ", fcs: "FCS", ppgcom: "PPGCom", alcar: "Alcar" };
+const ACAD_LOGOS = { unimontes: "Unimontes", ppgh: "PPGH", uerj: "UERJ", fcs: "FCS", ppgcom: "PPGCom", alcar: "Alcar", senai: "SENAI", fadenorte: "FADENORTE", afyapp: "PP Afya" };
 async function renderAcademico() {
   loading("Currículo acadêmico");
   let c;

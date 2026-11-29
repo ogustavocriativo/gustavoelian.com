@@ -448,6 +448,8 @@ window.CaseFX = (() => {
 
     // Demonstração do sistema do II ENEHISP (arquivo próprio: /enehisp-demo.js)
     R.enehispDemo = (s) => (window.EnehispDemo ? window.EnehispDemo(s, h, src) : null);
+    // Case DriftKids (arquivo próprio: /driftkids-case.js)
+    window.DriftCase?.(R, h, src);
 
     R.talkDemo = (s) => {
       const P = s.pedidos || [];
