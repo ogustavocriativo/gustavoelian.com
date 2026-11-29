@@ -200,3 +200,4 @@
 @keyframes gzRule{0%{transform:scaleX(0)}25%,88%{transform:scaleX(1)}100%{transform:scaleX(0);transform-origin:right}}
 @keyframes gzDate{0%,30%{opacity:0;transform:translateY(6px)}40%,85%{opacity:1;transform:none}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.gz-paper,.gz-brasao,.gz-title,.gz-rule,.gz-date{animation:none;clip-path:none;opacity:1;transform:translateX(-50%)}.gz-title,.gz-rule,.gz-date{transform:none}}
+.acv-idlogo{width:24px;height:24px;flex:none;object-fit:contain}
