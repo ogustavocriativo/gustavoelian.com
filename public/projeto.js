@@ -52,7 +52,7 @@ const R = {
             s.titleLogo ? h("h1", { class: "plogo" }, h("img", { src: src(s.titleLogo), alt: title })) : h("h1", {}, acc ? [title.replace(acc, "").trim(), " ", h("em", {}, acc)] : title),
             h("p", { class: "lead" }, s.lead || p.summary),
             s.stats ? h("ul", { class: "pstats" }, ...s.stats.map((x) => h("li", {}, h("b", {}, x.value), h("span", {}, x.label)))) : null,
-            s.chips ? h("div", { class: "chips" }, ...s.chips.map((c) => h("span", { class: "chip" }, c))) : null)),
+            s.chips ? h("div", { class: "chips" }, ...s.chips.map((c) => h("span", { class: "chip" }, c))) : null, s.link ? h("div", { class: "row", style: "margin-top:22px" }, h("a", { class: "btn accent", href: s.link.href, target: "_blank", rel: "noopener" }, s.link.label + " ↗")) : null)),
         s.blockAlt ? h("p", { class: "sr" }, s.blockAlt) : null);
     }
     return h("section", { class: "blk hero on-panel" }, h("div", { class: "blob" }),
@@ -62,7 +62,7 @@ const R = {
           h("span", { class: "eyebrow" }, s.kicker || front?.label),
           h("h1", {}, s.title || p.title),
           h("p", { class: "lead" }, s.lead || p.summary),
-          s.chips ? h("div", { class: "chips" }, ...s.chips.map((c) => h("span", { class: "chip" }, c))) : null),
+          s.chips ? h("div", { class: "chips" }, ...s.chips.map((c) => h("span", { class: "chip" }, c))) : null, s.link ? h("div", { class: "row", style: "margin-top:22px" }, h("a", { class: "btn accent", href: s.link.href, target: "_blank", rel: "noopener" }, s.link.label + " ↗")) : null),
         // bloco único 4:5 (1200 × 1500 px): imagem, PNG transparente, GIF ou vídeo, com recorte e foco definidos no Studio
         h("div", { class: `media hb${s.blockFit === "contain" ? " contain" : ""}` }, (() => {
           const file = s.block || s.image || p.cover, alt = s.blockAlt || `${p.title}: imagem principal`;

@@ -4283,16 +4283,128 @@
      ]
     },
     {
-     "type": "dkMarquee",
-     "items": [
-      "QR no totem",
-      "Pix na hora",
-      "Sem baixar app",
-      "Alerta no fim do tempo",
-      "Painel ao vivo",
-      "Termo assinado com o dedo",
-      "LGPD",
-      "Cupons de recompra"
+     "type": "dkWords",
+     "label": "Como funciona: escolha, pague, corra e volte",
+     "scenes": [
+      {
+       "bg": "#3DD5F7",
+       "word": "Escolha",
+       "sub": "Ponto, triciclo e tempo de pista pelo celular, a partir do QR do totem.",
+       "items": [
+        {
+         "img": "03-triciclo",
+         "x": 12,
+         "y": 28,
+         "w": 13,
+         "r": -6
+        },
+        {
+         "img": "04-tempo",
+         "x": 88,
+         "y": 26,
+         "w": 13,
+         "r": 7
+        },
+        {
+         "ic": "local",
+         "x": 20,
+         "y": 80,
+         "b": "#F2F55A",
+         "r": -8
+        },
+        {
+         "t": "6+ até 12 anos",
+         "x": 80,
+         "y": 82,
+         "r": 4
+        }
+       ]
+      },
+      {
+       "bg": "#F9B8E3",
+       "word": "Pague",
+       "sub": "Pix na hora ou cartão, com cupom e confirmação automática.",
+       "items": [
+        {
+         "img": "07-pagamento",
+         "x": 86,
+         "y": 30,
+         "w": 13,
+         "r": 6
+        },
+        {
+         "ic": "pix",
+         "x": 14,
+         "y": 26,
+         "b": "#3DD5F7",
+         "r": -8
+        },
+        {
+         "t": "Pix na hora",
+         "dark": true,
+         "x": 20,
+         "y": 80,
+         "r": -4
+        },
+        {
+         "t": "PRIMEIRA −15%",
+         "x": 78,
+         "y": 82,
+         "r": 3
+        }
+       ]
+      },
+      {
+       "bg": "#4DF59B",
+       "word": "Corra",
+       "sub": "Cronômetro ao vivo e aviso antes do fim: som, vibração e WhatsApp.",
+       "orbit": [
+        "tempo",
+        "alerta",
+        "local",
+        "largada",
+        "capacete",
+        "estrela",
+        "coracao",
+        "eletrico",
+        "bandeira",
+        "confirmado"
+       ]
+      },
+      {
+       "bg": "#F2F55A",
+       "logo": true,
+       "sub": "E volte: cupom de recompra no fim de cada corrida.",
+       "items": [
+        {
+         "ic": "estrela",
+         "x": 14,
+         "y": 24,
+         "r": -10
+        },
+        {
+         "ic": "coracao",
+         "x": 86,
+         "y": 22,
+         "b": "#F9B8E3",
+         "r": 8
+        },
+        {
+         "ic": "presente",
+         "x": 16,
+         "y": 78,
+         "b": "#C9C2FF",
+         "r": 6
+        },
+        {
+         "t": "VOLTA10",
+         "dark": true,
+         "x": 82,
+         "y": 80,
+         "r": -4
+        }
+       ]
+      }
      ]
     },
     {
@@ -4578,6 +4690,20 @@
        "d": "Checkout InfinitePay, webhook de pagamento, link base do totem e texto do termo de responsabilidade."
       }
      ]
+    },
+    {
+     "type": "dkList",
+     "fixed": "drift",
+     "words": [
+      "pix",
+      "tempo",
+      "alerta",
+      "cupom",
+      "pista",
+      "LGPD",
+      "kids"
+     ],
+     "note": "Cada palavra é uma função que o pai usa sem perceber."
     },
     {
      "type": "dkFeatures",
@@ -6019,7 +6145,11 @@
      ],
      "block": "video/enehisp/hero-live.mp4",
      "blockAlt": "Vinheta animada da live de abertura do II ENEHISP",
-     "blockPoster": "img/cases/enehisp/hero-live.jpg"
+     "blockPoster": "img/cases/enehisp/hero-live.jpg",
+     "link": {
+      "href": "https://enehisp.org",
+      "label": "Acessar o site do evento"
+     }
     },
     {
      "type": "split",

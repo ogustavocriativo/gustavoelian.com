@@ -160,6 +160,55 @@ window.DriftCase = (R, h, src) => {
     rv(head(s)),
     h("div", { class: "drk-fg" }, ...s.items.map((it, i) => rv(h("article", { class: `drk-fc c${i % 5}` }, ico(it.ic, "big"), h("h3", {}, it.t), h("p", {}, it.d)), i % 4)))));
 
+
+  /* ---------- cenas de palavra (referência: Discover / Own / Share): a rolagem troca palavra, cor e objetos ---------- */
+  R.dkWords = (s) => {
+    const scenes = s.scenes.map((sc, i) => {
+      const items = (sc.items || []).map((it, j) => {
+        const st = `left:${it.x}%;top:${it.y}%;--r:${it.r || 0}deg;--d:${j * 70}ms`;
+        if (it.img) return h("figure", { class: "drk-w-card", style: `${st};--w:${it.w || 16}%;width:${it.w || 16}%` }, h("img", { src: src(`${IMG}telas/${it.img}.webp`), alt: "", loading: "lazy", decoding: "async" }));
+        if (it.ic) return h("span", { class: "drk-w-tile", style: `${st};background:${it.b || "#fff"}` }, ico(it.ic, "big"));
+        return h("span", { class: `drk-w-pill${it.dark ? " dark" : ""}`, style: st }, it.t);
+      });
+      const orbit = sc.orbit ? h("div", { class: "drk-orbit", "aria-hidden": "true" }, ...sc.orbit.map((n, j) => h("span", { class: "drk-w-tile o", style: `--a:${(j / sc.orbit.length) * 360}deg;background:${["#fff", "#F2F55A", "#F9B8E3", "#C9C2FF", "#3DD5F7"][j % 5]}` }, ico(n, "big")))) : null;
+      return h("div", { class: "drk-scene", style: `--bg:${sc.bg}`, "data-i": String(i) },
+        sc.logo ? h("img", { class: "drk-w-logo", src: src(`${IMG}marca-cor.png`), alt: "DriftKids" }) : h("h2", { class: "drk-word" }, sc.word),
+        sc.sub ? h("p", { class: "drk-w-sub" }, sc.sub) : null, orbit, ...items);
+    });
+    const dots = h("div", { class: "drk-w-dots", "aria-hidden": "true" }, ...s.scenes.map(() => h("i")));
+    const stage = h("div", { class: "drk-w-stage" }, ...scenes, dots);
+    const sec = h("section", { class: "drk drk-words", style: `--n:${s.scenes.length}`, "aria-label": s.label || "Como funciona" }, stage);
+    let cur = -1;
+    const set = (i) => { if (i === cur) return; cur = i; scenes.forEach((x, k) => x.classList.toggle("on", k === i)); [...dots.children].forEach((d, k) => d.classList.toggle("on", k === i)); stage.style.background = s.scenes[i].bg; };
+    set(0);
+    if (RM) { sec.classList.add("rm"); return sec; }
+    const onScroll = () => { const r = sec.getBoundingClientRect(); const total = r.height - innerHeight; const p = Math.min(Math.max(-r.top / Math.max(total, 1), 0), 0.9999); set(Math.floor(p * s.scenes.length)); };
+    addEventListener("scroll", onScroll, { passive: true }); requestAnimationFrame(onScroll);
+    return sec;
+  };
+
+  /* ---------- lista cinética (referência: tags + entry/trades/hype) ---------- */
+  R.dkList = (s) => {
+    const words = s.words.concat(s.words.slice(0, 3));
+    const col = h("div", { class: "drk-kl-col" }, ...words.map((w) => h("span", {}, w)));
+    const sec = h("section", { class: "blk drk drk-kl", "aria-label": `${s.fixed}: ${s.words.join(", ")}` },
+      h("div", { class: "drk-kl-in", "aria-hidden": "true" }, h("b", { class: "drk-kl-fix" }, s.fixed), h("div", { class: "drk-kl-win" }, col)),
+      s.note ? h("p", { class: "drk-kl-note" }, s.note) : null);
+    if (!RM) { let i = 0, iv = 0; const n = s.words.length;
+      const step = () => { if (document.hidden) return; i++; col.style.transition = "transform .7s cubic-bezier(.7,0,.2,1)"; col.style.transform = `translateY(calc(${-i} * var(--lh)))`; if (i === n) setTimeout(() => { col.style.transition = "none"; i = 0; col.style.transform = "translateY(0)"; }, 760); };
+      whenVisible(sec, () => { clearInterval(iv); iv = setInterval(step, 1300); }, () => clearInterval(iv)); }
+    return sec;
+  };
+
+  /* ---------- fluxo de telas em perspectiva (referência: cartões em diagonal) ---------- */
+  R.dkFlow = (s) => {
+    const row = (list, k) => { const set = () => list.map((f) => h("figure", { class: "drk-fl-c" }, h("img", { src: src(f.startsWith("painel/") ? `${IMG}${f}.webp` : `${IMG}telas/${f}.webp`), alt: "", loading: "lazy", decoding: "async" })));
+      return h("div", { class: `drk-fl-row r${k}` }, h("div", { class: "drk-fl-run" }, ...set(), ...set())); };
+    return h("section", { class: "blk drk drk-flow", "aria-label": s.title || "Telas do app e do painel" },
+      h("div", { class: "wrap" }, rv(head(s))),
+      h("div", { class: "drk-fl-stage", "aria-hidden": "true" }, ...s.rows.map(row)));
+  };
+
   /* ---------- ficha ---------- */
   R.dkCredits = (s) => h("section", { class: "blk drk drk-cred" }, h("div", { class: "wrap" },
     h("dl", {}, ...s.items.flatMap((x) => [h("dt", {}, x.k), h("dd", {}, x.v)])),
