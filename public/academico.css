@@ -9,7 +9,7 @@
 .acv-card{position:relative;overflow:hidden;border-radius:var(--r-lg);background:var(--card);padding:28px 24px 22px;text-align:center}
 .acv-skel{height:560px;opacity:.6}
 .acv-av{position:relative;width:176px;aspect-ratio:1;margin:0 auto 18px;border-radius:50%;overflow:hidden;isolation:isolate}
-.acv-av img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;object-position:50% 12%;filter:grayscale(1) contrast(1.05);transform:scale(1.28);transform-origin:50% 0}
+.acv-av img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;object-position:50% 0;filter:grayscale(1) contrast(1.05);transform:translate(12%,-12%) scale(1.16);transform-origin:0 0}
 .acv-name{margin:0;font-family:var(--font-display);font-weight:300;font-size:1.625rem;line-height:1.08;letter-spacing:-.03em}
 .acv-share{display:inline-grid;place-items:center;width:36px;height:36px;margin-left:4px;border:0;border-radius:50%;background:transparent;color:var(--ink-2);cursor:pointer;vertical-align:middle}
 .acv-share:hover,.acv-share:focus-visible{background:var(--card-2,rgba(0,0,0,.05));color:var(--ink)}
@@ -38,7 +38,7 @@
 
 /* ---------- abas ---------- */
 .acv-tabs{position:sticky;top:76px;z-index:5;display:flex;align-items:center;gap:8px;margin:0 0 8px;padding:10px 0;background:var(--bg)}
-.acv-tabs .sc{flex:1;min-width:0;display:flex;gap:8px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;padding:2px}
+.acv-tabs .sc{position:relative;flex:1;min-width:0;display:flex;gap:8px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;padding:2px}
 .acv-tabs .sc::-webkit-scrollbar{display:none}
 .acv-tab{flex:none;min-height:44px;padding:10px 20px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:var(--t-sm);font-weight:500;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
 .acv-tab:hover{border-color:var(--ink-2)}
@@ -155,3 +155,13 @@
   .acv-all .lbl{display:none}
 }
 @media (prefers-reduced-motion:reduce){.acv-proj .cv img,.acv-stats a,.acv-sec>summary .chev{transition:none}}
+
+/* No palco: fotos de apresentações em faixa com rolagem */
+.acv-palco{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,30%);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
+.acv-palco figure{margin:0;scroll-snap-align:start;border-radius:var(--r-md);overflow:hidden;background:var(--card);cursor:zoom-in}
+.acv-palco img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.acv-palco figure:hover img,.acv-palco figure:focus-visible img{transform:scale(1.04)}
+.acv-palco figcaption{padding:10px 12px 12px;font-size:13px;line-height:1.4;color:var(--soft)}
+.acv-proj .cv video{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:640px){.acv-palco{grid-auto-columns:72%}}
+@media (prefers-reduced-motion:reduce){.acv-palco img{transition:none}}

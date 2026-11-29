@@ -368,7 +368,8 @@
     set("sobre-h", c.about.title); set("aboutYears", c.about.years); set("aboutYearsLabel", c.about.yearsLabel); set("aboutCap", c.about.caption);
     if (c.about.photos?.length) aboutSlides(c.about.photos);
     if (c.about.text?.length) document.getElementById("aboutText").replaceChildren(...c.about.text.map((t) => h("p", {}, t)));
-    if (c.trail?.length) document.getElementById("trail").replaceChildren(...c.trail.map((t) => h("div", { class: "it rv in" }, t.k ? h("small", {}, t.k) : null, h("h3", {}, t.title), t.text ? h("p", {}, t.text) : null)));
+    const prof = (c.trail || []).filter((t) => !/^(pesquisa|livro|eventos|congressos|mestrado|doutorado|acad)/i.test(t.k || ""));
+    if (prof.length) document.getElementById("trail").replaceChildren(...prof.map((t) => h("div", { class: "it rv in" }, t.k ? h("small", {}, t.k) : null, h("h3", {}, t.title), t.text ? h("p", {}, t.text) : null)));
   }).catch(() => {});
   loadData().then((data) => { works(data); academia(data); universitario(data); interestPop(data); experience(data); moodboard(data); numbers(data); quotes(data); reveal(); })
     .catch(() => { document.getElementById("works").replaceChildren(h("p", { class: "muted" }, "Não foi possível carregar os projetos. Atualize a página.")); reveal(); });

@@ -23,11 +23,11 @@
     ext: '<path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>', x: '<path d="M6 6l12 12M18 6 6 18"/>',
     dl: '<path d="M12 4v12M6 10l6 6 6-6M4 20h16"/>', expand: '<path d="m6 9 6 6 6-6"/>',
   };
-  const logo = (name, h_ = 0) => h("span", { class: "lg", role: "img", "aria-label": { unimontes: "Unimontes", ppgh: "PPGH Unimontes", uerj: "UERJ", fcs: "FCS UERJ", ppgcom: "PPGCom UERJ", alcar: "Alcar" }[name] || name, style: { "--m": `url(/img/academico/logos/${name}.png)`, aspectRatio: { unimontes: "294/159", ppgh: "689/68", uerj: "360/412", fcs: "684/704", ppgcom: "704/570", alcar: "619/237" }[name] || "1", ...(h_ ? { height: h_ + "px" } : {}) } });
+  const logo = (name, h_ = 0) => h("span", { class: "lg", role: "img", "aria-label": { unimontes: "Unimontes", ppgh: "PPGH Unimontes", uerj: "UERJ", fcs: "FCS UERJ", ppgcom: "PPGCom UERJ", alcar: "Alcar" }[name] || name, style: { "--m": `url(/img/academico/logos/${name}.png)`, aspectRatio: { unimontes: "294/159", ppgh: "1", uerj: "360/412", fcs: "684/704", ppgcom: "1", alcar: "619/237" }[name] || "1", ...(h_ ? { height: h_ + "px" } : {}) } });
   const mediaUrl = (m) => (m?.key ? `/api/media/${m.key}` : "");
   const coverOf = (it) => mediaUrl(it.coverMedia) || it.cover || "";
   const SECS = [
-    ["formacao", "Formação"], ["projeto", "Projetos e eventos"], ["apresentacao", "Apresentações"], ["minicurso", "Minicursos"],
+    ["formacao", "Formação"], ["projeto", "Projetos e eventos"], ["apresentacao", "Apresentações"], ["palco", "No palco"], ["minicurso", "Minicursos"],
     ["publicacao", "Publicações"], ["docencia", "Docência e bancas"], ["video", "Vídeos e lives"],
   ];
   const STAT = { publicacao: "publicações", apresentacao: "apresentações", projeto: "projetos e eventos", minicurso: "minicursos" };
@@ -65,7 +65,7 @@
   function projCard(it) {
     const c = coverOf(it);
     const inner = [
-      h("div", { class: "cv" }, c ? h("img", { src: c, alt: "", loading: "lazy", decoding: "async" }) : null, it.year ? h("span", { class: "yr" }, it.year) : null),
+      h("div", { class: "cv" }, c ? (/\.(mp4|webm)$/i.test(c) ? h("video", { src: c, poster: c.replace(/\.(mp4|webm)$/i, ".jpg"), muted: true, loop: true, autoplay: true, playsinline: true, preload: "metadata", "aria-hidden": "true" }) : h("img", { src: c, alt: "", loading: "lazy", decoding: "async" })) : null, it.year ? h("span", { class: "yr" }, it.year) : null),
       h("div", { class: "bd" },
         it.role ? h("span", { class: "role" }, it.role) : null,
         h("h3", {}, it.title), it.event ? h("span", { class: "ev" }, it.event) : null,
@@ -116,6 +116,7 @@
     if (/canva\.com\/design\//.test(u)) return u.replace(/\/(edit|view)(\?.*)?$/, "/view?embed");
     return u;
   }
+  const openPhoto = (x) => openSlides({ title: x.caption || "No palco" }, x.src);
   function openSlides(it, img) {
     lastFocus = document.activeElement;
     const pdf = mediaUrl(it.slides);
@@ -136,7 +137,7 @@
     const items = d.items.filter((i) => !i.hidden);
     const of = (t) => items.filter((i) => i.type === t).sort((a, b) => (b.featured - a.featured) || ((b.year || "") > (a.year || "") ? 1 : -1));
     const p = d.profile;
-    const secs = SECS.filter(([t]) => (t === "formacao" ? d.formacao.length : of(t).length));
+    const secs = SECS.filter(([t]) => (t === "formacao" ? d.formacao.length : t === "palco" ? (d.palco || []).length : of(t).length));
     const tabs = [["bio", "Biografia"], ...secs];
     const sc = h("div", { class: "sc", role: "tablist", "aria-label": "Seções do currículo" });
     const tabBtns = tabs.map(([t, l]) => h("button", { class: "acv-tab", type: "button", "data-t": t, onclick: () => go(t) }, l));
@@ -153,7 +154,11 @@
       p.citation ? h("div", { class: "acv-cite" }, h("b", {}, "Nome em citações bibliográficas"), p.citation) : null);
 
     const sec = (t, title, body, n) => h("details", { class: "acv-sec", id: `sec-${t}`, open: true }, h("summary", {}, h("span", { class: "chev", "aria-hidden": "true" }, svg(I.chev)), h("h2", {}, title), n ? h("span", { class: "n" }, n) : null), h("div", { class: "acv-body" }, body));
+    const palco = (d.palco || []).map((x) => ({ src: x.media?.key ? `/api/media/${x.media.key}` : x.src, caption: x.caption })).filter((x) => x.src);
     const blocks = secs.map(([t, l]) => {
+      if (t === "palco") return sec(t, "No palco", h("div", { class: "acv-palco" }, ...palco.map((x, i) => h("figure", { tabindex: "0" },
+        h("img", { src: x.src, alt: x.caption || "Apresentação", loading: i < 2 ? "eager" : "lazy", decoding: "async", onclick: () => openPhoto(x), onkeydown: (e) => { if (e.key === "Enter") openPhoto(x); } }),
+        x.caption ? h("figcaption", {}, x.caption) : null))), `${palco.length} fotos`);
       if (t === "formacao") return sec(t, "Formação acadêmica", h("ol", { class: "acv-tl" }, ...d.formacao.map((f) => h("li", {},
         h("span", { class: "yrs" }, f.years), h("h3", {}, f.level), h("div", { class: "org" }, f.org), f.note ? h("p", { class: "note" }, f.note) : null,
         f.thesis ? h("div", { class: "thesis" }, h("small", {}, /Doutorado/.test(f.level) ? "Projeto de tese" : /Mestrado/.test(f.level) ? "Dissertação" : "Trabalho de conclusão"), f.thesis) : null,
@@ -168,7 +173,7 @@
 
     go = (t) => { const el = document.getElementById(`sec-${t}`); if (!el) return; if (el.tagName === "DETAILS") el.open = true; el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); history.replaceState(null, "", `#${t}`); };
     // aba ativa conforme a rolagem
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { const t = e.target.id.replace("sec-", ""); tabBtns.forEach((b) => b.setAttribute("aria-current", String(b.dataset.t === t))); tabBtns.find((b) => b.dataset.t === t)?.scrollIntoView({ block: "nearest", inline: "nearest" }); } }), { rootMargin: "-40% 0px -55% 0px" });
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { const t = e.target.id.replace("sec-", ""); tabBtns.forEach((b) => b.setAttribute("aria-current", String(b.dataset.t === t))); (() => { const b = tabBtns.find((x) => x.dataset.t === t); if (b) sc.scrollTo({ left: b.offsetLeft - (sc.clientWidth - b.offsetWidth) / 2 }); })(); } }), { rootMargin: "-40% 0px -55% 0px" });
     document.querySelectorAll(".acv-bio,.acv-sec").forEach((x) => io.observe(x));
     const start = location.hash.slice(1); if (start && document.getElementById(`sec-${start}`)) setTimeout(() => go(start), 60);
   }

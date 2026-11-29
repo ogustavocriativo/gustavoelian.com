@@ -2023,6 +2023,15 @@ async function renderAcademico() {
     h("button", { class: "btn block", type: "button", onclick: () => { c.formacao.push({ level: "", org: "", years: "", note: "", thesis: "", logos: [] }); touch(); drawFm(); } }, icon("plus"), "Nova formação"));
   drawFm();
 
+  // no palco: fotos de apresentações e palestras
+  c.palco ||= [];
+  const plBox = h("div", { class: "stack" });
+  const drawPl = () => plBox.replaceChildren(...c.palco.map((x, i) => h("div", { class: "pf-sec" },
+    h("div", { class: "pf-sec-h" }, h("img", { src: x.media?.key ? `/api/media/${x.media.key}` : x.src, alt: "", style: "width:72px;height:90px;object-fit:cover;border-radius:10px" }), tools(c.palco, i, drawPl)),
+    f("Legenda", inp(x, "caption", { placeholder: "Ex.: TETECULT 2026 · PPGCOM/UERJ" })))),
+    c.palco.length < 24 ? fileBtn("Adicionar foto", "image/jpeg,image/png,image/webp", (m) => { c.palco.push({ media: m, caption: "" }); drawPl(); }) : null);
+  drawPl();
+
   // produção, agrupada por tipo
   const itBox = h("div", { class: "stack" });
   let open = null;
@@ -2089,6 +2098,7 @@ async function renderAcademico() {
         f("Linhas de pesquisa (uma por linha)", lines(p, "lines", { rows: 5 }))),
       h("section", { class: "form-card glass" }, h("h2", {}, "Vínculos"), h("p", { class: "hint" }, "Aparecem no cartão do perfil, com o logo ao lado."), stBox),
       h("section", { class: "form-card glass" }, h("h2", {}, "Formação"), fmBox),
+      h("section", { class: "form-card glass" }, h("h2", {}, "No palco"), h("p", { class: "hint" }, "Fotos de apresentações e palestras, em faixa com rolagem."), plBox),
       itBox,
       h("div", { class: "pf-bar glass" }, status, saveBtn)),
     h("div", { class: "gap24" }));
