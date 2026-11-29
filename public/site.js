@@ -233,7 +233,9 @@
   function experience(data) {
     const items = data.list.filter((p) => p.section === "list");
     const sec = document.getElementById("experiencia");
-    if (!items.length) { sec.hidden = true; return; }
+    // seção "Outros trabalhos" retirada do ar por enquanto (será recriada); os itens continuam salvos no Studio
+    const OFF = true;
+    if (OFF || !items.length) { sec.hidden = true; return; }
     const arrowSm = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
     document.getElementById("xp").replaceChildren(...items.map((p) => {
       const tag = p.hasPage ? "Ver case" : p.external ? "Ver no ar" : null;

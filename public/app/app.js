@@ -1869,9 +1869,9 @@ const SITE_DEFAULT = {
   trail: [
     { k: "Marca", title: "Live go de marca e naming", text: "Implantação da marca Afya no Centro Universitário FIPMoc." },
     { k: "Shopping", title: "Coordenação de marketing", text: "Ibi Shopping: campanhas, rebranding e ativações, 2025." },
-    { k: "Direção", title: "Direção de criação", text: "Foco Hub Market, 2026." },
+    { k: "Direção", title: "Direção de criação", text: "Foco Hub Marketing, 2026." },
     { k: "Varejo", title: "Trade e CRM", text: "Montes Claros Shopping, 2024." },
-    { k: "Personalidade", title: "Gestão de marca", text: "Camila Simeone durante A Fazenda, 2024." },
+    { k: "Personalidade", title: "Gestão de marca", text: "Kamila Simioni durante A Fazenda, 2024." },
     { k: "Setor público", title: "Coordenação de design", text: "Prefeitura Municipal de Bocaiúva, 2020." },
   ],
 };
