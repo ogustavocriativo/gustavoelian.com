@@ -87,7 +87,7 @@
 .acv-proj{position:relative;display:flex;flex-direction:column;border-radius:var(--r-md);background:var(--card);overflow:hidden;text-decoration:none;color:inherit}
 .acv-proj .cv{position:relative;aspect-ratio:16/9;background:var(--card-2,#222);overflow:hidden}
 .acv-proj .cv img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
-.acv-proj:hover .cv img{transform:scale(1.04)}
+.acv-proj:hover .cv>img{transform:scale(1.04)}
 .acv-proj .cv .yr{position:absolute;left:14px;top:14px;padding:6px 12px;border-radius:999px;background:rgba(10,10,11,.72);color:#fff;font-size:var(--t-xs);font-weight:500;backdrop-filter:blur(8px)}
 .acv-proj .bd{display:flex;flex-direction:column;gap:10px;padding:18px 20px 20px;flex:1}
 .acv-proj h3{margin:0;font-size:var(--t-lg);line-height:1.15}
@@ -159,9 +159,39 @@
 /* No palco: fotos de apresentações em faixa com rolagem */
 .acv-palco{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,30%);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
 .acv-palco figure{margin:0;scroll-snap-align:start;border-radius:var(--r-md);overflow:hidden;background:var(--card);cursor:zoom-in}
-.acv-palco img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.acv-palco .ph{position:relative;aspect-ratio:4/5;overflow:hidden}
+.acv-palco img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .9s ease}
+.acv-palco .multi img{opacity:0}.acv-palco .multi img.on{opacity:1}
+.acv-palco .n{position:absolute;right:10px;top:10px;z-index:1;padding:4px 10px;border-radius:999px;background:rgba(10,10,11,.72);color:#fff;font-size:12px}
 .acv-palco figure:hover img,.acv-palco figure:focus-visible img{transform:scale(1.04)}
 .acv-palco figcaption{padding:10px 12px 12px;font-size:13px;line-height:1.4;color:var(--soft)}
 .acv-proj .cv video{width:100%;height:100%;object-fit:cover;display:block}
 @media (max-width:640px){.acv-palco{grid-auto-columns:72%}}
 @media (prefers-reduced-motion:reduce){.acv-palco img{transition:none}}
+
+/* Docência no cartão do perfil */
+.acv-teach{margin-top:16px;padding-top:16px;border-top:1px solid var(--line,rgba(0,0,0,.1));text-align:left;display:grid;gap:10px}
+.acv-teach-h{font-size:var(--t-xs);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.acv-teach-i{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;padding:12px;border-radius:16px;background:var(--bg)}
+.acv-teach-lg{display:grid;place-items:center;height:40px}
+.acv-teach-lg .lg{width:68px;height:30px;aspect-ratio:auto!important}
+.acv-teach-bd b{display:block;font-weight:500;font-size:var(--t-sm);line-height:1.3}
+.acv-teach-bd>span{display:block;font-size:var(--t-xs);color:var(--ink-2);margin-top:2px}
+.acv-teach-s{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.acv-teach-s span{padding:3px 10px;border-radius:999px;background:var(--card);font-size:12px}
+
+/* Capa animada da Gazeta */
+.gz-fx{position:absolute;inset:0;overflow:hidden;background:#EFE8D8;display:grid;place-items:center;isolation:isolate}
+.gz-paper{position:absolute;inset:-8%;background:url(/img/academico/gazeta/papel.webp) center/cover;opacity:.55;animation:gzPan 26s ease-in-out infinite alternate}
+.gz-rule{position:absolute;left:8%;right:8%;height:3px;background:#2B2A27;box-shadow:0 6px 0 -2px #2B2A27;transform-origin:left;animation:gzRule 7s cubic-bezier(.6,0,.2,1) infinite}
+.gz-rule.t{top:7%}.gz-rule.b{bottom:7%}
+.acv-proj .cv .gz-brasao{position:absolute;object-fit:contain;left:50%;top:11%;width:auto;height:44%;transform:translateX(-50%);filter:drop-shadow(0 6px 10px rgba(0,0,0,.25));animation:gzSway 7s ease-in-out infinite}
+.acv-proj .cv .gz-title{position:absolute;object-fit:contain;top:auto;left:10%;right:10%;width:80%;bottom:21%;height:auto;clip-path:inset(0 100% 0 0);animation:gzInk 7s cubic-bezier(.6,0,.2,1) infinite}
+.gz-date{position:absolute;bottom:12%;left:0;right:0;text-align:center;font:600 11px/1 Georgia,serif;letter-spacing:.24em;text-transform:uppercase;color:#2B2A27;opacity:0;animation:gzDate 7s ease infinite}
+.acv-proj .cv .gz-fx{position:absolute}
+@keyframes gzPan{to{transform:translate(4%,3%) scale(1.06)}}
+@keyframes gzSway{0%,100%{transform:translateX(-50%) rotate(-3deg) scale(.96)}50%{transform:translateX(-50%) rotate(3deg) scale(1.02)}}
+@keyframes gzInk{0%{clip-path:inset(0 100% 0 0)}30%,85%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 0 100%)}}
+@keyframes gzRule{0%{transform:scaleX(0)}25%,88%{transform:scaleX(1)}100%{transform:scaleX(0);transform-origin:right}}
+@keyframes gzDate{0%,30%{opacity:0;transform:translateY(6px)}40%,85%{opacity:1;transform:none}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.gz-paper,.gz-brasao,.gz-title,.gz-rule,.gz-date{animation:none;clip-path:none;opacity:1;transform:translateX(-50%)}.gz-title,.gz-rule,.gz-date{transform:none}}

@@ -11,7 +11,7 @@ export const ACAD_TYPES = {
   video: "Vídeos e lives",
 } as const;
 export type AcadType = keyof typeof ACAD_TYPES;
-export const LOGOS = ["unimontes", "ppgh", "uerj", "fcs", "ppgcom", "alcar"] as const;
+export const LOGOS = ["unimontes", "ppgh", "uerj", "fcs", "ppgcom", "alcar", "senai", "fadenorte"] as const;
 
 const str = (v: any, n: number) => String(v ?? "").trim().slice(0, n);
 const list = (v: any, n: number, m: number) => (Array.isArray(v) ? v : String(v || "").split("\n")).map((x: any) => str(x, m)).filter(Boolean).slice(0, n);
@@ -26,12 +26,13 @@ export function cleanAcademic(b: any) {
       name: str(p.name, 120), photo: media(p.photo),
       status: (Array.isArray(p.status) ? p.status : []).slice(0, 6).map((s: any) => ({ label: str(s.label, 60), org: str(s.org, 160), logo: logos([s.logo])[0] || "" })).filter((s: any) => s.label || s.org),
       lattesId: str(p.lattesId, 20).replace(/\D/g, ""), orcid: str(p.orcid, 25), email: str(p.email, 120),
+      teaching: (Array.isArray(p.teaching) ? p.teaching : []).slice(0, 6).map((t: any) => ({ org: str(t.org, 120), role: str(t.role, 120), years: str(t.years, 40), logo: logos([t.logo])[0] || "", subjects: list(t.subjects, 12, 80) })).filter((t: any) => t.org),
       bio: str(p.bio, 2000), citation: str(p.citation, 300), lines: list(p.lines, 10, 60),
     },
     formacao: (Array.isArray(b?.formacao) ? b.formacao : []).slice(0, 12).map((f: any) => ({
       level: str(f.level, 140), org: str(f.org, 160), years: str(f.years, 40), note: str(f.note, 300), thesis: str(f.thesis, 300), logos: logos(f.logos),
     })).filter((f: any) => f.level),
-    palco: (Array.isArray(b?.palco) ? b.palco : []).slice(0, 24).map((x: any) => ({ src: url(x.src), media: media(x.media), caption: str(x.caption, 160) })).filter((x: any) => x.src || x.media),
+    palco: (Array.isArray(b?.palco) ? b.palco : []).slice(0, 24).map((x: any) => ({ src: url(x.src), media: media(x.media), more: (Array.isArray(x.more) ? x.more : []).map((m: any) => (typeof m === "string" ? url(m) : media(m))).filter(Boolean).slice(0, 8), caption: str(x.caption, 160) })).filter((x: any) => x.src || x.media),
     items: (Array.isArray(b?.items) ? b.items : []).slice(0, 300).map((i: any) => ({
       id: str(i.id, 40) || Math.random().toString(36).slice(2, 10),
       type: (Object.keys(ACAD_TYPES) as string[]).includes(i.type) ? i.type : "projeto",
@@ -39,7 +40,7 @@ export function cleanAcademic(b: any) {
       status: str(i.status, 40), summary: str(i.summary, 1200), ref: str(i.ref, 600),
       chips: list(i.chips, 8, 60), stats: (Array.isArray(i.stats) ? i.stats : []).slice(0, 4).map((s: any) => ({ n: str(s.n, 12), l: str(s.l, 60) })).filter((s: any) => s.n),
       link: url(i.link), linkLabel: str(i.linkLabel, 40), project: str(i.project, 60),
-      cover: url(i.cover) || "", coverMedia: media(i.coverMedia),
+      cover: /^fx:[a-z]{2,20}$/.test(String(i.cover || "")) ? String(i.cover) : url(i.cover) || "", coverMedia: media(i.coverMedia),
       slides: media(i.slides), slidesUrl: url(i.slidesUrl), video: url(i.video),
       featured: !!i.featured, hidden: !!i.hidden,
     })).filter((i: any) => i.title),
@@ -56,6 +57,10 @@ export const DEFAULT_ACADEMIC = cleanAcademic({
     ],
     lattesId: "6725725752399564", orcid: "0009-0007-4985-5658", email: "contato@gustavoelian.com",
     bio: "Mestrando pelo Programa de Pós-graduação em História Social da Universidade Estadual de Montes Claros. Graduado em Comunicação Social com habilitação em Publicidade e Propaganda pelo Centro Universitário Afya Montes Claros. Pesquisador em história, comunicação e cultura, com ênfase em semiótica, imprensa e política.",
+    teaching: [
+      { org: "SENAI CFP Luiz de Paula Ferreira", role: "Professor visitante · Técnico em Design Gráfico", years: "2025–2026", logo: "senai", subjects: [] },
+      { org: "FADENORTE · Faculdade de Desenvolvimento do Norte", role: "Professor · Técnico em Design Gráfico", years: "2024–2025", logo: "fadenorte", subjects: [] },
+    ],
     citation: "MONTES, G. E. S.; ELIAN, Gustavo; SIQUEIRA MONTES, Gustavo Elian",
     lines: ["Semiótica", "Imprensa e política", "História da mídia", "Veridicção política", "Tecnologias de comunicação"],
   },
@@ -66,21 +71,23 @@ export const DEFAULT_ACADEMIC = cleanAcademic({
   ],
   palco: [
     { src: "/img/alcar.jpg", caption: "IX ALCAR Sudeste · ECO/UFRJ, 2026 · A invenção visual da República" },
-    { src: "/img/acervo/tetecult-2026-prensas.jpg", caption: "TETECULT 2026 · PPGCOM/UERJ · Das prensas rotativas às tecnologias algorítmicas" },
-    { src: "/img/acervo/tetecult-2026-tcc.jpg", caption: "TETECULT 2026 · Projetos de país e identidade nacional em disputa" },
+    { src: "/img/acervo/tetecult-2026-prensas.jpg", more: ["/img/acervo/tetecult-2026-tcc.jpg"], caption: "TETECULT 2026 · VI Congresso Discente do PPGCOM/UERJ" },
     { src: "/img/acervo/talks-afya.jpg", caption: "Talk na Afya Montes Claros · O pedido não é o problema" },
-    { src: "/img/acervo/palestra-comunicacao-oportunidades.jpg", caption: "Palestra Comunicação & Oportunidades" },
+    { src: "/img/acervo/palestra-comunicacao-oportunidades.jpg", caption: "Palestra Comunicação & Oportunidades · Colégio Plano, 2024" },
     { src: "/img/acervo/aula-almanaque-abril.jpg", caption: "Apresentação sobre o Almanaque Abril" },
   ],
   items: [
-    { id: "enehisp-2", type: "projeto", title: "ENEHISP · Encontro de Estudos em História Política", event: "Unimontes · I edição e II edição (6 a 9 out. 2026)", year: "2026", role: "Organização da I edição · Presidente da Comissão Científica da II", chips: ["Comissão organizadora da I edição", "Comissão científica e editorial da II edição", "Coordenação do ST 10", "Mediação do Pré-ENEHISP", "Apresentação da abertura", "Sistema do evento", "Identidade visual"], stats: [{ n: "257", l: "trabalhos submetidos" }, { n: "21", l: "simpósios temáticos e sessões livres" }], summary: "Avaliação às cegas e fluxo editorial das submissões, coordenação do Simpósio Imagem e Imprensa (o com mais submissões, em duas sessões), sistema próprio do evento (confirmação, cronômetro, mural de avaliação e tutoriais) e toda a comunicação: identidade, editais, cadernos de resumos e divulgação.", project: "enehisp", link: "/projetos/enehisp", linkLabel: "Ver o case", cover: "/video/enehisp/capa-abertura.jpg", featured: true },
+    { id: "enehisp-2", type: "projeto", title: "ENEHISP · Encontro de Estudos em História Política", event: "Unimontes · I edição e II edição (6 a 9 out. 2026)", year: "2026", role: "Organização da I edição · Presidente da Comissão Científica da II", chips: ["Comissão organizadora da I edição", "Comissão científica e editorial da II edição", "Coordenação do ST 10", "Mediação do Pré-ENEHISP", "Apresentação da abertura", "Sistema do evento", "Identidade visual"], stats: [{ n: "257", l: "trabalhos submetidos" }, { n: "21", l: "simpósios temáticos e sessões livres" }], summary: "Avaliação às cegas e fluxo editorial das submissões, coordenação do Simpósio Imagem e Imprensa (o com mais submissões, em duas sessões), sistema próprio do evento (confirmação, cronômetro, mural de avaliação e tutoriais) e toda a comunicação: identidade, editais, cadernos de resumos e divulgação.", project: "enehisp", link: "/projetos/enehisp", linkLabel: "Ver o case", cover: "/video/enehisp/capa-abertura.mp4", featured: true },
     { id: "conahist-14", type: "projeto", title: "XIV CONAHIST · Congresso Nacional de História da Unimontes", event: "Montes Claros, São Francisco e Janaúba · 24 a 26 nov. 2026", year: "2026", role: "Comunicação e identidade do evento", chips: ["Identidade e redes", "Materiais oficiais", "Minicurso"], summary: "Identidade, feed, reels, camisa da comissão e materiais oficiais do congresso, que inaugura a nova marca do Departamento de História da Unimontes.", project: "conahist", link: "/projetos/conahist", linkLabel: "Ver o case", cover: "/video/conahist/capa-cidades.mp4", featured: true },
-    { id: "gazeta", type: "projeto", title: "Gazeta · Investigação 1888–1890", event: "Pesquisa de mestrado · PPGH/Unimontes", year: "2026", role: "Sistema de pesquisa", summary: "Acervo das capas da Gazeta de Notícias, com busca, notas e exportação em ABNT.", cover: "/img/proj/investiga-gazeta.jpg" },
+    { id: "gazeta", type: "projeto", title: "Gazeta · Investigação 1888–1890", event: "Pesquisa de mestrado · PPGH/Unimontes", year: "2026", role: "Sistema de pesquisa", summary: "Acervo das capas da Gazeta de Notícias, com busca, notas e exportação em ABNT.", cover: "fx:gazeta", link: "https://gazeta.gustavoelian.com", linkLabel: "Acessar o sistema" },
     { id: "ap-alcar-2026", type: "apresentacao", title: "A invenção visual da República (1889): semiótica e disputas narrativas na Gazeta de Notícias", event: "IX ALCAR Sudeste de História da Mídia · GT História da Mídia Visual · ECO/UFRJ", year: "2026", status: "Inclusão nos anais confirmada", cover: "/img/academico/capas/alcar-sudeste-2026.webp" },
     { id: "ap-tetecult-2026", type: "apresentacao", title: "Das prensas rotativas às tecnologias algorítmicas: veridicção política nas eleições gerais de 1889 e presidenciais de 2022 no Brasil", event: "TETECULT 2026 · VI Congresso Discente do PPGCOM/UERJ · GT 2: Comunicação e Política", date: "24 set. 2026", year: "2026", cover: "/img/academico/capas/tetecult-2026.webp", featured: true },
     { id: "ap-pre-enehisp", type: "apresentacao", title: "A imagem como campo de disputa: experiências de pesquisa em História Política", event: "Pré-ENEHISP · Unimontes", year: "2026", role: "Mediação" },
-    { id: "ap-seminario-2025", type: "apresentacao", title: "Entre o dito e o instituído: mídia, poder simbólico e a invenção da república", event: "VI Seminário Nacional de Pesquisa em História Social · Unimontes", year: "2025", role: "Com S. M. F. Cardoso" },
-    { id: "ap-jornada-2025", type: "apresentacao", title: "O sonho da terra prometida: a publicização da identidade nacional por O Cortiço", event: "II Jornada de Estudos em História e Literatura · PUC Minas", year: "2025", cover: "/img/academico/capas/jornada-historia-literatura-2025.webp" },
+    { id: "ap-seminario-2025", type: "apresentacao", title: "Entre o dito e o instituído: mídia, poder simbólico e a invenção da república", event: "VI Seminário Nacional de Pesquisa em História Social · Unimontes", year: "2025", role: "Com S. M. F. Cardoso", slidesUrl: "/docs/slides/snphs-2025.pdf" },
+    { id: "ap-jornada-2025", type: "apresentacao", title: "O sonho da terra prometida: a publicização da identidade nacional por O Cortiço", event: "II Jornada de Estudos em História e Literatura · PUC Minas", year: "2025", cover: "/img/academico/capas/jornada-historia-literatura-2025.webp", slidesUrl: "/docs/slides/jornada-cortico.pdf" },
+    { id: "ap-projeto-gazeta-2025", type: "apresentacao", title: "Performances semióticas pela imprensa e no Estado: signos intencionados na Gazeta de Notícias, do Império à República", event: "Disciplina Cultura Visual, Imagens e Mídias · PPGH/Unimontes · Profa. Dra. Andréa Helena Puydinger de Fazio", date: "30 out. 2025", year: "2025", role: "Projeto de dissertação", cover: "/img/academico/capas/projeto-gazeta-2025.webp", slidesUrl: "/docs/slides/projeto-gazeta.pdf" },
+    { id: "ap-maquina-memoria-2025", type: "apresentacao", title: "A máquina da memória: o tempo presente entre a história e o jornalismo, de Mateus Henrique de Faria Pereira", event: "Disciplina Espaço, Identidades e Sociabilidades · PPGH/Unimontes", date: "3 out. 2025", year: "2025", role: "Seminário, com Lucas Santos Gomes", cover: "/img/academico/capas/seminario-maquina-memoria-2025.webp", slidesUrl: "/docs/slides/maquina-da-memoria.pdf" },
+    { id: "ap-plano-2024", type: "apresentacao", title: "Comunicação & Oportunidades: a arte de se apresentar", event: "Palestra no Colégio Plano · Montes Claros", year: "2024", role: "Palestrante", cover: "/img/academico/capas/palestra-plano-2024.webp", slidesUrl: "/docs/slides/comunicacao-oportunidades.pdf" },
     { id: "mc-conahist", type: "minicurso", title: "Acervos e IAs: a integridade da pesquisa historiográfica e o uso ético de recursos generativos", event: "XIV CONAHIST · Unimontes", year: "2026", role: "Ministrante, a convite do Prof. Dr. César Porto", summary: "Minicurso sobre pesquisa em acervos digitais e o uso ético de recursos generativos na historiografia." },
     { id: "pb-hp-2026", type: "publicacao", title: "Espólios canônicos da monarquia e o advento republicano: imagem e semiótica pela Gazeta (1889)", event: "Revista Histórias Públicas, v. 4, n. 8 · Dossiê História, imagens e política", year: "2026", status: "Aprovado para publicação", chips: ["Artigo em periódico"] },
     { id: "pb-rm-2026", type: "publicacao", title: "Semiótica e história social no branding: conversão de signos urbanos em ícones marcários", event: "Revista Multidisciplinar, v. 39, n. 1, p. 1–26", year: "2026", role: "Com G. S. Santos", chips: ["Artigo em periódico"], link: "https://portalunifipmoc.emnuvens.com.br/rm/article/view/411", linkLabel: "Ler o artigo" },

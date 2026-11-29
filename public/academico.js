@@ -23,7 +23,7 @@
     ext: '<path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>', x: '<path d="M6 6l12 12M18 6 6 18"/>',
     dl: '<path d="M12 4v12M6 10l6 6 6-6M4 20h16"/>', expand: '<path d="m6 9 6 6 6-6"/>',
   };
-  const logo = (name, h_ = 0) => h("span", { class: "lg", role: "img", "aria-label": { unimontes: "Unimontes", ppgh: "PPGH Unimontes", uerj: "UERJ", fcs: "FCS UERJ", ppgcom: "PPGCom UERJ", alcar: "Alcar" }[name] || name, style: { "--m": `url(/img/academico/logos/${name}.png)`, aspectRatio: { unimontes: "294/159", ppgh: "1", uerj: "360/412", fcs: "684/704", ppgcom: "1", alcar: "619/237" }[name] || "1", ...(h_ ? { height: h_ + "px" } : {}) } });
+  const logo = (name, h_ = 0) => h("span", { class: "lg", role: "img", "aria-label": { unimontes: "Unimontes", ppgh: "PPGH Unimontes", uerj: "UERJ", fcs: "FCS UERJ", ppgcom: "PPGCom UERJ", alcar: "Alcar", senai: "SENAI", fadenorte: "FADENORTE" }[name] || name, style: { "--m": `url(/img/academico/logos/${name}.png)`, aspectRatio: { unimontes: "294/159", ppgh: "1", uerj: "360/412", fcs: "684/704", ppgcom: "1", alcar: "619/237", senai: "762/318", fadenorte: "1748/447" }[name] || "1", ...(h_ ? { height: h_ + "px" } : {}) } });
   const mediaUrl = (m) => (m?.key ? `/api/media/${m.key}` : "");
   const coverOf = (it) => mediaUrl(it.coverMedia) || it.cover || "";
   const SECS = [
@@ -57,15 +57,28 @@
         p.email ? h("li", {}, svg(I.mail), h("a", { class: "grow", href: `mailto:${p.email}` }, p.email)) : null),
       h("div", { class: "acv-stats", "aria-label": "Indicadores da produção" },
         ...Object.entries(STAT).filter(([t]) => count(t)).map(([t, l]) => h("a", { href: `#sec-${t}`, onclick: (e) => { e.preventDefault(); go(t); } }, h("b", {}, String(count(t))), h("span", {}, l)))),
+      p.teaching?.length ? h("div", { class: "acv-teach", "aria-label": "Docência" }, h("small", { class: "acv-teach-h" }, "Docência"),
+        ...p.teaching.map((t) => h("div", { class: "acv-teach-i" },
+          t.logo ? h("span", { class: "acv-teach-lg" }, logo(t.logo)) : null,
+          h("div", { class: "acv-teach-bd" }, h("b", {}, t.role), h("span", {}, `${t.org}${t.years ? " · " + t.years : ""}`),
+            t.subjects?.length ? h("div", { class: "acv-teach-s" }, ...t.subjects.map((x) => h("span", {}, x))) : null)))) : null,
       d.updatedAt ? h("p", { class: "acv-upd" }, svg(I.clock), "Atualizado em ", h("b", {}, new Date(d.updatedAt).toLocaleDateString("pt-BR"))) : null);
     document.getElementById("perfil").replaceChildren(card);
   }
 
   /* ---------- peças ---------- */
+  // capa animada da Gazeta: papel de jornal, brasão (metade República, metade Império) e o título em tinta
+  function gazetaFx() {
+    return h("div", { class: "gz-fx", "aria-hidden": "true" },
+      h("i", { class: "gz-paper" }), h("i", { class: "gz-rule t" }), h("i", { class: "gz-rule b" }),
+      h("img", { class: "gz-brasao", src: "/img/academico/gazeta/brasao.webp", alt: "" }),
+      h("img", { class: "gz-title", src: "/img/academico/gazeta/titulo.webp", alt: "" }),
+      h("span", { class: "gz-date" }, "Rio de Janeiro · 1888 — 1890"));
+  }
   function projCard(it) {
     const c = coverOf(it);
     const inner = [
-      h("div", { class: "cv" }, c ? (/\.(mp4|webm)$/i.test(c) ? h("video", { src: c, poster: c.replace(/\.(mp4|webm)$/i, ".jpg"), muted: true, loop: true, autoplay: true, playsinline: true, preload: "metadata", "aria-hidden": "true" }) : h("img", { src: c, alt: "", loading: "lazy", decoding: "async" })) : null, it.year ? h("span", { class: "yr" }, it.year) : null),
+      h("div", { class: "cv" }, c === "fx:gazeta" ? gazetaFx() : c ? (/\.(mp4|webm)$/i.test(c) ? h("video", { src: c, poster: c.replace(/\.(mp4|webm)$/i, ".jpg"), muted: true, loop: true, autoplay: true, playsinline: true, preload: "metadata", "aria-hidden": "true" }) : h("img", { src: c, alt: "", loading: "lazy", decoding: "async" })) : null, it.year ? h("span", { class: "yr" }, it.year) : null),
       h("div", { class: "bd" },
         it.role ? h("span", { class: "role" }, it.role) : null,
         h("h3", {}, it.title), it.event ? h("span", { class: "ev" }, it.event) : null,
@@ -77,7 +90,7 @@
     return it.link ? h("a", { class: "acv-proj", href: it.link, ...(/^https?:/.test(it.link) ? { target: "_blank", rel: "noopener" } : {}) }, ...inner) : h("article", { class: "acv-proj" }, ...inner);
   }
   function rowItem(it) {
-    const c = coverOf(it);
+    const c = /^fx:/.test(coverOf(it)) ? "" : coverOf(it);
     const hasSlides = it.slides || it.slidesUrl;
     const acts = [
       hasSlides ? h("button", { class: "acv-btn", type: "button", onclick: () => openSlides(it) }, svg(I.slides), "Ver slides") : null,
@@ -119,12 +132,12 @@
   const openPhoto = (x) => openSlides({ title: x.caption || "No palco" }, x.src);
   function openSlides(it, img) {
     lastFocus = document.activeElement;
-    const pdf = mediaUrl(it.slides);
+    const pdf = mediaUrl(it.slides) || (/\.pdf$/i.test(it.slidesUrl || "") ? it.slidesUrl : "");
     const src = img ? "" : it.slidesUrl ? embedOf(it.slidesUrl) : pdf;
     const close = () => { viewer.hidden = true; viewer.replaceChildren(); document.body.style.overflow = ""; lastFocus?.focus(); };
     const xbtn = h("button", { class: "x", type: "button", "aria-label": "Fechar", onclick: close }, svg(I.x));
     viewer.replaceChildren(
-      h("div", { class: "bar" }, h("b", {}, it.title), pdf ? h("a", { class: "acv-btn", href: pdf, download: (it.slides?.name || "slides.pdf") }, svg(I.dl), "Baixar PDF") : null, xbtn),
+      h("div", { class: "bar" }, h("b", {}, it.title), pdf ? h("a", { class: "acv-btn", href: pdf, download: (it.slides?.name || (it.slidesUrl || "").split("/").pop() || "slides.pdf") }, svg(I.dl), "Baixar PDF") : null, xbtn),
       h("div", { class: "stage" }, img ? h("img", { src: img, alt: it.title }) : h("iframe", { src, title: `Slides: ${it.title}`, allow: "fullscreen", allowfullscreen: true })));
     viewer.hidden = false; document.body.style.overflow = "hidden"; xbtn.focus();
     viewer.onkeydown = (e) => { if (e.key === "Escape") close(); };
@@ -154,11 +167,19 @@
       p.citation ? h("div", { class: "acv-cite" }, h("b", {}, "Nome em citações bibliográficas"), p.citation) : null);
 
     const sec = (t, title, body, n) => h("details", { class: "acv-sec", id: `sec-${t}`, open: true }, h("summary", {}, h("span", { class: "chev", "aria-hidden": "true" }, svg(I.chev)), h("h2", {}, title), n ? h("span", { class: "n" }, n) : null), h("div", { class: "acv-body" }, body));
-    const palco = (d.palco || []).map((x) => ({ src: x.media?.key ? `/api/media/${x.media.key}` : x.src, caption: x.caption })).filter((x) => x.src);
+    const palco = (d.palco || []).map((x) => ({ src: x.media?.key ? `/api/media/${x.media.key}` : x.src, more: (x.more || []).map((m) => (typeof m === "string" ? m : m?.key ? `/api/media/${m.key}` : "")).filter(Boolean), caption: x.caption })).filter((x) => x.src);
     const blocks = secs.map(([t, l]) => {
-      if (t === "palco") return sec(t, "No palco", h("div", { class: "acv-palco" }, ...palco.map((x, i) => h("figure", { tabindex: "0" },
-        h("img", { src: x.src, alt: x.caption || "Apresentação", loading: i < 2 ? "eager" : "lazy", decoding: "async", onclick: () => openPhoto(x), onkeydown: (e) => { if (e.key === "Enter") openPhoto(x); } }),
-        x.caption ? h("figcaption", {}, x.caption) : null))), `${palco.length} fotos`);
+      if (t === "palco") return sec(t, "No palco", h("div", { class: "acv-palco" }, ...palco.map((x, i) => {
+        const all = [x.src, ...(x.more || [])];
+        const fig = h("figure", { tabindex: "0", class: all.length > 1 ? "multi" : null, onclick: () => openPhoto({ ...x, src: all[+(fig.dataset.on || 0)] }), onkeydown: (e) => { if (e.key === "Enter") fig.click(); } },
+          h("div", { class: "ph" }, ...all.map((u, k) => h("img", { src: u, alt: k ? "" : (x.caption || "Apresentação"), class: k ? null : "on", loading: i < 2 && !k ? "eager" : "lazy", decoding: "async" })),
+            all.length > 1 ? h("span", { class: "n" }, `${all.length} fotos`) : null),
+          x.caption ? h("figcaption", {}, x.caption) : null);
+        if (all.length > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          let k = 0; setInterval(() => { if (document.hidden) return; const ims = fig.querySelectorAll(".ph img"); ims[k].classList.remove("on"); k = (k + 1) % ims.length; ims[k].classList.add("on"); fig.dataset.on = k; }, 3200);
+        }
+        return fig;
+      })), `${palco.reduce((n, x) => n + 1 + (x.more?.length || 0), 0)} fotos`);
       if (t === "formacao") return sec(t, "Formação acadêmica", h("ol", { class: "acv-tl" }, ...d.formacao.map((f) => h("li", {},
         h("span", { class: "yrs" }, f.years), h("h3", {}, f.level), h("div", { class: "org" }, f.org), f.note ? h("p", { class: "note" }, f.note) : null,
         f.thesis ? h("div", { class: "thesis" }, h("small", {}, /Doutorado/.test(f.level) ? "Projeto de tese" : /Mestrado/.test(f.level) ? "Dissertação" : "Trabalho de conclusão"), f.thesis) : null,

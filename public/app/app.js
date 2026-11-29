@@ -1855,7 +1855,7 @@ h("button", { class: "btn ghost small", type: "button", onclick: () => { e.galle
 
 /* Sobre e Trajetória da página inicial */
 const SITE_DEFAULT = {
-  hero: { title: "Ei, sou o Gustavo Elian.", sub: "Vem conhecer um pouco do meu trabalho ;)", hand: "junto a um mix de pesquisa e historiografia",
+  hero: { title: "Ei, sou o Gustavo Elian.", sub: "Vem conhecer um pouco do meu trabalho ;)", hand: "",
     lead: "Crio sites, sistemas e o reposicionamento da sua marca. Direção criativa com um repertório que pode fazer total sentido pra você!",
     cards: [{ k: "Mestrado", title: "História Social", sub: "PPGH · Unimontes", href: "" }, { k: "Processo seletivo do Doutorado", title: "Comunicação", sub: "PPGCom, FCS · UERJ", href: "https://lattes.cnpq.br/6725725752399564" }, { k: "Já fui professor", title: "Design Gráfico", sub: "SENAI e FADENORTE", href: "" }] },
   services: [
