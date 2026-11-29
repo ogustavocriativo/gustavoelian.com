@@ -1,6 +1,7 @@
 /* Currículo acadêmico (/academico): a estrutura do Lattes (perfil fixo à esquerda, abas e seções que abrem e fecham)
    com a identidade do site: LT Wave, cartões, fundo com o padrão @gustavoelian, verde-lima/azul só no foco e na ação. */
-.acv{padding:calc(96px + env(safe-area-inset-top,0px)) 0 72px}
+.acv{padding:calc(80px + env(safe-area-inset-top,0px)) 0 72px}
+@media (max-width:760px){.acv{padding-top:calc(72px + env(safe-area-inset-top,0px))}}
 .acv-grid{display:grid;grid-template-columns:minmax(300px,360px) minmax(0,1fr);gap:clamp(24px,3vw,48px);align-items:start}
 .acv-loading{color:var(--ink-2)}
 

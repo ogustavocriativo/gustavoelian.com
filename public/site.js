@@ -327,6 +327,8 @@
   }
   document.getElementById("y").textContent = new Date().getFullYear();
 
+  /* balões de serviço da abertura: lugares fixos, só com animação de entrada (CSS) */
+  function heroCards() {}
   /* Sobre: fotos em rolagem automática (troca a cada 4 s, pausa ao passar o mouse; sem animação para quem pediu menos movimento) */
   function aboutSlides(photos) {
     const fig = document.querySelector("#palco .photo"), cap = document.getElementById("aboutCap");
@@ -362,6 +364,7 @@
       if (el.classList.contains("next")) { el.querySelector("span").replaceChildren(...inner.filter(Boolean)); el.setAttribute("aria-label", ["Aprovado", k, cd.title, cd.sub].filter(Boolean).join(", ")); }
       else el.replaceChildren(...inner.filter(Boolean));
     });
+    heroCards();
     const svc = document.querySelectorAll("#services .svc");
     (c.services || []).forEach((x, i) => { if (!svc[i]) return; svc[i].querySelector("h3").textContent = x.title; svc[i].querySelector("p").textContent = x.text; });
     if (!c.about || c.about.v !== 2) return;

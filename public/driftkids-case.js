@@ -19,15 +19,19 @@ window.DriftCase = (R, h, src) => {
     if (!("IntersectionObserver" in window)) return start();
     new IntersectionObserver((es) => (es[0].isIntersecting ? start() : stop?.())).observe(el);
   };
-  const phone = (inner, cls = "") => h("div", { class: `drk-phone ${cls}` }, h("span", { class: "drk-notch", "aria-hidden": "true" }), h("div", { class: "drk-screen" }, inner));
+  // cor de fundo de cada tela (para a barra de status do iPhone acompanhar o app)
+  const SB = { "01-inicio": "#3DD5F7", "02-local": "#F9B8E3", "03-triciclo": "#4DF59B", "04-tempo": "#F2F55A", "05-cadastro": "#C9C2FF", "06-termo": "#FFFFFF", "07-pagamento": "#3DD5F7", "08-checkout": "#1E5E6E", "09-confirmado": "#F2F55A", "10-corrida": "#4DF59B", "11-aviso": "#4DF59B", "12-tempo-extra": "#F2F55A", "13-tempo-esgotado": "#4DF59B", "14-fim": "#F9B8E3" };
+  const sbar = () => h("div", { class: "drk-sb", "aria-hidden": "true" }, h("b", {}, "9:41"), h("span", { class: "drk-sb-ic" }, h("i", { class: "sig" }), h("i", { class: "wifi" }), h("i", { class: "bat" })));
+  const phone = (inner, cls = "", sb = true) => h("div", { class: `drk-phone ${cls}` }, h("div", { class: "drk-screen" }, sb ? sbar() : null, inner, h("span", { class: "drk-notch", "aria-hidden": "true" })));
 
   /* ---------- abertura ---------- */
   R.dkHero = (s) => {
     const shots = s.screens.map((f, i) => h("img", { src: src(`${IMG}telas/${f}.webp`), alt: i ? "" : "Tela do app DriftKids", class: i ? "" : "on", decoding: "async", ...(i ? { loading: "lazy", "aria-hidden": "true" } : { fetchpriority: "high" }) }));
     const tag = h("span", { class: "drk-steptag" }, s.labels[0]);
     const ph = phone(h("div", { class: "drk-shots" }, ...shots), "hero");
+    ph.style.setProperty("--sb", SB[s.screens[0]] || "#3DD5F7");
     let k = 0, iv = 0;
-    if (!RM && shots.length > 1) whenVisible(ph, () => { clearInterval(iv); iv = setInterval(() => { if (document.hidden) return; shots[k].classList.remove("on"); k = (k + 1) % shots.length; shots[k].classList.add("on"); tag.textContent = s.labels[k] || ""; tag.animate?.([{ transform: "translateY(8px) rotate(-3deg)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 380, easing: "cubic-bezier(.2,.9,.3,1.3)" }); }, 2300); }, () => clearInterval(iv));
+    if (!RM && shots.length > 1) whenVisible(ph, () => { clearInterval(iv); iv = setInterval(() => { if (document.hidden) return; shots[k].classList.remove("on"); k = (k + 1) % shots.length; shots[k].classList.add("on"); ph.style.setProperty("--sb", SB[s.screens[k]] || "#3DD5F7"); tag.textContent = s.labels[k] || ""; tag.animate?.([{ transform: "translateY(8px) rotate(-3deg)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 380, easing: "cubic-bezier(.2,.9,.3,1.3)" }); }, 2300); }, () => clearInterval(iv));
     const floats = ["estrela", "coracao", "eletrico", "bandeira", "tempo"].map((n, i) => h("span", { class: `drk-float f${i}`, "aria-hidden": "true" }, ico(n)));
     return h("section", { class: "blk drk drk-hero" },
       h("div", { class: "drk-checker", "aria-hidden": "true" }),
@@ -63,6 +67,7 @@ window.DriftCase = (R, h, src) => {
   R.dkJourney = (s) => {
     const imgs = s.steps.map((st, i) => h("img", { src: src(`${IMG}telas/${st.img}.webp`), alt: st.t, class: i ? "" : "on", loading: "lazy", decoding: "async" }));
     const ph = phone(h("div", { class: "drk-shots" }, ...imgs), "sticky");
+    ph.style.setProperty("--sb", SB[s.steps[0].img] || "#3DD5F7");
     const counter = h("span", { class: "drk-count" }, `01 / ${String(s.steps.length).padStart(2, "0")}`);
     const items = s.steps.map((st, i) => h("li", { class: "drk-st", style: `--sc:${st.c}`, "data-i": String(i) },
       h("span", { class: "drk-st-n" }, String(i + 1).padStart(2, "0")),
@@ -72,7 +77,7 @@ window.DriftCase = (R, h, src) => {
       rv(head(s)),
       h("div", { class: "drk-jr-g" }, h("div", { class: "drk-jr-ph" }, ph, counter), h("ol", { class: "drk-jr-list" }, ...items))));
     let cur = 0;
-    const set = (i) => { if (i === cur) return; imgs[cur].classList.remove("on"); items[cur].classList.remove("on"); cur = i; imgs[i].classList.add("on"); items[i].classList.add("on"); sec.style.setProperty("--jc", s.steps[i].c); counter.textContent = `${String(i + 1).padStart(2, "0")} / ${String(s.steps.length).padStart(2, "0")}`; };
+    const set = (i) => { if (i === cur) return; imgs[cur].classList.remove("on"); items[cur].classList.remove("on"); cur = i; imgs[i].classList.add("on"); items[i].classList.add("on"); ph.style.setProperty("--sb", SB[s.steps[i].img] || "#fff"); sec.style.setProperty("--jc", s.steps[i].c); counter.textContent = `${String(i + 1).padStart(2, "0")} / ${String(s.steps.length).padStart(2, "0")}`; };
     items[0].classList.add("on");
     if ("IntersectionObserver" in window) {
       const o = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) set(+e.target.dataset.i); }), { rootMargin: "-45% 0px -45% 0px" });
@@ -95,7 +100,7 @@ window.DriftCase = (R, h, src) => {
       h("button", { type: "button", "data-m": "dono", "aria-pressed": "false", onclick: () => mode("dono") }, ico("painel"), "Painel do dono"));
     const reset = h("button", { type: "button", class: "drk-btn alt sm", onclick: () => { try { ["dk_state", "dk_me", "dk_live"].forEach((k) => localStorage.removeItem(k)); } catch {} [fPai, fDono].forEach((f) => { f.src = f.dataset.src + "&r=" + Date.now(); }); } }, "Recomeçar a demonstração");
     const stage = h("div", { class: "drk-stage", "data-m": "pai" },
-      h("div", { class: "drk-dev pai" }, phone(fPai, "demo"), h("span", { class: "drk-dev-l" }, "Celular do pai · leu o QR do totem")),
+      h("div", { class: "drk-dev pai" }, phone(fPai, "demo", false), h("span", { class: "drk-dev-l" }, "Celular do pai · leu o QR do totem")),
       h("div", { class: "drk-dev dono" }, h("div", { class: "drk-lap" }, h("div", { class: "drk-lap-bar" }, h("i", {}), h("i", {}), h("i", {}), h("span", {}, "driftkids.app/painel")), scaler), h("span", { class: "drk-dev-l" }, "Painel do dono · em tempo real")));
     const sec = h("section", { class: "blk drk drk-demo", id: "drk-demo" }, h("div", { class: "wrap" },
       h("div", { class: "drk-demo-top" }, rv(head(s)), h("ol", { class: "drk-how" }, ...s.how.map((t, i) => rv(h("li", {}, h("b", {}, String(i + 1)), t), i)))),

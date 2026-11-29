@@ -30,9 +30,17 @@
 .drk-rv.in{opacity:1;transform:none}
 
 /* celular */
-.drk-phone{position:relative;aspect-ratio:390/844;border:3px solid var(--ink);border-radius:44px;background:var(--ink);padding:10px;box-shadow:var(--sh2)}
-.drk-screen{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:var(--cy)}
-.drk-notch{position:absolute;z-index:2;top:16px;left:50%;width:30%;height:22px;border-radius:12px;background:var(--ink);transform:translateX(-50%)}
+/* iPhone 15 Pro: moldura de titânio, bordas pretas finas, Dynamic Island e botões laterais */
+.drk-phone{position:relative;aspect-ratio:390/844;padding:11px;border-radius:56px;
+  background:linear-gradient(145deg,#8E8D89 0%,#3D3C3A 18%,#6E6C68 46%,#2A2A28 70%,#8A8985 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),inset 0 0 0 3px #1C1C1E,0 1px 0 rgba(255,255,255,.4),0 30px 60px -18px rgba(11,11,15,.55),0 12px 24px -12px rgba(11,11,15,.45)}
+.drk-phone::before,.drk-phone::after{content:"";position:absolute;width:4px;border-radius:3px;background:linear-gradient(90deg,#3A3937,#8A8985 60%,#4A4946)}
+.drk-phone::before{left:-3px;top:17%;height:6%;box-shadow:0 calc(var(--h,1px) * 0) 0 #555,0 70px 0 0 #6B6A67,0 135px 0 0 #6B6A67}
+.drk-phone::after{right:-3px;top:27%;height:11%}
+.drk-screen{position:relative;width:100%;height:100%;border-radius:46px;overflow:hidden;background:#000;box-shadow:0 0 0 2px #050505}
+.drk-notch{position:absolute;z-index:3;top:20px;left:50%;width:30%;height:26px;border-radius:20px;background:#000;transform:translateX(-50%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}
+.drk-notch::after{content:"";position:absolute;right:16%;top:50%;width:9px;height:9px;border-radius:50%;transform:translateY(-50%);background:radial-gradient(circle at 35% 35%,#2B3A55,#07090E 70%)}
+.drk-phone .drk-screen::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;border-radius:inherit;background:linear-gradient(125deg,rgba(255,255,255,.10),transparent 32%)}
 .drk-shots img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.03);transition:opacity .45s ease,transform .6s var(--sp)}
 .drk-shots img.on{opacity:1;transform:none}
 
@@ -107,7 +115,7 @@
 .drk-dev{display:grid;gap:12px;justify-items:center}
 .drk-dev-l{font-size:14px;font-weight:800;padding:6px 14px;border-radius:999px;background:var(--ink);color:#fff}
 .drk-phone.demo{width:100%;max-width:340px}
-.drk-phone.demo iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--cy)}
+.drk-phone.demo iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--cy);padding-top:44px;background:#3DD5F7}
 .drk-lap{width:100%;border:var(--bd);border-radius:20px;overflow:hidden;background:#fff;box-shadow:var(--sh2)}
 .drk-lap-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:var(--bd);background:#fff}
 .drk-lap-bar i{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);background:var(--pk)}
@@ -226,3 +234,15 @@
   .drk-mq-run{flex-wrap:wrap;width:auto;justify-content:center}
 }
 @media (max-width:760px){.drk-lg.big{grid-row:auto}}
+
+/* barra de status do iPhone */
+.drk-screen{background:var(--sb,#3DD5F7);transition:background .45s ease}
+.drk-sb{position:absolute;z-index:2;left:0;right:0;top:0;height:48px;display:flex;align-items:center;justify-content:space-between;padding:6px 26px 0 34px;color:#0B0B0F;font:700 15px/1 -apple-system,"SF Pro Text",system-ui,sans-serif;letter-spacing:-.01em}
+.drk-phone:is(.hero,.sticky) .drk-shots{position:absolute;left:0;right:0;bottom:0;top:44px}
+.drk-sb-ic{display:flex;gap:5px;align-items:center}
+.drk-sb-ic i{display:block;background:#0B0B0F}
+.drk-sb-ic .sig{width:17px;height:11px;-webkit-mask:linear-gradient(90deg,#000 0 3px,transparent 3px 4.6px,#000 4.6px 7.6px,transparent 7.6px 9.2px,#000 9.2px 12.2px,transparent 12.2px 13.8px,#000 13.8px) ,linear-gradient(0deg,#000 0 100%);mask:linear-gradient(to top,#000 0 100%);clip-path:polygon(0 70%,18% 70%,18% 100%,0 100%,0 70%,27% 48%,45% 48%,45% 100%,27% 100%,27% 48%,54% 25%,72% 25%,72% 100%,54% 100%,54% 25%,81% 0,100% 0,100% 100%,81% 100%,81% 0)}
+.drk-sb-ic .wifi{width:15px;height:11px;clip-path:path("M7.5 11 L4.6 7.6 A4.2 4.2 0 0 1 10.4 7.6 Z M2.4 5.3 A7.4 7.4 0 0 1 12.6 5.3 L11.3 6.6 A5.6 5.6 0 0 0 3.7 6.6 Z M0 3 A10.8 10.8 0 0 1 15 3 L13.7 4.3 A9 9 0 0 0 1.3 4.3 Z")}
+.drk-sb-ic .bat{position:relative;width:25px;height:12px;border-radius:4px;background:transparent;box-shadow:inset 0 0 0 1.2px rgba(11,11,15,.45)}
+.drk-sb-ic .bat::before{content:"";position:absolute;inset:2px;border-radius:2px;background:#0B0B0F}
+.drk-sb-ic .bat::after{content:"";position:absolute;right:-3px;top:4px;width:1.6px;height:4px;border-radius:0 1px 1px 0;background:rgba(11,11,15,.45)}

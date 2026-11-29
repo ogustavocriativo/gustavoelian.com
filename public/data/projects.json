@@ -4231,15 +4231,15 @@
    "featured": true,
    "title": "DriftKids",
    "kind": "Marca, app web e painel de gestão",
-   "client": "DriftKids · Balneário Camboriú, SC",
+   "client": "DriftKids",
    "year": "2026",
    "fronts": [
     "branding",
     "web"
    ],
    "summary": "Marca e sistema de aluguel de triciclos elétricos de drift para crianças: o pai lê o QR do totem, escolhe, paga no Pix e acompanha a corrida pelo celular, sem baixar app. O dono controla frota, pontos, preços e caixa num painel ao vivo.",
-   "cover": "img/cases/driftkids/og.jpg",
-   "coverPoster": "img/cases/driftkids/og.jpg",
+   "cover": "video/driftkids/capa.jpg",
+   "coverPoster": "video/driftkids/capa.jpg",
    "theme": {
     "bg": "#FFFFFF",
     "ink": "#0B0B0F",
@@ -4263,8 +4263,7 @@
       "Identidade visual",
       "App do pai",
       "Painel do dono",
-      "Pix e cartão",
-      "Cidade-teste: Balneário Camboriú"
+      "Pix e cartão"
      ],
      "screens": [
       "01-inicio",
@@ -4648,7 +4647,8 @@
       }
      ]
     }
-   ]
+   ],
+   "coverVideo": "video/driftkids/capa.mp4"
   },
   {
    "id": "fazenda-encantada-loja",
