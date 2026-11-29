@@ -353,7 +353,8 @@
     // a carinha ;) ou :) do fim da frase ganha a cor de destaque (azul no claro, verde no escuro)
     if (hh.sub) document.getElementById("heroSub").replaceChildren(...String(hh.sub).split(/(\s*[;:]-?[)D]\s*$)/).filter(Boolean).map((t) => (/^\s*[;:]-?[)D]\s*$/.test(t) ? h("em", {}, " " + t.trim()) : t)));
     if (hh.photo?.key) { const ph = document.getElementById("heroPhoto"); if (ph) { ph.src = media(hh.photo); ph.removeAttribute("width"); ph.removeAttribute("height"); ph.alt = hh.photoAlt || "Gustavo Elian"; const st = focusStyle(hh.photo); if (st) ph.setAttribute("style", st); } }
-    (hh.cards || []).forEach((cd, i) => {
+    // os balões só seguem o Studio depois de salvos na versão comercial (v2); antes disso ficam os serviços do HTML
+    (hh.cardsV === 2 ? hh.cards || [] : []).forEach((cd, i) => {
       const el = document.querySelector(`.datum.d${i + 1}`); if (!el || !cd.title) return;
       const isNext = el.classList.contains("next");
       const k = isNext && /^doutorado$/i.test(cd.k || "") ? "Processo seletivo do Doutorado" : cd.k;
@@ -363,12 +364,12 @@
     });
     const svc = document.querySelectorAll("#services .svc");
     (c.services || []).forEach((x, i) => { if (!svc[i]) return; svc[i].querySelector("h3").textContent = x.title; svc[i].querySelector("p").textContent = x.text; });
-    if (!c.about) return;
+    if (!c.about || c.about.v !== 2) return;
     const set = (id, v) => { const el = document.getElementById(id); if (el && v) el.textContent = v; };
     set("sobre-h", c.about.title); set("aboutYears", c.about.years); set("aboutYearsLabel", c.about.yearsLabel); set("aboutCap", c.about.caption);
     if (c.about.photos?.length) aboutSlides(c.about.photos);
     if (c.about.text?.length) document.getElementById("aboutText").replaceChildren(...c.about.text.map((t) => h("p", {}, t)));
-    const prof = (c.trail || []).filter((t) => !/^(pesquisa|livro|eventos|congressos|mestrado|doutorado|acad)/i.test(t.k || ""));
+    const prof = (c.trail || []).filter((t) => !/^(pesquisa|livro|eventos|congressos|mestrado|doutorado|acad|docência)/i.test(t.k || ""));
     if (prof.length) document.getElementById("trail").replaceChildren(...prof.map((t) => h("div", { class: "it rv in" }, t.k ? h("small", {}, t.k) : null, h("h3", {}, t.title), t.text ? h("p", {}, t.text) : null)));
   }).catch(() => {});
   loadData().then((data) => { works(data); academia(data); universitario(data); interestPop(data); experience(data); moodboard(data); numbers(data); quotes(data); reveal(); })

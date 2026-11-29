@@ -1857,23 +1857,22 @@ h("button", { class: "btn ghost small", type: "button", onclick: () => { e.galle
 const SITE_DEFAULT = {
   hero: { title: "Ei, sou o Gustavo Elian.", sub: "Vem conhecer um pouco do meu trabalho ;)", hand: "",
     lead: "Crio sites, sistemas e o reposicionamento da sua marca. Direção criativa com um repertório que pode fazer total sentido pra você!",
-    cards: [{ k: "Mestrado", title: "História Social", sub: "PPGH · Unimontes", href: "" }, { k: "Processo seletivo do Doutorado", title: "Comunicação", sub: "PPGCom, FCS · UERJ", href: "https://lattes.cnpq.br/6725725752399564" }, { k: "Já fui professor", title: "Design Gráfico", sub: "SENAI e FADENORTE", href: "" }] },
+    cards: [{"k": "Marca", "title": "Identidade visual", "sub": "Naming, logo e manual", "href": ""}, {"k": "Web", "title": "Sites e sistemas", "sub": "Lojas, apps e painéis", "href": ""}, {"k": "Comunicação", "title": "Campanhas e redes", "sub": "Direção criativa e eventos", "href": ""}], cardsV: 2 },
   services: [
     { title: "Sites e landing pages", text: "Páginas que explicam rápido o que você oferece e levam o visitante até o contato." },
     { title: "Sistemas e produtos digitais", text: "Interfaces pensadas como sistema, com componentes, estados e fluxos consistentes." },
     { title: "Identidade visual", text: "Naming, logo, manual de marca e aplicações reais, do cartão à fachada." },
     { title: "Campanhas e comunicação", text: "Linhas criativas, eventos, ativações e narrativa visual com base em análise semiótica." },
   ],
-  about: { title: "Por que um designer estuda o século XIX?", years: "1888–1890", yearsLabel: "Recorte da pesquisa", caption: "ALCAR Sudeste 2026 · visualidade da imprensa brasileira",
-    text: ["Sou publicitário, designer e mestrando em História Social pelo PPGH/Unimontes. Na dissertação, investigo a Gazeta de Notícias e como a imprensa brasileira do fim do século XIX usava imagem e texto para convencer.",
-      "É o mesmo desafio de qualquer marca hoje: ser lida, entendida e lembrada. Por isso cada decisão de cor, fonte e layout nos meus projetos tem um porquê que você pode defender."] },
+  about: { v: 2, title: "Marca, site e sistema pensados juntos.", years: "+10", yearsLabel: "anos criando marcas", caption: "",
+    text: ["Sou publicitário e designer. Desde 2015 crio identidades visuais, sites, sistemas e campanhas para marcas, shoppings, clínicas, eventos e instituições.", "Trabalho do diagnóstico à entrega: cada decisão de cor, fonte e layout tem um porquê que você pode defender, e o projeto sai pronto para usar, com manual, painel e suporte."] },
   trail: [
     { k: "Marca", title: "Live go de marca e naming", text: "Implantação da marca Afya no Centro Universitário FIPMoc." },
-    { k: "Docência", title: "Professor de Design Gráfico", text: "Professor visitante no SENAI CFP Luiz de Paula, 2025–2026." },
-    { k: "Pesquisa", title: "Mestrado em História Social", text: "PPGH/Unimontes. Dissertação sobre a Gazeta de Notícias (1888–1890)." },
-    { k: "Livro", title: "Organizador de coletânea", text: "Estudos em História Política: Poder e Relações Sociais." },
-    { k: "Eventos", title: "Comissão científica", text: "Presidente da comissão científica do II ENEHISP, com sistema e comunicação do evento." },
-    { k: "Congressos", title: "ALCAR Sudeste 2026", text: "Apresentação de pesquisa sobre a visualidade da imprensa brasileira." },
+    { k: "Shopping", title: "Coordenação de marketing", text: "Ibi Shopping: campanhas, rebranding e ativações, 2025." },
+    { k: "Direção", title: "Direção de criação", text: "Foco Hub Market, 2026." },
+    { k: "Varejo", title: "Trade e CRM", text: "Montes Claros Shopping, 2024." },
+    { k: "Personalidade", title: "Gestão de marca", text: "Camila Simeone durante A Fazenda, 2024." },
+    { k: "Setor público", title: "Coordenação de design", text: "Prefeitura Municipal de Bocaiúva, 2020." },
   ],
 };
 async function renderSiteContent() {
@@ -1883,6 +1882,9 @@ async function renderSiteContent() {
   if (!c.hero?.title) c.hero = JSON.parse(JSON.stringify(SITE_DEFAULT.hero));
   while (c.hero.cards.length < 3) c.hero.cards.push({ ...SITE_DEFAULT.hero.cards[c.hero.cards.length] });
   if (!c.services?.length) c.services = JSON.parse(JSON.stringify(SITE_DEFAULT.services));
+  // versão comercial: balões, Sobre e trajetória acadêmicos saem da página inicial (ficam em /academico)
+  if (c.hero.cardsV !== 2) { c.hero.cards = JSON.parse(JSON.stringify(SITE_DEFAULT.hero.cards)); c.hero.cardsV = 2; }
+  if (c.about?.v !== 2) { c.about = { ...JSON.parse(JSON.stringify(SITE_DEFAULT.about)), photos: [] }; c.trail = JSON.parse(JSON.stringify(SITE_DEFAULT.trail || [])); }
   let dirty = false;
   const status = h("span", { class: "pf-state", role: "status" }, "Tudo salvo");
   const touch = () => { dirty = true; status.textContent = "Alterações não salvas"; status.className = "pf-state warn"; };
