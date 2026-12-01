@@ -145,7 +145,7 @@ function infinitepay() {
   const card = (big, t, txt) => h("div", {}, h("strong", {}, big), h("p", {}, h("b", {}, t), " ", txt));
   return h("section", { class: "blk", id: "pagamento-seguro" }, h("span", { class: "eyebrow" }, "Pagamento integrado"), h("h2", {}, "Seu site vende, cobra e confirma o pedido sozinho"),
     h("p", { class: "lead" }, "O checkout da InfinitePay entra no site: o cliente paga com Pix ou cartão, o dinheiro cai na sua conta e o pedido aparece pago no painel, sem conferir comprovante."),
-    h("div", { class: "bonus", style: "grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))" },
+    h("div", { class: "bonus", style: "grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))" },
       card("Pix 0%", "Taxa zero.", "Com desconto automático no Pix, o cliente prefere e o dinheiro cai na hora."),
       card("Até 12x", "Cartão parcelado.", "A taxa vai embutida no preço do site: você recebe o mesmo valor nos dois casos."),
       card("InfiniteTap", "Celular vira maquininha.", "Uma conta só para o site e para as vendas presenciais."),
