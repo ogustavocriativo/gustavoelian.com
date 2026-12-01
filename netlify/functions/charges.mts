@@ -111,6 +111,7 @@ export default async (req: Request, context: Context) => {
         id: nid, amount, name, phone: str(b?.phone, 30).replace(/\D/g, ""), desc: str(b?.desc, 160),
         slug: /^[a-z0-9-]{3,60}$/.test(b?.slug || "") ? b.slug : "",
         cardFeePct: Math.max(0, Math.min(15, Number(b?.cardFeePct) || 0)), installments: Math.max(1, Math.min(12, Number(b?.installments) || 1)),
+        ogTitle: str(b?.ogTitle, 120),
         status: "aberta", createdAt: new Date().toISOString(),
         // opções de valor que o cliente escolhe na página (ex.: parcela × à vista); a primeira vira o valor de referência
         ...(Array.isArray(b?.options) && b.options.length ? { options: b.options.slice(0, 4).map((o: any, i: number) => ({ id: `o${i + 1}`, label: str(o?.label, 80), note: str(o?.note, 200), amount: round2(Number(o?.amount)) })).filter((o: any) => o.label && o.amount >= 1) } : {}),

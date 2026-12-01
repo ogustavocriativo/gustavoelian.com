@@ -78,16 +78,19 @@ export default async (req: Request, context: Context) => {
   if (!q) { const to = await aliasOf(slug); if (to) return json({ moved: to }, 410); }
   const admin = await isAdmin(context);
   if (!q || (!q.published && !admin)) return fail("Proposta não encontrada", 404);
-  const settings = await getSettings();
+  // configurações e estado em paralelo (cada leitura no R2 custa uma ida e volta)
+  const [settings, state0] = await Promise.all([getSettings(), req.method === "GET" && !action ? getState(slug) : Promise.resolve(null)]);
 
   if (req.method === "GET" && !action) {
-    let state = await getState(slug);
+    let state: any = state0;
     if (!admin) {
       const last = state.lastViewAt ? Date.parse(state.lastViewAt) : 0;
       const patch: any = { lastViewAt: new Date().toISOString(), views: (state.views || 0) + 1 };
       if (!state.firstViewAt) patch.firstViewAt = patch.lastViewAt;
-      state = await patchState(slug, patch);
-      if (Date.now() - last > 30 * 60 * 1000) await addEvent(slug, { type: "view", city: context.geo?.city || "" });
+      state = { ...state, ...patch };
+      // contagem de visitas sai depois da resposta: o cliente não espera por ela
+      const track = (async () => { await patchState(slug, patch); if (Date.now() - last > 30 * 60 * 1000) await addEvent(slug, { type: "view", city: context.geo?.city || "" }); })().catch(() => {});
+      if (context.waitUntil) context.waitUntil(track); else await track;
     }
     const contractPreview = q.contract?.enabled !== false ? buildContract(q, settings, null, state.selection || {}) : "";
     return json({

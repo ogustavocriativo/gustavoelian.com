@@ -51,11 +51,19 @@ export async function readClientToken(token: string) {
   const parts = String(token || "").split(".");
   if (parts.length !== 4 || parts[0] !== "c") return null;
   const payload = parts.slice(0, 3).join(".");
-  if ((await hmac(payload)) !== parts[3] || Number(parts[2]) < Date.now()) return null;
+  if (!safeEq(await hmac(payload), parts[3]) || Number(parts[2]) < Date.now()) return null;
   return Buffer.from(parts[1], "base64url").toString();
 }
 export function clearSession(context: Context) {
   context.cookies.delete({ name: COOKIE, path: "/" });
+}
+/** Compara assinaturas em tempo constante (não vaza quantos caracteres batem). */
+export function safeEq(a: string, b: string) {
+  const x = enc.encode(String(a)), y = enc.encode(String(b));
+  if (x.length !== y.length) return false;
+  let d = 0;
+  for (let i = 0; i < x.length; i++) d |= x[i] ^ y[i];
+  return d === 0;
 }
 export async function isAdmin(context: Context) {
   const token = context.cookies.get(COOKIE);
@@ -63,7 +71,7 @@ export async function isAdmin(context: Context) {
   if ((Netlify.env.get("SESSION_SECRET") || "").length < 24) return false;
   const i = token.lastIndexOf(".");
   const payload = token.slice(0, i), sig = token.slice(i + 1);
-  if ((await hmac(payload)) !== sig) return false;
+  if (i < 1 || !safeEq(await hmac(payload), sig)) return false;
   const exp = Number(payload.split(".")[1]);
   return exp > Date.now();
 }

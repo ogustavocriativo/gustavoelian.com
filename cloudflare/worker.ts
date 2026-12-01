@@ -83,7 +83,34 @@ const withHeaders = (res: Response, extra: Record<string, string>, cookies: stri
   for (const c of cookies) r.headers.append("set-cookie", c);
   return r;
 };
-const BASE_HEADERS = { "x-robots-tag": "noindex, nofollow" }; // pré-lançamento, igual ao netlify.toml
+// cabeçalhos de segurança em toda resposta (os arquivos estáticos recebem os mesmos via public/_headers)
+const BASE_HEADERS = {
+  "x-robots-tag": "noindex, nofollow", // pré-lançamento, igual ao netlify.toml
+  "strict-transport-security": "max-age=31536000",
+  "x-content-type-options": "nosniff",
+  "referrer-policy": "strict-origin-when-cross-origin",
+  "x-frame-options": "SAMEORIGIN",
+  "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=()",
+};
+// arquivos enviados por clientes/admin: nunca executar HTML/SVG/JS no domínio do site
+const UPLOAD_RE = /^\/api\/(quotes\/[^/]+\/files|historico\/[^/]+\/arquivo|review\/[^/]+\/files|media|p\/[^/]+\/receipt)/;
+const ACTIVE_TYPE = /html|svg|xml|javascript|ecmascript/i;
+function harden(path: string, res: Response) {
+  if (!UPLOAD_RE.test(path) || !ACTIVE_TYPE.test(res.headers.get("content-type") || "")) return res;
+  const r = new Response(res.body, res);
+  r.headers.set("content-security-policy", "sandbox; default-src 'none'");
+  r.headers.set("content-disposition", (r.headers.get("content-disposition") || "attachment").replace(/^inline/, "attachment"));
+  return r;
+}
+// limite de requisições por IP (a regra rateLimit de cada function; no Cloudflare não há o limitador do Netlify)
+const HITS = new Map<string, { n: number; reset: number }>();
+function limited(key: string, limit: number, windowSec: number) {
+  const now = Date.now();
+  const h = HITS.get(key);
+  if (!h || h.reset < now) { HITS.set(key, { n: 1, reset: now + windowSec * 1000 }); if (HITS.size > 5000) HITS.clear(); return false; }
+  h.n++;
+  return h.n > limit;
+}
 
 async function asset(env: any, origin: string, path: string, req: Request) {
   return env.ASSETS.fetch(new Request(origin + path, { headers: req.headers, method: "GET" }));
@@ -113,16 +140,20 @@ const handler = {
       r.keys.forEach((k, i) => (params[k] = decodeURIComponent(m[i + 1])));
       if (path.startsWith("/api/pdf/")) await loadPdfImages(url.origin);
       if (path.startsWith("/api/og/") || path.startsWith("/api/email/") || /^\/api\/previa\/[^/]+\/capa/.test(path)) await prepareResvg(url.origin);
+      const rl = r.mod.config?.rateLimit;
+      const ip = req.headers.get("cf-connecting-ip") || "";
+      if (rl && ip && limited(`${r.re.source}|${ip}`, rl.windowLimit, rl.windowSize)) return withHeaders(new Response(JSON.stringify({ error: "Muitas tentativas. Aguarde um minuto." }), { status: 429, headers: { "content-type": "application/json", "retry-after": String(rl.windowSize) } }), BASE_HEADERS);
       const setCookies: string[] = [];
       try {
         const res: Response = await r.mod.default(req, makeContext(req, params, ctx, setCookies));
-        return withHeaders(res || new Response(null, { status: 204 }), BASE_HEADERS, setCookies);
+        return withHeaders(harden(path, res || new Response(null, { status: 204 })), BASE_HEADERS, setCookies);
       } catch (x: any) {
         console.error(path, x?.stack || x);
         return new Response(JSON.stringify({ error: "Erro interno" }), { status: 500, headers: { "content-type": "application/json" } });
       }
     }
 
+    if (path.startsWith("/api/")) return withHeaders(new Response(JSON.stringify({ error: "Não encontrado" }), { status: 404, headers: { "content-type": "application/json" } }), BASE_HEADERS);
     if (req.method !== "GET" && req.method !== "HEAD") return new Response("Not found", { status: 404 });
     const extra: Record<string, string> = { ...BASE_HEADERS };
     if (path.startsWith("/app/")) extra["cache-control"] = "no-cache";
@@ -151,7 +182,25 @@ const handler = {
 
     // reescritas do netlify.toml
     if (path.startsWith("/projetos/")) return withHeaders(await asset(env, url.origin, "/projeto", req), extra);
-    if (path.startsWith("/pagar/")) return withHeaders(await asset(env, url.origin, "/pagar", req), extra);
+    if (path.startsWith("/pagar/")) {
+      const page = withHeaders(await asset(env, url.origin, "/pagar", req), { ...extra, "cache-control": "no-cache" });
+      // prévia do link no WhatsApp: título e descrição da própria cobrança
+      const cid = path.split("/")[2] || "";
+      const c: any = /^[a-z0-9]{6,12}$/.test(cid) ? await store("charges").get(cid, { type: "json" }).catch(() => null) : null;
+      if (!c || c.status === "cancelada") return page;
+      const brl = (n: number) => "R$ " + Number(n).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const first = String(c.name || "").split(" ")[0];
+      const title = c.ogTitle || (first ? `${first}, seu link de pagamento` : "Link de pagamento · Gustavo Elian");
+      const vals = Array.isArray(c.options) && c.options.length ? c.options.map((o: any) => `${o.label} ${brl(o.amount)}`).join(" · ") : brl(c.amount);
+      const desc = [c.desc, vals, "Pix ou cartão"].filter(Boolean).join(" · ");
+      const set = (v: string) => ({ element(e: any) { e.setAttribute("content", v); } });
+      return new HTMLRewriter()
+        .on("title", { element(e) { e.setInnerContent(`${title} · Gustavo Elian`); } })
+        .on('meta[property="og:title"]', set(title))
+        .on('meta[property="og:description"]', set(desc))
+        .on('meta[name="description"]', set(desc))
+        .transform(page);
+    }
     if (/\.[a-z0-9]{1,6}$/i.test(path)) return withHeaders(res, extra);
     // proposta do cliente: /<slug>, com as metatags de prévia (antiga edge function)
     const page = () => asset(env, url.origin, "/proposta", req);
