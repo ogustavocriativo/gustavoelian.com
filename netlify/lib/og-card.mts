@@ -26,14 +26,27 @@ export const dataUri = (b: ArrayBuffer | Uint8Array) => {
   return `data:image/${sniff(u) || "png"};base64,${Buffer.from(u).toString("base64")}`;
 };
 
-/** Quebra o texto em linhas de no máximo `n` caracteres. */
+/** Quebra em linhas de no máximo `n` caracteres, equilibradas: mesma quantidade de linhas, larguras parecidas (regra editorial do site). */
 function wrap(s: string, n: number, max = 2) {
+  const base = greedy(s, n);
+  if (base.length <= max && base.length > 1) {
+    let lo = 1, hi = n;
+    while (lo < hi) { const mid = (lo + hi) >> 1; if (greedy(s, mid).length <= base.length) hi = mid; else lo = mid + 1; }
+    const b = greedy(s, lo);
+    if (b.length === base.length) return b;
+  }
+  return cut(base, max);
+}
+function cut(out: string[], max: number) {
+  if (out.length > max) { out.length = max; out[max - 1] = out[max - 1].replace(/\s*\S*$/, "") + "…"; }
+  return out;
+}
+function greedy(s: string, n: number) {
   const out: string[] = []; let cur = "";
   for (const w of String(s).split(/\s+/).filter(Boolean)) {
     if ((cur + " " + w).trim().length > n && cur) { out.push(cur); cur = w; } else cur = (cur + " " + w).trim();
   }
   if (cur) out.push(cur);
-  if (out.length > max) { out.length = max; out[max - 1] = out[max - 1].replace(/\s*\S*$/, "") + "…"; }
   return out;
 }
 
@@ -48,7 +61,7 @@ export function cardSvg(c: Card) {
   const y0 = 190;
   const lines = head.map((l, i) => `<text x="80" y="${y0 + 80 + i * (size + 10)}" font-family="LT Wave" font-weight="300" font-size="${size}" fill="#F1F1EC" letter-spacing="-1.5">${esc(l)}</text>`).join("");
   const subY = y0 + 80 + (head.length - 1) * (size + 10) + 52;
-  const sub = c.sub ? wrap(c.sub, hasLogo ? 40 : 56, 1).map((l) => `<text x="82" y="${subY + 20}" font-family="LT Wave" font-weight="300" font-size="28" fill="#B9BAB2">${esc(l)}</text>`).join("") : "";
+  const sub = c.sub ? wrap(c.sub, hasLogo ? 34 : 56, hasLogo ? 2 : 1).map((l, i) => `<text x="82" y="${subY + 20 + i * 36}" font-family="LT Wave" font-weight="300" font-size="28" fill="#B9BAB2">${esc(l)}</text>`).join("") : "";
   const plate = hasLogo
     ? `<rect x="800" y="150" width="320" height="320" rx="40" fill="#FFFFFF"/>
   <image href="${dataUri(c.logo as Uint8Array)}" x="830" y="180" width="260" height="260" preserveAspectRatio="xMidYMid meet"/>` : "";
@@ -75,4 +88,4 @@ export function renderCard(c: Card) {
 export const hash = (s: string) => { let x = 5381; for (const ch of s) x = ((x << 5) + x + ch.charCodeAt(0)) >>> 0; return x.toString(36); };
 
 /** Mude ao alterar o desenho do cartão: invalida as imagens já guardadas. */
-export const CARD_V = "3";
+export const CARD_V = "4";
