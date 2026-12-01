@@ -60,24 +60,28 @@ function hero() {
   const valid = new Date(new Date(q.date + "T12:00:00").getTime() + (q.validDays || 15) * 864e5);
   return h("section", { class: "blk hero" },
     D.preview ? h("p", { class: "notice" }, "Pré-visualização: o link está desativado para o cliente.") : null,
-    h("span", { class: "eyebrow" }, `Proposta · ${dateLong(q.date)}`),
+    h("span", { class: "eyebrow" }, `${q.scopeOnly ? "Escopo" : "Proposta"} · ${dateLong(q.date)}`),
     h("h1", {}, h("small", {}, "Para"), q.client.name),
     q.title ? h("p", { class: "lead", style: "color:var(--fg);font-weight:500" }, q.title) : null,
     q.intro ? h("p", { class: "lead" }, q.intro) : null,
     h("div", { class: "meta" },
-      s.approvedAt ? h("span", { class: "pill ok" }, "Proposta aprovada") : h("span", { class: "pill" }, `Válida até ${valid.toLocaleDateString("pt-BR")}`),
+      q.scopeOnly ? h("span", { class: "pill" }, "Valor a definir depois da sua avaliação") : s.approvedAt ? h("span", { class: "pill ok" }, "Proposta aprovada") : h("span", { class: "pill" }, `Válida até ${valid.toLocaleDateString("pt-BR")}`),
       h("span", { class: "pill" }, `${q.items.length} ${q.items.length > 1 ? "serviços" : "serviço"}`)),
-    h("div", { class: "ctas" },
-      h("a", { class: "btn primary", href: s.approvedAt ? "#pagamento" : "#escolha" }, s.approvedAt ? "Ir para o pagamento" : "Escolher e aprovar"),
-      h("a", { class: "btn ghost", href: `/api/pdf/${slug}/orcamento?download` }, "Baixar PDF")));
+    q.scopeOnly
+      ? h("div", { class: "ctas" },
+        h("a", { class: "btn primary", href: "#servicos" }, "Ver o escopo"),
+        h("a", { class: "btn ghost", href: "#duvidas" }, "Mandar o que você precisa"))
+      : h("div", { class: "ctas" },
+        h("a", { class: "btn primary", href: s.approvedAt ? "#pagamento" : "#escolha" }, s.approvedAt ? "Ir para o pagamento" : "Escolher e aprovar"),
+        h("a", { class: "btn ghost", href: `/api/pdf/${slug}/orcamento?download` }, "Baixar PDF")));
 }
 
 function services() {
   const q = D.quote;
-  return h("section", { class: "blk", id: "servicos" }, h("span", { class: "eyebrow" }, "Serviços"), h("h2", {}, "O que está incluso"),
+  return h("section", { class: "blk", id: "servicos" }, h("span", { class: "eyebrow" }, q.scopeOnly ? "Módulos" : "Serviços"), h("h2", {}, q.scopeOnly ? "O que o sistema faz" : "O que está incluso"),
     h("div", { class: "items" }, ...q.items.map((it, i) => h("article", { class: "item" },
       h("div", {}, h("span", { class: "n" }, String(i + 1).padStart(2, "0")), h("h3", {}, it.title)),
-      h("div", {}, h("div", { class: "price" }, (it.addon ? "+ " : "") + brl(it.price)), it.deadline ? h("div", { class: "dl" }, `Prazo: ${it.deadline}`) : null),
+      h("div", {}, h("div", { class: "price" }, q.scopeOnly ? (it.addon ? "Opcional" : "Base") : (it.addon ? "+ " : "") + brl(it.price)), it.deadline ? h("div", { class: "dl" }, `Prazo: ${it.deadline}`) : null),
       it.description ? h("p", {}, it.description) : null,
       it.deliverables?.length ? h("ul", {}, ...it.deliverables.map((d) => h("li", {}, d))) : null))));
 }
@@ -132,7 +136,7 @@ function chooser() {
 
 function bonuses() {
   if (!D.quote.bonuses?.length) return null;
-  return h("section", { class: "blk" }, h("span", { class: "eyebrow" }, "Bônus"), h("h2", {}, "Incluído ao fechar"),
+  return h("section", { class: "blk" }, h("span", { class: "eyebrow" }, D.quote.bonusEyebrow || "Bônus"), h("h2", {}, D.quote.bonusTitle || "Incluído ao fechar"),
     h("div", { class: "bonus" }, ...D.quote.bonuses.map((b) => h("div", {}, h("strong", {}, b.title), b.text ? h("p", {}, b.text) : null))),
     D.quote.notes ? h("p", { class: "lead", style: "font-size:1rem" }, D.quote.notes) : null);
 }
@@ -174,10 +178,11 @@ function infinitepay() {
 function hospedagem() {
   const x = D.quote.extras || {};
   if (!x.hospedagem) return null;
+  const hasPro = (D.quote.items || []).some((i) => i.id === "pro");
   return h("section", { class: "blk", id: "hospedagem" }, h("span", { class: "eyebrow" }, "Hospedagem e domínio"), h("h2", {}, "Onde o site mora e o endereço que as pessoas digitam"),
     h("div", { class: "bonus" },
-      h("div", {}, h("strong", {}, "Hospedagem segura · US$ 5 por mês"), h("p", {}, "O servidor onde o site fica no ar. Garante o cadeado de segurança (HTTPS), proteção contra invasões, checkout e pedidos funcionando 24 horas e os dados protegidos. No plano Pro, 12 meses ficam por nossa conta.")),
-      h("div", {}, h("strong", {}, `Domínio próprio${x.dominio ? " · " + x.dominio : ""}${x.dominioValor ? " · " + x.dominioValor + "/ano" : ""}`), h("p", {}, "O endereço do site, registrado no seu nome e renovado uma vez por ano. Passa confiança na hora de pagar, protege a marca, aparece no Google e permite e-mail profissional. No plano Pro, 50% de desconto na compra."))));
+      h("div", {}, h("strong", {}, "Hospedagem segura · US$ 5 por mês"), h("p", {}, `O servidor onde o site fica no ar. Garante o cadeado de segurança (HTTPS), proteção contra invasões, o site funcionando 24 horas e os dados protegidos. Cobrada à parte, todo mês.${hasPro ? " No plano Pro, 12 meses ficam por nossa conta." : ""}`)),
+      h("div", {}, h("strong", {}, `Domínio próprio${x.dominio ? " · " + x.dominio : ""}${x.dominioValor ? " · " + x.dominioValor + "/ano" : ""}`), h("p", {}, `O endereço do site, registrado no seu nome e renovado uma vez por ano. Passa confiança, protege a marca, aparece no Google e permite e-mail profissional. Cobrado à parte.${hasPro ? " No plano Pro, 50% de desconto na compra." : ""}`))));
 }
 
 function works() {
@@ -424,7 +429,11 @@ async function load() {
   const pay = await payment();
   const demoBar = D.demo ? h("div", { class: "demo-bar", role: "note" }, h("strong", {}, "Demonstração"), " Proposta fictícia para você ver como funciona. Nada é gravado nem cobrado. ",
     h("button", { type: "button", onclick: () => { try { sessionStorage.removeItem("ge_demo"); } catch {} location.hash = ""; load(); scrollTo(0, 0); } }, "Recomeçar")) : null;
-  app.replaceChildren(...[demoBar, hero(), services(), chooser(), bonuses(), infinitepay(), hospedagem(), works(), attachments(), approve(), pay, questions()].filter(Boolean));
+  const scope = !!D.quote.scopeOnly;
+  if (scope) document.getElementById("topPdf").hidden = true;
+  app.replaceChildren(...(scope
+    ? [hero(), services(), bonuses(), infinitepay(), attachments(), questions()]
+    : [demoBar, hero(), services(), chooser(), bonuses(), infinitepay(), hospedagem(), works(), attachments(), approve(), pay, questions()]).filter(Boolean));
   document.getElementById("foot").replaceChildren(h("span", {}, [D.issuer.name, D.issuer.doc].filter(Boolean).join(" · ")), h("span", {}, D.issuer.email), h("a", { href: "/" }, D.issuer.site));
   if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
 }
