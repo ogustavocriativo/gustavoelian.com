@@ -37,7 +37,10 @@ function clean(input: any, prev: any = {}) {
     attachments: (input.attachments || prev.attachments || []).map((a: any) => ({ ...a, showToClient: a.showToClient !== false })),
     contract: { enabled: input.contract?.enabled !== false, text: str(input.contract?.text, 20000), extra: str(input.contract?.extra, 4000) },
     published: !!input.published,
-    extras: { infinitepay: !!input.extras?.infinitepay, hospedagem: !!input.extras?.hospedagem, dominio: str(input.extras?.dominio, 80), dominioValor: str(input.extras?.dominioValor, 40) },
+    extras: { infinitepay: !!input.extras?.infinitepay, hospedagem: !!input.extras?.hospedagem, dominio: str(input.extras?.dominio, 80), dominioValor: str(input.extras?.dominioValor, 40), ipServico: !!(input.extras?.ipServico ?? prev.extras?.ipServico) },
+    // campos sem tela no Studio (escopo sem preço, propostas ligadas, extras no pagamento, % de entrada): mantidos ao salvar
+    ...Object.fromEntries(["scopeOnly", "switchLabel", "related", "relatedText", "bonusTitle", "bonusEyebrow", "extraItems", "entryPct"]
+      .map((k) => [k, input[k] !== undefined ? input[k] : prev[k]]).filter(([, v]) => v !== undefined)),
   };
 }
 
