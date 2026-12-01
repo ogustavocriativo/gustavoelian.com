@@ -66,7 +66,7 @@ function hero() {
     q.intro ? h("p", { class: "lead" }, q.intro) : null,
     h("div", { class: "meta" },
       q.scopeOnly ? h("span", { class: "pill" }, "Valor a definir depois da sua avaliação") : s.approvedAt ? h("span", { class: "pill ok" }, "Proposta aprovada") : h("span", { class: "pill" }, `Válida até ${valid.toLocaleDateString("pt-BR")}`),
-      h("span", { class: "pill" }, `${q.items.length} ${q.items.length > 1 ? "serviços" : "serviço"}`)),
+      h("span", { class: "pill" }, `${q.items.length} ${q.scopeOnly ? "módulos" : q.items.length > 1 ? "serviços" : "serviço"}`)),
     q.scopeOnly
       ? h("div", { class: "ctas" },
         h("a", { class: "btn primary", href: "#servicos" }, "Ver o escopo"),
@@ -153,12 +153,12 @@ function infinitepay() {
   const step = (n, t, txt) => h("li", {}, h("span", { class: "n" }, n), h("div", {}, h("b", {}, t), h("p", {}, txt)));
   return h("section", { class: "blk ip", id: "pagamento-seguro" },
     h("div", { class: "ip-top" }, h("span", { class: "eyebrow" }, "Pagamento integrado"), h("span", { class: "ip-logo" }, h("img", { src: IMG + "logo.svg", alt: "InfinitePay", width: 939, height: 210 }))),
-    h("h2", {}, "Seu site vende, cobra e confirma o pedido sozinho"),
+    h("h2", {}, (D.quote.scopeOnly || D.quote.extras?.ipServico) ? "A proposta cobra e confirma o pagamento sozinha" : "Seu site vende, cobra e confirma o pedido sozinho"),
     h("div", { class: "ip-hero" },
       h("div", {},
         h("p", { class: "lead" }, "O checkout da InfinitePay entra no site: o cliente paga com Pix ou cartão, o dinheiro cai na sua conta e o pedido aparece pago no painel, sem conferir comprovante."),
         h("ol", { class: "ip-steps" },
-          step("1", "O cliente escolhe", "Monta o pedido no cardápio do site."),
+          step("1", "O cliente escolhe", (D.quote.scopeOnly || D.quote.extras?.ipServico) ? "Escolhe a opção na proposta que você mandou." : "Monta o pedido no cardápio do site."),
           step("2", "Paga no checkout", "Pix ou cartão, na página segura da InfinitePay."),
           step("3", "Pedido confirmado", "Você recebe o aviso e o cliente, o comprovante no e-mail."))),
       h("figure", { class: "ip-fig" }, h("img", { src: IMG + "aprovado.webp", alt: "Celular mostrando a tela “Pagamento aprovado”", width: 1000, height: 1001, loading: "lazy", decoding: "async" }))),
@@ -430,7 +430,7 @@ async function load() {
   const demoBar = D.demo ? h("div", { class: "demo-bar", role: "note" }, h("strong", {}, "Demonstração"), " Proposta fictícia para você ver como funciona. Nada é gravado nem cobrado. ",
     h("button", { type: "button", onclick: () => { try { sessionStorage.removeItem("ge_demo"); } catch {} location.hash = ""; load(); scrollTo(0, 0); } }, "Recomeçar")) : null;
   const scope = !!D.quote.scopeOnly;
-  if (scope) document.getElementById("topPdf").hidden = true;
+  if (scope) document.getElementById("topPdf").style.display = "none";
   app.replaceChildren(...(scope
     ? [hero(), services(), bonuses(), infinitepay(), attachments(), questions()]
     : [demoBar, hero(), services(), chooser(), bonuses(), infinitepay(), hospedagem(), works(), attachments(), approve(), pay, questions()]).filter(Boolean));
