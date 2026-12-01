@@ -114,7 +114,7 @@ function chooser() {
   } }), ...content);
   for (const p of q.packages) {
     const pr = price({ packageId: p.id });
-    opts.append(radio(p.id, [h("div", {}, h("strong", {}, p.name), p.highlight ? h("span", { class: "tag" }, p.tag || "Maior economia") : null),
+    opts.append(radio(p.id, [h("div", {}, h("strong", {}, p.name), p.highlight ? h("span", { class: "tag" }, (p.tag || "Maior economia") + (pr.full > pr.cash ? ` · desconto de ${brl(pr.full - pr.cash)}` : "")) : null),
       h("div", { class: "v" }, pr.full > pr.cash ? h("s", {}, brl(pr.full)) : null, brl(pr.cash)),
       h("small", {}, `${q.items.filter((i) => p.itemIds.includes(i.id)).map((i) => i.title).join(" + ")} · ou ${pr.n}x de ${brl(pr.card / pr.n)} no cartão`)]));
   }

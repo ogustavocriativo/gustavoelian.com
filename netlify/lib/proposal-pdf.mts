@@ -264,7 +264,7 @@ export async function buildProposalPdf(q: any, s: any, st: any, origin: string, 
     if (hl) { p.shadow(M, top, cardW, bh, 22); p.rrect(M, top, cardW, bh, 22, { fill: hex("#E9EEF5") }); }
     else p.rrect(M, top, cardW, bh, 22, { fill: hex("#34363B"), border: hex("#5B5E63"), bw: 0.8 });
     if (hl) {
-      const tag = `${k.tag || "Maior economia"}${pr.full > pr.cash ? " · " + brl(pr.full - pr.cash) : ""}`.toUpperCase();
+      const tag = `${k.tag || "Maior economia"}${pr.full > pr.cash ? " · desconto de " + brl(pr.full - pr.cash) : ""}`.toUpperCase();
       const tw = p.f.med.widthOfTextAtSize(tag, 10) + tag.length * 1.6 + 28;
       p.rrect(M + cardW - tw - 24, top - 13, tw, 26, 13, { fill: C.ink });
       p.spaced(tag, M + cardW - tw - 10, top - 5, 10, C.white, 1.6);
