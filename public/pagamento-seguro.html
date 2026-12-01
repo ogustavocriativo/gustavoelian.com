@@ -142,7 +142,14 @@ footer img{height:18px;width:auto}
   #taxas h3{margin-top:14px!important}
   #taxas .note{margin-top:6px}
   #taxas .big{font-size:1.4rem!important}
-  #taxas{break-inside:auto}
+  #taxas{break-inside:auto;break-before:page}
+  #estrategia{break-inside:auto;padding-top:18px}
+  #estrategia .grid{margin-top:12px}
+  .dark-sec .split{grid-template-columns:1.6fr .4fr!important}
+  .dark-sec .split figure img{max-height:150px!important}
+  .dark-sec .list{gap:6px;margin-top:12px}
+  .dark-sec .lead,#estrategia .lead{font-size:1rem;margin-top:8px}
+  #estrategia .card{padding:12px 14px}
   #taxas .wrap > .eyebrow{display:none}
 }
 </style>
@@ -215,9 +222,32 @@ footer img{height:18px;width:auto}
       <div><b>✓</b><p>Aceita cartão por aproximação direto no app</p></div>
       <div><b>✓</b><p>As vendas somam no mesmo plano de taxas do site</p></div>
       <div><b>✓</b><p>Tudo no mesmo extrato: online e presencial</p></div>
+      <div><b>✓</b><p>Uma conta só: celular no balcão, link do site para quem compra de longe e um link de pagamento próprio do site para vendas presenciais</p></div>
+      <div><b>✓</b><p>Pagou, você recebe a notificação na hora e o pedido já aparece pago</p></div>
     </div>
   </div>
   <figure><img src="/img/infinitepay/maos.webp" alt="Mão aproximando um cartão de um celular com o InfiniteTap" width="1000" height="1000" loading="lazy"></figure>
+</div></section>
+
+<!-- 5b. Estratégia de preço -->
+<section id="estrategia"><div class="wrap">
+  <span class="eyebrow">Estratégia de preço</span>
+  <h2>A taxa vai no preço. O Pix ganha o desconto.</h2>
+  <p class="lead">No site, o preço já leva a taxa do cartão. Quem paga no Pix recebe automaticamente um desconto do mesmo valor da taxa. Você recebe o mesmo valor nos dois casos, e o cliente tem um motivo para escolher o Pix, que cai na hora.</p>
+  <div class="grid g3">
+    <article class="card rv"><span class="n">R$ 50,00</span><h3>O que você quer receber</h3><p>O valor do risoto, já com a sua margem.</p></article>
+    <article class="card rv"><span class="n">R$ 52,19</span><h3>Preço no site (cartão)</h3><p>Com a taxa de 4,20% do checkout embutida. Pagou no cartão, você recebe R$ 50,00.</p></article>
+    <article class="card dark rv"><span class="n" style="color:#7CF08C">R$ 50,00</span><h3>No Pix, desconto automático</h3><p>O site aplica o desconto da taxa. O cliente economiza e o dinheiro cai na hora.</p></article>
+  </div>
+  <p class="note">Conta do preço com taxa: valor desejado ÷ (1 − taxa). Ex.: 50 ÷ (1 − 0,042) = R$ 52,19. Para vendas pela maquininha ou InfiniteTap, o app também tem a opção “Repassar taxa”.</p>
+  <div class="grid g2" style="margin-top:28px">
+    <article class="card rv"><h3>Incluso no site</h3><ul><li>Checkout InfinitePay com Pix e cartão</li><li>Desconto automático no Pix</li><li>Confirmação automática do pagamento no painel</li><li>Link de pagamento do próprio site para vendas presenciais</li></ul></article>
+    <article class="card rv"><h3>Sob consulta</h3><ul><li>Módulo de WhatsApp: confirmação do pedido enviada ao cliente</li><li>Consultar disponibilidade</li><li>Consultar preço e condições</li><li>Consultar taxas de entrega</li></ul><p class="note" style="margin-top:6px">Têm custos próprios de serviço, por isso são orçados à parte.</p></article>
+  </div>
+  <div class="card rv" style="margin-top:16px;flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px">
+    <div><h3>Manutenção do site: US$ 5 por mês</h3><p>Servidor, hospedagem e segurança sempre no ar.</p></div>
+    <span class="chip" style="background:#E9FFD9;color:#0A6B1B;font-weight:500">No plano Pro: 1 ano de manutenção por nossa conta</span>
+  </div>
 </div></section>
 
 <!-- 6. Taxas -->
