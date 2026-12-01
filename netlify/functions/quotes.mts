@@ -23,7 +23,7 @@ function clean(input: any, prev: any = {}) {
       id: str(i.id, 30) || shortCode(5), title: str(i.title, 160), description: str(i.description, 1000),
       deliverables: (Array.isArray(i.deliverables) ? i.deliverables : String(i.deliverables || "").split("\n"))
         .map((d: string) => str(d, 200).trim()).filter(Boolean).slice(0, 20),
-      price: typeof i.price === "number" ? i.price : num(i.price), deadline: str(i.deadline, 80),
+      price: typeof i.price === "number" ? i.price : num(i.price), deadline: str(i.deadline, 80), addon: !!i.addon,
     })),
     packages: (input.packages || []).slice(0, 10).map((p: any) => ({
       id: str(p.id, 30) || shortCode(5), name: str(p.name, 160), itemIds: (p.itemIds || []).map(String),

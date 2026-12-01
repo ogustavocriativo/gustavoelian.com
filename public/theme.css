@@ -12,3 +12,6 @@ html.dark .theme-sw .moon{display:block}
 .top-r{display:flex;align-items:center;gap:8px}
 @media (prefers-reduced-motion:reduce){.theme-sw .kn,.theme-sw .tr{transition:none}}
 .top-r .btn{white-space:nowrap}
+
+/* Regra editorial do site e do Studio: equilibrar as palavras entre as linhas (larguras parecidas, sem linha órfã curta). */
+h1,h2,h3,h4,h5,h6,p,li,dt,dd,small,figcaption,blockquote,label,legend,td,th,caption,.lead,.eyebrow,.btn,button{text-wrap:balance}

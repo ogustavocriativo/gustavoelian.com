@@ -303,3 +303,6 @@
 .drk-fl-c img{display:block;height:100%;width:auto}
 @keyframes drkFl{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.drk-fl-run,.drk-orbit{animation:none}}
+
+/* Regra editorial do site e do Studio: equilibrar as palavras entre as linhas (larguras parecidas, sem linha órfã curta). */
+h1,h2,h3,h4,h5,h6,p,li,dt,dd,small,figcaption,blockquote,label,legend,td,th,caption,.lead,.eyebrow,.btn,button{text-wrap:balance}

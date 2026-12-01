@@ -202,3 +202,6 @@
 @keyframes gzDate{0%,30%{opacity:0;transform:translateY(6px)}40%,85%{opacity:1;transform:none}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.gz-paper,.gz-brasao,.gz-title,.gz-rule,.gz-date{animation:none;clip-path:none;opacity:1;transform:translateX(-50%)}.gz-title,.gz-rule,.gz-date{transform:none}}
 .acv-idlogo{display:block;flex:none;width:20px;height:20px;background:var(--accent-ink);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+
+/* Regra editorial do site e do Studio: equilibrar as palavras entre as linhas (larguras parecidas, sem linha órfã curta). */
+h1,h2,h3,h4,h5,h6,p,li,dt,dd,small,figcaption,blockquote,label,legend,td,th,caption,.lead,.eyebrow,.btn,button{text-wrap:balance}

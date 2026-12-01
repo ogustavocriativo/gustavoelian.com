@@ -500,3 +500,6 @@ select.in{min-width:0;max-width:100%;text-overflow:ellipsis}
 }
 @media (max-width:600px) and (pointer:coarse){ body.typing .nav{transform:translateY(110%)} }
 .note-box{padding:12px 14px;border-radius:14px;background:var(--warn-soft)}
+
+/* Regra editorial do site e do Studio: equilibrar as palavras entre as linhas (larguras parecidas, sem linha órfã curta). */
+h1,h2,h3,h4,h5,h6,p,li,dt,dd,small,figcaption,blockquote,label,legend,td,th,caption,.lead,.eyebrow,.btn,button{text-wrap:balance}

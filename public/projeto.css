@@ -292,3 +292,6 @@ dialog.pf-dlg form{position:sticky;bottom:0;padding:10px;background:#fff;text-al
 @media (prefers-reduced-motion:reduce){.logo-anim .la-mark,.logo-anim .la-echo{animation:none}}
 .hero.poster h1.plogo{line-height:0;margin:4px 0 2px}
 .hero.poster h1.plogo img{width:min(560px,100%);height:auto;display:block;filter:drop-shadow(0 10px 30px rgba(0,0,0,.35))}
+
+/* Regra editorial do site e do Studio: equilibrar as palavras entre as linhas (larguras parecidas, sem linha órfã curta). */
+h1,h2,h3,h4,h5,h6,p,li,dt,dd,small,figcaption,blockquote,label,legend,td,th,caption,.lead,.eyebrow,.btn,button{text-wrap:balance}

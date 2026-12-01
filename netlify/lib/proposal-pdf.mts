@@ -44,15 +44,26 @@ class P {
   measure(s: string, size: number, font: keyof F, w: number, lh?: number) {
     const n = this.wrap(String(s ?? ""), this.f[font], size, w).length; return n ? (n - 1) * (lh || size * 1.4) + size * 1.25 : 0;
   }
+  // Regra editorial: as palavras são equilibradas entre as linhas (mesmo nº de linhas, larguras parecidas, sem linha órfã curta).
   wrap(text: string, font: PDFFont, size: number, width: number) {
+    const greedy = (words: string[], w: number) => {
+      const ls: string[] = []; let line = "";
+      for (const word of words) {
+        const t = line ? line + " " + word : word;
+        if (font.widthOfTextAtSize(t, size) > w && line) { ls.push(line); line = word; } else line = t;
+      }
+      ls.push(line); return ls;
+    };
     const out: string[] = [];
     for (const para of text.split("\n")) {
-      let line = "";
-      for (const word of para.split(/\s+/).filter(Boolean)) {
-        const t = line ? line + " " + word : word;
-        if (font.widthOfTextAtSize(t, size) > width && line) { out.push(line); line = word; } else line = t;
+      const words = para.split(/\s+/).filter(Boolean);
+      let ls = greedy(words, width);
+      if (ls.length > 1) {
+        let lo = Math.max(...words.map((x) => font.widthOfTextAtSize(x, size))), hi = width;
+        for (let k = 0; k < 14 && hi - lo > 0.5; k++) { const mid = (lo + hi) / 2; if (greedy(words, mid).length > ls.length) lo = mid; else hi = mid; }
+        ls = greedy(words, hi);
       }
-      out.push(line);
+      out.push(...ls);
     }
     return out.filter((l, i) => l || i < out.length - 1);
   }
@@ -179,7 +190,7 @@ export async function buildProposalPdf(q: any, s: any, st: any, origin: string, 
       }
       y += 18;
       p.page.drawLine({ start: { x: M + pad, y: H - y }, end: { x: M + cardW - pad, y: H - y }, thickness: 0.6, color: C.soft }); y += 20;
-      p.text(brl(it.price), M + pad, y, { size: 24, font: "bold", color: C.white });
+      p.text((it.addon ? "+ " : "") + brl(it.price), M + pad, y, { size: 24, font: "bold", color: C.white });
       if (it.deadline) {
         const t = `Prazo de entrega: ${it.deadline}`;
         p.text(t, M + pad, y + 6, { size: 13, font: "reg", color: C.silver, w: innerW, align: "right" });
@@ -316,7 +327,7 @@ export async function buildProposalPdf(q: any, s: any, st: any, origin: string, 
     top += p.text("Seu site vende, cobra e confirma sozinho", M, top, { size: 44, font: "bold", lh: 48, w: W - 2 * M }) + 18;
     top += p.text("Checkout InfinitePay integrado: o cliente paga com Pix ou cartão, o dinheiro cai na sua conta e o pedido aparece pago no painel, sem conferir comprovante.", M, top, { size: 17, font: "light", color: C.soft, w: 640, lh: 25 }) + 30;
     // como funciona
-    const st3: [string, string][] = [["O cliente escolhe", "Monta o pedido no site e toca em pagar."], ["Paga no checkout", "Pix ou cartão no ambiente seguro da InfinitePay."], ["Pedido confirmado", "O pagamento avisa o site e o painel marca como pago."]];
+    const st3: [string, string][] = [["O cliente escolhe", "Monta o pedido no site e toca em pagar."], ["Paga no checkout", "Pix ou cartão no ambiente seguro da InfinitePay."], ["Pedido confirmado", "O painel marca como pago e o cliente recebe o comprovante na hora, no e-mail."]];
     const w3 = (W - 2 * M - 2 * 14) / 3;
     st3.forEach(([t, d], i) => {
       const x = M + i * (w3 + 14), dark = i === 2;

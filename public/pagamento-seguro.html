@@ -23,6 +23,8 @@
 html{scroll-behavior:smooth}
 body{font-family:"LT Wave",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:var(--s4);line-height:1.55;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%;height:auto}
+/* regra editorial: palavras equilibradas nas linhas */
+h1,h2,h3,p,li,small,td,th,.lead,.eyebrow,.btn,.chip{text-wrap:balance}
 a{color:inherit}
 .wrap{width:min(1120px,100% - 32px);margin-inline:auto}
 section{padding:clamp(56px,9vw,112px) 0}
@@ -61,7 +63,7 @@ p{color:var(--ink2)}
 .card.dark{background:var(--ip);color:#fff}
 .card.dark p,.card.dark li{color:#C9C8D6}
 /* benefícios */
-.ben{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px}
+.ben{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:36px}
 .ben .card h3{font-size:1.15rem}
 .ben .big{font-size:2rem;font-weight:500;line-height:1;color:var(--ink)}
 /* bloco escuro */
@@ -133,7 +135,8 @@ footer img{height:18px;width:auto}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .pb{break-before:auto}
   .g3,.online{grid-template-columns:repeat(3,1fr)!important}
-  .ben,.flow{grid-template-columns:repeat(4,1fr)!important}
+  .ben{grid-template-columns:repeat(5,1fr)!important}
+  .flow{grid-template-columns:repeat(4,1fr)!important}
   .flow div{border-right:1px solid var(--line)!important;border-bottom:0!important}
   .hero .wrap{grid-template-columns:1.3fr .7fr!important}
   .split{grid-template-columns:1.2fr .8fr!important}
@@ -183,7 +186,7 @@ footer img{height:18px;width:auto}
   <div class="grid g3">
     <article class="card rv"><span class="n">1</span><h3>O cliente escolhe</h3><p>Navega pelo site, monta o pedido e toca em pagar.</p></article>
     <article class="card rv"><span class="n">2</span><h3>Paga no checkout seguro</h3><p>Pix ou cartão no ambiente da InfinitePay. Os dados do cartão não passam pelo site.</p></article>
-    <article class="card dark rv"><span class="n" style="color:#7CF08C">3</span><h3>Você recebe e o pedido se confirma</h3><p>O pagamento aprovado avisa o site, que marca o pedido como pago no painel.</p></article>
+    <article class="card dark rv"><span class="n" style="color:#7CF08C">3</span><h3>Você recebe e o pedido se confirma</h3><p>O pagamento aprovado avisa o site, que marca o pedido como pago no painel, e o cliente recebe o comprovante na hora, direto no e-mail.</p></article>
   </div>
 </div></section>
 
@@ -195,6 +198,7 @@ footer img{height:18px;width:auto}
     <article class="card rv"><span class="big">0%</span><h3>Pix sem taxa</h3><p>Sem limite mensal, 24 horas por dia.</p></article>
     <article class="card rv"><span class="big">12x</span><h3>Parcelamento</h3><p>Seu cliente parcela no cartão e você recebe tudo junto.</p></article>
     <article class="card rv"><span class="big">1 dia</span><h3>Dinheiro rápido</h3><p>No plano padrão cai em 1 dia útil; há opção de receber na hora.</p></article>
+    <article class="card rv"><span class="big">E-mail</span><h3>Comprovante na hora</h3><p>O cliente recebe o comprovante do pagamento direto no e-mail, sem você enviar nada.</p></article>
     <article class="card rv"><span class="big">Auto</span><h3>Plano que melhora sozinho</h3><p>A taxa cai conforme o faturamento do mês anterior, sem pedir.</p></article>
   </div>
 </div></section>
@@ -206,7 +210,7 @@ footer img{height:18px;width:auto}
   <div class="flow rv">
     <div><small>Site</small><h3>Pedido criado</h3><p>Itens, valor e cliente registrados.</p></div>
     <div><small>InfinitePay</small><h3>Cobrança gerada</h3><p>Link seguro de Pix ou cartão.</p></div>
-    <div><small>Aprovação</small><h3>Pagamento confirmado</h3><p>A InfinitePay avisa o site na hora.</p></div>
+    <div><small>Aprovação</small><h3>Pagamento confirmado</h3><p>A InfinitePay avisa o site e envia o comprovante ao cliente por e-mail.</p></div>
     <div><small>Seu painel</small><h3>Pedido pago</h3><p>Status atualizado, sem print de comprovante.</p></div>
   </div>
   <p class="note">É o mesmo sistema que roda nas propostas do gustavoelian.com: o cliente aprova, paga pelo InfinitePay e o status muda sozinho.</p>

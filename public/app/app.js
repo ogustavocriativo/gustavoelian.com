@@ -636,7 +636,8 @@ async function renderEditor(slug) {
         field("Produto ou serviço *", bind(it, "title", { placeholder: "Ex.: Site institucional" })),
         field("Descrição", bind(it, "description", { rows: 2 }, "textarea")),
         field("Entregáveis", del),
-        h("div", { class: "r2" }, field("Preço (R$)", bind(it, "price", { placeholder: "0,00" }, "money")), field("Prazo", bind(it, "deadline", { placeholder: "10 dias úteis" }))));
+        h("div", { class: "r2" }, field("Preço (R$)", bind(it, "price", { placeholder: "0,00" }, "money")), field("Prazo", bind(it, "deadline", { placeholder: "10 dias úteis" }))),
+        h("label", { class: "check" }, h("input", { type: "checkbox", checked: !!it.addon, onchange: (e) => { it.addon = e.target.checked; markDirty(); } }), h("span", {}, "Adicional (o preço aparece como “+ R$”)")));
     }));
     recalc();
   };

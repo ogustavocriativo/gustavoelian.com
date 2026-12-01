@@ -77,7 +77,7 @@ function services() {
   return h("section", { class: "blk", id: "servicos" }, h("span", { class: "eyebrow" }, "Serviços"), h("h2", {}, "O que está incluso"),
     h("div", { class: "items" }, ...q.items.map((it, i) => h("article", { class: "item" },
       h("div", {}, h("span", { class: "n" }, String(i + 1).padStart(2, "0")), h("h3", {}, it.title)),
-      h("div", {}, h("div", { class: "price" }, brl(it.price)), it.deadline ? h("div", { class: "dl" }, `Prazo: ${it.deadline}`) : null),
+      h("div", {}, h("div", { class: "price" }, (it.addon ? "+ " : "") + brl(it.price)), it.deadline ? h("div", { class: "dl" }, `Prazo: ${it.deadline}`) : null),
       it.description ? h("p", {}, it.description) : null,
       it.deliverables?.length ? h("ul", {}, ...it.deliverables.map((d) => h("li", {}, d))) : null))));
 }
@@ -105,7 +105,7 @@ function chooser() {
     sel.itemIds = [...itemChecks.querySelectorAll("input:checked")].map((x) => x.value);
     if (!sel.itemIds.length) { toast("Escolha pelo menos um serviço"); sel.itemIds = [it.id]; itemChecks.querySelector(`input[value="${it.id}"]`).checked = true; }
     persist();
-  } }), `${it.title} · ${brl(it.price)}`)));
+  } }), `${it.title} · ${it.addon ? "+ " : ""}${brl(it.price)}`)));
   const radio = (id, content) => h("label", { class: "opt" }, h("input", { type: "radio", name: "opt", value: id, disabled: locked, checked: (sel.packageId || "avulso") === id, onchange: () => {
     sel.packageId = id === "avulso" ? null : id;
     if (!sel.packageId && !sel.itemIds?.length) sel.itemIds = q.items.map((i) => i.id);
@@ -149,7 +149,7 @@ function infinitepay() {
       card("Pix 0%", "Taxa zero.", "Com desconto automático no Pix, o cliente prefere e o dinheiro cai na hora."),
       card("Até 12x", "Cartão parcelado.", "A taxa vai embutida no preço do site: você recebe o mesmo valor nos dois casos."),
       card("InfiniteTap", "Celular vira maquininha.", "Uma conta só para o site e para as vendas presenciais."),
-      card("Automático", "Gestão integrada.", "Pagou, o pedido se confirma e você recebe a notificação.")),
+      card("Automático", "Gestão integrada.", "Pagou, o pedido se confirma, você recebe a notificação e o cliente recebe o comprovante na hora, no e-mail.")),
     h("div", { class: "ctas" },
       h("a", { class: "btn primary", href: `/pagamento-seguro?para=${para}`, target: "_blank" }, "Ver como funciona e as taxas"),
       h("a", { class: "btn ghost", href: CONVITE_IP, target: "_blank", rel: "noopener" }, "Abrir conta InfinitePay")));

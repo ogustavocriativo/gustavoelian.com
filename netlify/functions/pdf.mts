@@ -44,11 +44,15 @@ class Doc {
         for (const ch of w) { if (font.widthOfTextAtSize(part + ch, size) > width && part) { words.push(part); part = ch; } else part += ch; }
         if (part) words.push(part);
       }
-      for (const word of words) {
-        const test = line ? line + " " + word : word;
-        if (font.widthOfTextAtSize(test, size) > width && line) { lines.push(line); line = word; } else line = test;
+      // regra editorial: equilibra as palavras entre as linhas (mesmo nº de linhas, larguras parecidas)
+      const greedy = (w: number) => { const ls: string[] = []; let ln = ""; for (const word of words) { const t2 = ln ? ln + " " + word : word; if (font.widthOfTextAtSize(t2, size) > w && ln) { ls.push(ln); ln = word; } else ln = t2; } ls.push(ln); return ls; };
+      let ls = greedy(width);
+      if (ls.length > 1) {
+        let lo = Math.max(...words.map((x) => font.widthOfTextAtSize(x, size))), hi = width;
+        for (let k = 0; k < 14 && hi - lo > 0.5; k++) { const mid = (lo + hi) / 2; if (greedy(mid).length > ls.length) lo = mid; else hi = mid; }
+        ls = greedy(hi);
       }
-      lines.push(line);
+      void line; lines.push(...ls);
     }
     return lines;
   }
@@ -115,7 +119,7 @@ async function quotePdf(q: any, s: any, st: any, origin: string) {
     d.ensure(70); d.rule(12);
     const top = d.y;
     d.text(`${String(i + 1).padStart(2, "0")}  ${it.title}`, { font: "bold", size: 12.5, width: A4[0] - 2 * M - 120 });
-    d.right(brl(it.price), top - 12.5, "bold", 12.5);
+    d.right((it.addon ? "+ " : "") + brl(it.price), top - 12.5, "bold", 12.5);
     if (it.deadline) d.right(`Prazo: ${it.deadline}`, top - 27, "reg", 8.5, C.soft);
     if (it.description) d.text(it.description, { font: "light", size: 10, color: C.soft, width: A4[0] - 2 * M - 120 });
     for (const del of it.deliverables || []) d.text(`•  ${del}`, { size: 9.5, x: M + 8 });

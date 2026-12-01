@@ -46,3 +46,6 @@ html.rv-picking,html.rv-picking *{cursor:crosshair!important}
 .rv-item.done{opacity:.5}
 .rv-toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,8px);opacity:0;padding:10px 16px;border-radius:999px;background:#C5DD63;color:#0A0A0B;font-size:14px;transition:.2s;pointer-events:none}
 .rv-toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* Regra editorial do site e do Studio: equilibrar as palavras entre as linhas (larguras parecidas, sem linha órfã curta). */
+h1,h2,h3,h4,h5,h6,p,li,dt,dd,small,figcaption,blockquote,label,legend,td,th,caption,.lead,.eyebrow,.btn,button{text-wrap:balance}

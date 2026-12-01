@@ -620,3 +620,6 @@ html.dark .menu a.is-on{background:var(--card-2);box-shadow:none}
 @keyframes svc-in{from{opacity:0;translate:24px 0;scale:.9}}
 @media (max-width:600px){.hero .portrait.cutout .datum{width:36%;max-width:36%;padding:9px 10px;border-radius:12px}.hero .portrait.cutout .datum b{font-size:14px}.hero .portrait.cutout .datum small{font-size:10px}}
 @media (prefers-reduced-motion:reduce){.hero .portrait.cutout .datum{animation:none;transition:none}}
+
+/* Regra editorial do site e do Studio: equilibrar as palavras entre as linhas (larguras parecidas, sem linha órfã curta). */
+h1,h2,h3,h4,h5,h6,p,li,dt,dd,small,figcaption,blockquote,label,legend,td,th,caption,.lead,.eyebrow,.btn,button{text-wrap:balance}

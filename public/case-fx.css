@@ -1000,3 +1000,6 @@
 .photos.compact.contain .ph-grid figure{background:var(--chip)}
 .photos.compact.contain .ph-grid img{object-fit:contain}
 #case .photos.compact .ph-grid[style*="--cols:2;--ar:2/3"]{max-width:720px}
+
+/* Regra editorial do site e do Studio: equilibrar as palavras entre as linhas (larguras parecidas, sem linha órfã curta). */
+h1,h2,h3,h4,h5,h6,p,li,dt,dd,small,figcaption,blockquote,label,legend,td,th,caption,.lead,.eyebrow,.btn,button{text-wrap:balance}

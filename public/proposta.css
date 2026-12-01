@@ -111,3 +111,6 @@ textarea{min-height:110px;resize:vertical}
 .demo-bar button{margin-left:auto;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(10,10,11,.25);background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer}
 p.note{margin:0;padding:14px 16px;border-radius:14px;background:var(--bg2,rgba(0,0,0,.04));font-size:.9375rem;line-height:1.55;color:var(--fg2)}
 .pay-opts{display:flex;flex-wrap:wrap;gap:10px}.pay-opts .btn{flex:1 1 240px}
+
+/* Regra editorial do site e do Studio: equilibrar as palavras entre as linhas (larguras parecidas, sem linha órfã curta). */
+h1,h2,h3,h4,h5,h6,p,li,dt,dd,small,figcaption,blockquote,label,legend,td,th,caption,.lead,.eyebrow,.btn,button{text-wrap:balance}
