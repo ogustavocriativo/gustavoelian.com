@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0E0E10">
+<title>Pagamento seguro com InfinitePay · Gustavo Elian</title>
+<meta name="description" content="Como funciona o checkout InfinitePay integrado ao seu site: Pix sem taxa, cartão em até 12x, InfiniteTap e gestão automática dos pedidos.">
+<meta property="og:title" content="Pagamento seguro com InfinitePay">
+<meta property="og:description" content="Checkout integrado, Pix sem taxa, InfiniteTap e pedidos que se confirmam sozinhos.">
+<meta property="og:image" content="https://gustavoelian.com/img/og-proposta.jpg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preload" href="/fonts/LTWave-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"LT Wave";src:url(/fonts/LTWave-Light.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"LT Wave";src:url(/fonts/LTWave-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"LT Wave";src:url(/fonts/LTWave-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"LT Wave";src:url(/fonts/LTWave-Bold.otf) format("opentype");font-weight:700;font-display:swap}
+/* tokens: mesma ID do gustavoelian.com + verde InfinitePay como acento local */
+:root{--bg:#FBFBFA;--card:#F0F0F2;--line:#E2E2E7;--ink:#0E0E10;--ink2:#55575E;--ink3:#6B6E76;--accent:#6699FF;--accent-ink:#2F5FD0;--ip:#171527;--ip-green:#00C21F;--r:28px;
+  --s1:clamp(2.6rem,6vw,4.6rem);--s2:clamp(1.9rem,3.6vw,2.8rem);--s3:1.35rem;--s4:1.0625rem;--s5:.875rem}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:"LT Wave",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:var(--s4);line-height:1.55;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
+section{padding:clamp(56px,9vw,112px) 0}
+.eyebrow{display:inline-block;font-size:var(--s5);letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);font-weight:500;margin-bottom:14px}
+h1{font-size:var(--s1);line-height:1.02;letter-spacing:-.02em;font-weight:500}
+h2{font-size:var(--s2);line-height:1.08;letter-spacing:-.015em;font-weight:500;max-width:22ch}
+h3{font-size:var(--s3);line-height:1.2;font-weight:500}
+p{color:var(--ink2)}
+.lead{font-size:clamp(1.1rem,1.8vw,1.35rem);font-weight:300;max-width:52ch;margin-top:18px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;text-decoration:none;font-weight:500;transition:transform .2s,background .2s}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.primary:hover{transform:translateY(-2px)}
+.btn.ghost{border:1px solid var(--line);background:#fff}
+.btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+/* topo */
+.top{padding:20px 0;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.top img{height:28px;width:auto}
+.top .ip{height:26px}
+/* hero */
+.hero{padding-top:clamp(40px,7vw,80px)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero figure{position:relative;aspect-ratio:1;border-radius:40px;background:radial-gradient(60% 60% at 50% 50%,#E9FFD9 0%,var(--bg) 70%)}
+.hero figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{font-size:var(--s5);padding:7px 14px;border-radius:999px;background:var(--card)}
+/* passos */
+.grid{display:grid;gap:16px;margin-top:36px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--card);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:10px}
+.card .n{font-size:2.4rem;font-weight:500;color:var(--accent-ink);line-height:1}
+.card ul{padding-left:20px;color:var(--ink2);display:grid;gap:4px}
+.card.dark{background:var(--ip);color:#fff}
+.card.dark p,.card.dark li{color:#C9C8D6}
+/* benefícios */
+.ben{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px}
+.ben .card h3{font-size:1.15rem}
+.ben .big{font-size:2rem;font-weight:500;line-height:1;color:var(--ink)}
+/* bloco escuro */
+.dark-sec{background:var(--ip);color:#fff}
+.dark-sec p{color:#C9C8D6}
+.dark-sec .eyebrow{color:#7CF08C}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.split figure img{max-height:460px;margin-inline:auto;object-fit:contain;border-radius:32px;background:#fff}
+.list{display:grid;gap:14px;margin-top:26px}
+.list div{display:flex;gap:14px;align-items:flex-start}
+.list b{flex:none;width:28px;height:28px;border-radius:50%;background:#7CF08C;color:var(--ip);display:grid;place-items:center;font-size:.85rem}
+/* fluxo de gestão */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:36px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff}
+.flow div{padding:24px;border-right:1px solid var(--line)}
+.flow div:last-child{border-right:0;background:#F3FFF1}
+.flow small{font-size:var(--s5);color:var(--ink3);text-transform:uppercase;letter-spacing:.1em}
+/* tabela */
+.tbl{margin-top:32px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#fff}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:16px 20px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-size:var(--s5);text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);font-weight:500;background:var(--card)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:500}
+td.pix{color:#0A8A22;font-weight:500}
+.note{font-size:var(--s5);color:var(--ink3);margin-top:14px;max-width:80ch}
+.online{margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+/* cta */
+.cta{background:var(--card);border-radius:40px;padding:clamp(32px,6vw,64px);display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center}
+footer{padding:32px 0;border-top:1px solid var(--line);font-size:var(--s5);color:var(--ink3)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer a{display:inline-flex;gap:8px;align-items:center;text-decoration:none}
+footer img{height:18px;width:auto}
+/* entrada */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
+.rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hero figure img{animation:none}}
+@media (max-width:900px){
+  .hero .wrap,.split,.cta{grid-template-columns:1fr}
+  .g3,.ben,.flow,.online{grid-template-columns:1fr 1fr}
+  .flow div:nth-child(2){border-right:0}.flow div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+}
+@media (max-width:560px){
+  .g3,.g2,.ben,.flow,.online{grid-template-columns:1fr}
+  .flow div{border-right:0;border-bottom:1px solid var(--line)}
+  th,td{padding:12px 10px;font-size:.9rem}
+}
+/* PDF / impressão: A4 compacto, 3 a 4 páginas */
+@media print{
+  @page{size:A4;margin:12mm}
+  html{font-size:9.5pt}
+  body{background:#fff}
+  section{padding:14px 0}
+  .rv{opacity:1;transform:none}
+  .hero figure img{animation:none}
+  .hero .wrap{grid-template-columns:1.3fr .7fr;gap:24px}
+  .hero figure{width:230px;height:230px;justify-self:end;display:block}
+  .ctas .btn.ghost{display:none}
+  .grid,.ben,.flow,.online{margin-top:14px}
+  .card{padding:16px;break-inside:avoid}
+  .split{grid-template-columns:1.2fr .8fr;gap:24px}
+  .split figure img{max-height:220px}
+  .dark-sec{padding:22px 0;border-radius:18px}
+  .tbl,.flow,.cta{break-inside:avoid}
+  .cta{padding:22px;grid-template-columns:1fr auto}
+  th,td{padding:8px 12px}
+  .wrap{width:100%}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .pb{break-before:auto}
+  .g3,.online{grid-template-columns:repeat(3,1fr)!important}
+  .ben,.flow{grid-template-columns:repeat(4,1fr)!important}
+  .flow div{border-right:1px solid var(--line)!important;border-bottom:0!important}
+  .hero .wrap{grid-template-columns:1.3fr .7fr!important}
+  .split{grid-template-columns:1.2fr .8fr!important}
+  .cta{grid-template-columns:1fr auto!important}
+  .dark-sec,section{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a href="/" aria-label="gustavoelian.com"><img src="/img/logo_gustavo.png" alt="@gustavoelian"></a>
+  <img class="ip" src="/img/infinitepay/logo.svg" alt="InfinitePay">
+</div></header>
+
+<main>
+<!-- 1. Proposta de valor em 5 segundos -->
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="eyebrow" id="para">Pagamento integrado ao seu site</span>
+    <h1>Seu site vende, cobra e confirma o pedido sozinho.</h1>
+    <p class="lead">O checkout da InfinitePay entra direto no site: o cliente paga com Pix ou cartão, o dinheiro cai na sua conta e o pedido aparece pago no seu painel, sem conferir comprovante.</p>
+    <div class="chips"><span class="chip">Pix sem taxa</span><span class="chip">Cartão em até 12x</span><span class="chip">Recebe em 1 dia útil ou na hora</span></div>
+    <div class="ctas">
+      <a class="btn primary invite" href="https://infinitepay.onelink.me/IGWD/ogustavoelian" target="_blank" rel="noopener">Abrir minha conta InfinitePay</a>
+      <a class="btn ghost" href="#taxas">Ver as taxas</a>
+    </div>
+  </div>
+  <figure><img src="/img/infinitepay/aprovado.webp" alt="Celular mostrando a tela “Pagamento aprovado” do InfiniteTap" width="1000" height="1000"></figure>
+</div></section>
+
+<!-- 2. Como funciona -->
+<section><div class="wrap">
+  <span class="eyebrow">Como funciona</span>
+  <h2>Do clique ao dinheiro na conta em três passos.</h2>
+  <div class="grid g3">
+    <article class="card rv"><span class="n">1</span><h3>O cliente escolhe</h3><p>Navega pelo site, monta o pedido e toca em pagar.</p></article>
+    <article class="card rv"><span class="n">2</span><h3>Paga no checkout seguro</h3><p>Pix ou cartão no ambiente da InfinitePay. Os dados do cartão não passam pelo site.</p></article>
+    <article class="card dark rv"><span class="n" style="color:#7CF08C">3</span><h3>Você recebe e o pedido se confirma</h3><p>O pagamento aprovado avisa o site, que marca o pedido como pago no painel.</p></article>
+  </div>
+</div></section>
+
+<!-- 3. Benefícios -->
+<section style="padding-top:0"><div class="wrap">
+  <span class="eyebrow">Benefícios</span>
+  <h2>Mais venda, menos conferência manual.</h2>
+  <div class="ben">
+    <article class="card rv"><span class="big">0%</span><h3>Pix sem taxa</h3><p>Sem limite mensal, 24 horas por dia.</p></article>
+    <article class="card rv"><span class="big">12x</span><h3>Parcelamento</h3><p>Seu cliente parcela no cartão e você recebe tudo junto.</p></article>
+    <article class="card rv"><span class="big">1 dia</span><h3>Dinheiro rápido</h3><p>No plano padrão cai em 1 dia útil; há opção de receber na hora.</p></article>
+    <article class="card rv"><span class="big">Auto</span><h3>Plano que melhora sozinho</h3><p>A taxa cai conforme o faturamento do mês anterior, sem pedir.</p></article>
+  </div>
+</div></section>
+
+<!-- 4. Gestão integrada -->
+<section class="pb" style="padding-top:0"><div class="wrap">
+  <span class="eyebrow">Gestão integrada · pagamento automático</span>
+  <h2>O painel do site já sabe quem pagou.</h2>
+  <div class="flow rv">
+    <div><small>Site</small><h3>Pedido criado</h3><p>Itens, valor e cliente registrados.</p></div>
+    <div><small>InfinitePay</small><h3>Cobrança gerada</h3><p>Link seguro de Pix ou cartão.</p></div>
+    <div><small>Aprovação</small><h3>Pagamento confirmado</h3><p>A InfinitePay avisa o site na hora.</p></div>
+    <div><small>Seu painel</small><h3>Pedido pago</h3><p>Status atualizado, sem print de comprovante.</p></div>
+  </div>
+  <p class="note">É o mesmo sistema que roda nas propostas do gustavoelian.com: o cliente aprova, paga pelo InfinitePay e o status muda sozinho.</p>
+</div></section>
+
+<!-- 5. InfiniteTap -->
+<section class="dark-sec"><div class="wrap split">
+  <div>
+    <span class="eyebrow">InfiniteTap</span>
+    <h2 style="color:#fff">Seu celular vira maquininha.</h2>
+    <p class="lead" style="color:#C9C8D6">Para vender em feiras, entregas e eventos, o cliente aproxima o cartão do seu celular. Sem comprar maquininha.</p>
+    <div class="list">
+      <div><b>✓</b><p>Aceita cartão por aproximação direto no app</p></div>
+      <div><b>✓</b><p>As vendas somam no mesmo plano de taxas do site</p></div>
+      <div><b>✓</b><p>Tudo no mesmo extrato: online e presencial</p></div>
+    </div>
+  </div>
+  <figure><img src="/img/infinitepay/maos.webp" alt="Mão aproximando um cartão de um celular com o InfiniteTap" width="1000" height="1000" loading="lazy"></figure>
+</div></section>
+
+<!-- 6. Taxas -->
+<section id="taxas" class="pb"><div class="wrap">
+  <span class="eyebrow">Taxas por faixa de faturamento mensal</span>
+  <h2>Quanto mais vende, menos paga.</h2>
+  <div class="tbl rv"><table>
+    <thead><tr><th>Faturamento no mês</th><th>Pix</th><th>Débito</th><th>Crédito à vista</th><th>Parcelado 12x</th></tr></thead>
+    <tbody>
+      <tr><td>Até R$ 20 mil</td><td class="pix">Grátis</td><td>1,37%</td><td>3,15%</td><td>12,40%</td></tr>
+      <tr><td>Acima de R$ 20 mil</td><td class="pix">Grátis</td><td>0,85%</td><td>2,89%</td><td>10,12%</td></tr>
+      <tr><td>Acima de R$ 40 mil</td><td class="pix">Grátis</td><td>0,79%</td><td>2,79%</td><td>9,56%</td></tr>
+      <tr><td>Acima de R$ 80 mil</td><td class="pix">Grátis</td><td>0,75%</td><td>2,69%</td><td>8,99%</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Maquininha e InfiniteTap, plano “Em 1 dia útil” (parcelas antecipadas), bandeiras Visa e Mastercard. O plano é atualizado todo mês pelo faturamento do mês anterior.</p>
+  <h3 style="margin-top:40px">Vendas online pelo checkout (link de pagamento)</h3>
+  <div class="online">
+    <article class="card rv"><span class="big" style="font-size:1.8rem;color:#0A8A22">Grátis</span><p>Pix</p></article>
+    <article class="card rv"><span class="big" style="font-size:1.8rem">4,20%</span><p>Crédito à vista</p></article>
+    <article class="card rv"><span class="big" style="font-size:1.8rem">16,66%</span><p>Parcelado em 12x</p></article>
+  </div>
+  <p class="note">Checkout online no plano “Em 1 dia útil”, com antecipação inclusa. Fonte: infinitepay.io/taxas, consultado em 1º de dezembro de 2026. As taxas podem mudar; confira no site da InfinitePay antes de contratar.</p>
+</div></section>
+
+<!-- 7. Chamada -->
+<section style="padding-top:0"><div class="wrap">
+  <div class="cta rv">
+    <div><span class="eyebrow">Próximo passo</span><h2>Abra a conta e eu conecto tudo ao seu site.</h2><p class="lead">A conta é sua e o dinheiro cai direto nela. Eu faço a integração com o site e o painel.</p></div>
+    <a class="btn primary invite" href="https://infinitepay.onelink.me/IGWD/ogustavoelian" target="_blank" rel="noopener">Abrir minha conta</a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>InfinitePay e InfiniteTap são marcas da CloudWalk. Imagens: material de divulgação InfinitePay.</span>
+  <a href="https://gustavoelian.com" target="_blank" rel="noopener">Desenvolvido por <img src="/img/logo_gustavo.png" alt="@gustavoelian"></a>
+</div></footer>
+
+<script>
+/* link de convite do Gustavo: todo botão de abrir conta usa este endereço */
+const CONVITE = "https://infinitepay.onelink.me/IGWD/ogustavoelian";
+document.querySelectorAll(".invite").forEach((a) => (a.href = CONVITE));
+/* ?para=Nome personaliza o topo (ex.: ?para=Ôh%20Pote!) */
+const para = new URLSearchParams(location.search).get("para");
+if (para) document.getElementById("para").textContent = "Proposta · " + para.slice(0, 60);
+/* entrada suave ao rolar */
+const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add("on"), io.unobserve(e.target))), { threshold: .15 });
+document.querySelectorAll(".rv").forEach((el) => io.observe(el));
+window.addEventListener("beforeprint", () => document.querySelectorAll(".rv").forEach((el) => el.classList.add("on")));
+</script>
+</body>
+</html>
