@@ -236,6 +236,7 @@ export async function buildProposalPdf(q: any, s: any, st: any, origin: string, 
       y += p.text(pr.title, x + 20, y, { size: 19, font: "bold", w: gw - 40, lh: 23 }) + 8;
       const sm = p.wrap(pr.summary || "", p.f.light, 13, gw - 40).slice(0, 3);
       p.text(sm.join(" ") + (p.wrap(pr.summary || "", p.f.light, 13, gw - 40).length > 3 ? "…" : ""), x + 20, y, { size: 13, font: "light", color: C.soft, w: gw - 40, lh: 18.5 });
+      if (!pr.url && pr.case) p.link(x, y0, gw, ch, `${origin}/projetos/${pr.id}`); // case no portfólio: o card abre a página do projeto
       if (pr.url) {
         const u = pr.url.replace(/^https?:\/\//, "");
         p.text(u, x + 20, y0 + ch - 34, { size: 11.5, font: "med", color: C.accentInk, w: gw - 40 });
