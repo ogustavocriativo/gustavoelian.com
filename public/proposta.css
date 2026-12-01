@@ -54,7 +54,11 @@ section.blk>h2{font-size:clamp(1.75rem,4vw,2.5rem)}
 .opt .v{text-align:right;font-weight:700;white-space:nowrap}
 .opt .v s{display:block;font-weight:400;color:var(--fg2);font-size:.8125rem}
 .opt small{grid-column:2/-1;color:var(--fg2);font-size:.875rem}
-.opt .tag{display:inline-block;margin-left:8px;font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase;background:var(--accent);color:var(--on-accent);padding:3px 8px;border-radius:999px;vertical-align:2px}
+.opt .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.opt .tag{display:inline-flex;align-items:center;white-space:nowrap;text-wrap:nowrap;font-size:.6875rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;line-height:1.2;background:var(--accent);color:var(--on-accent);padding:5px 10px;border-radius:999px}
+.opt .tag.off{background:transparent;color:var(--accent-ink);box-shadow:inset 0 0 0 1px currentColor;letter-spacing:.04em}
+.opt>div{min-width:0}
+.opt strong{display:block;text-wrap:pretty}
 .opt:has(input:checked){border-color:var(--accent);background:var(--surface2)}
 .subitems{grid-column:2/-1;display:flex;flex-direction:column;gap:4px;margin-top:6px}
 .subitems label{display:flex;gap:10px;align-items:center;font-size:.9375rem;cursor:pointer}
@@ -114,3 +118,16 @@ p.note{margin:0;padding:14px 16px;border-radius:14px;background:var(--bg2,rgba(0
 
 /* Regra editorial do site e do Studio: equilibrar as palavras entre as linhas (larguras parecidas, sem linha órfã curta). */
 h1,h2,h3,h4,h5,h6,p,li,dt,dd,small,figcaption,blockquote,label,legend,td,th,caption,.lead,.eyebrow,.btn,button{text-wrap:balance}
+
+/* Celular: preço desce para baixo do título, o título usa a largura toda */
+@media (max-width:560px){
+.opt{grid-template-columns:auto 1fr;gap:2px 12px;padding:16px}
+.opt .v{grid-column:2;text-align:left;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-top:10px;font-size:1.375rem;letter-spacing:-.01em}
+.opt .v s{display:inline;order:2;font-size:.8125rem;letter-spacing:0}
+.opt .v:empty{display:none}
+.opt small{grid-column:2;margin-top:4px;line-height:1.45}
+.opt input{margin-top:2px}
+.subitems{grid-column:2;gap:10px;margin-top:12px}
+.subitems label{align-items:flex-start;line-height:1.35}
+.subitems input{flex:none;margin-top:2px}
+}
