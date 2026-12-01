@@ -50,30 +50,62 @@ function greedy(s: string, n: number) {
   return out;
 }
 
-export interface Card { kicker: string; headline: string; sub?: string; cta: string; logo?: ArrayBuffer | Uint8Array | null }
+export interface Card { kicker: string; headline: string; sub?: string; cta: string; logo?: ArrayBuffer | Uint8Array | null; inset?: number; logoMode?: LogoMode }
+
+/* Logo do cliente sempre em PNG branco (sem placa branca): o modo diz como transformar a arte em branco.
+   alpha: arte com fundo transparente → silhueta branca; ink: arte escura sobre fundo claro → só a tinta vira branco;
+   knockout: arte clara sobre fundo escuro (ex.: selo preto com letras brancas) → o fundo some e as letras ficam brancas. */
+export type LogoMode = "alpha" | "ink" | "knockout";
+export function logoMode(bytes: ArrayBuffer | Uint8Array): LogoMode {
+  try {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><image href="${dataUri(bytes)}" width="64" height="64" preserveAspectRatio="xMidYMid meet"/></svg>`;
+    const img: any = new Resvg(svg, { font: { fontFiles: [], loadSystemFonts: false } }).render();
+    const px: Uint8Array = img.pixels;
+    let opaque = 0, clear = 0, dark = 0, light = 0;
+    for (let i = 0; i < px.length; i += 4) {
+      const a = px[i + 3];
+      if (a < 40) { clear++; continue; }
+      opaque++;
+      const l = (0.2126 * px[i] + 0.7152 * px[i + 1] + 0.0722 * px[i + 2]) / 255;
+      if (l < 0.3) dark++; else if (l > 0.7) light++;
+    }
+    if (!opaque) return "alpha";
+    if (dark / opaque > 0.5 && light / opaque > 0.04) return "knockout";
+    if (clear / (opaque + clear) > 0.08) return "alpha";
+    return "ink";
+  } catch { return "alpha"; }
+}
+const WHITE_FILTER: Record<LogoMode, string> = {
+  alpha: "0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0",
+  ink: "0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -0.2126 -0.7152 -0.0722 0 1",
+  knockout: "0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0.2126 0.7152 0.0722 0 0",
+};
 
 export function cardSvg(c: Card) {
   const hasLogo = !!c.logo;
+  const X = c.inset ?? 150; // 150: área segura (o WhatsApp corta as laterais da miniatura); 80 no e-mail
   const textW = hasLogo ? 20 : 26; // caracteres por linha
   const head = wrap(c.headline, textW, 3);
   const size = head.length > 2 ? 54 : 62;
   const kick = esc(String(c.kicker).slice(0, 34));
   const y0 = 190;
-  const lines = head.map((l, i) => `<text x="150" y="${y0 + 80 + i * (size + 10)}" font-family="LT Wave" font-weight="300" font-size="${size}" fill="#F1F1EC" letter-spacing="-1.5">${esc(l)}</text>`).join("");
+  const lines = head.map((l, i) => `<text x="${X}" y="${y0 + 80 + i * (size + 10)}" font-family="LT Wave" font-weight="300" font-size="${size}" fill="#F1F1EC" letter-spacing="-1.5">${esc(l)}</text>`).join("");
   const subY = y0 + 80 + (head.length - 1) * (size + 10) + 52;
-  const sub = c.sub ? wrap(c.sub, hasLogo ? 32 : 48, hasLogo ? 2 : 1).map((l, i) => `<text x="152" y="${subY + 20 + i * 36}" font-family="LT Wave" font-weight="300" font-size="28" fill="#B9BAB2">${esc(l)}</text>`).join("") : "";
+  const sub = c.sub ? wrap(c.sub, hasLogo ? 32 : 48, hasLogo ? 2 : 1).map((l, i) => `<text x="${X + 2}" y="${subY + 20 + i * 36}" font-family="LT Wave" font-weight="300" font-size="28" fill="#B9BAB2">${esc(l)}</text>`).join("") : "";
+  const mode = hasLogo ? c.logoMode || logoMode(c.logo as Uint8Array) : "alpha";
+  const lx = 1200 - X - 300;
   const plate = hasLogo
-    ? `<rect x="760" y="165" width="290" height="290" rx="36" fill="#FFFFFF"/>
-  <image href="${dataUri(c.logo as Uint8Array)}" x="785" y="190" width="240" height="240" preserveAspectRatio="xMidYMid meet"/>` : "";
-  const ctaX = 150, ctaW = 300; // tudo dentro da área segura: o WhatsApp corta as laterais na miniatura
+    ? `<filter id="w" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${WHITE_FILTER[mode]}"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+  <image href="${dataUri(c.logo as Uint8Array)}" x="${lx}" y="160" width="300" height="300" preserveAspectRatio="xMidYMid meet" filter="url(#w)"/>` : "";
+  const ctaX = X, ctaW = 300;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <defs><radialGradient id="g" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#C5DD63" stop-opacity=".5"/><stop offset=".5" stop-color="#56631C" stop-opacity=".22"/><stop offset="1" stop-color="#0A0A0B" stop-opacity="0"/></radialGradient>
   <linearGradient id="b" x1="0" x2="1"><stop offset="0" stop-color="#9DB441"/><stop offset="1" stop-color="#D3EA77"/></linearGradient></defs>
   <rect width="1200" height="630" fill="#0A0A0B"/>
-  <circle cx="${hasLogo ? 905 : 960}" cy="${hasLogo ? 310 : 210}" r="420" fill="url(#g)"/>
+  <circle cx="${hasLogo ? lx + 150 : 960}" cy="${hasLogo ? 310 : 210}" r="420" fill="url(#g)"/>
   ${plate}
-  <image href="${LOGO_LIGHT}" x="150" y="68" width="240" height="44"/>
-  <text x="150" y="${y0}" font-family="LT Wave" font-weight="500" font-size="34" fill="#D3EA77" letter-spacing="1">${kick}</text>
+  <image href="${LOGO_LIGHT}" x="${X}" y="68" width="240" height="44"/>
+  <text x="${X}" y="${y0}" font-family="LT Wave" font-weight="500" font-size="34" fill="#D3EA77" letter-spacing="1">${kick}</text>
   ${lines}${sub}
   <rect x="${ctaX}" y="500" width="${ctaW}" height="80" rx="40" fill="url(#b)"/>
   <text x="${ctaX + 130}" y="550" text-anchor="middle" font-family="LT Wave" font-weight="500" font-size="26" fill="#0A0A0B">${esc(c.cta)}</text>
@@ -88,4 +120,4 @@ export function renderCard(c: Card) {
 export const hash = (s: string) => { let x = 5381; for (const ch of s) x = ((x << 5) + x + ch.charCodeAt(0)) >>> 0; return x.toString(36); };
 
 /** Mude ao alterar o desenho do cartão: invalida as imagens já guardadas. */
-export const CARD_V = "5";
+export const CARD_V = "6";

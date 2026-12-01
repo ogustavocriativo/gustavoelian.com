@@ -9,6 +9,7 @@ import * as m_emails from "../netlify/functions/emails.mts";
 import * as m_reviews from "../netlify/functions/reviews.mts";
 import * as m_academic from "../netlify/functions/academic.mts";
 import { requestDueReviews } from "../netlify/lib/reviews.mts";
+import { sendDueReminders } from "../netlify/lib/charge-reminders.mts";
 import * as m_clientlogo from "../netlify/functions/clientlogo.mts";
 import * as m_delivery from "../netlify/functions/delivery.mts";
 import * as m_files from "../netlify/functions/files.mts";
@@ -139,7 +140,7 @@ const handler = {
       const params: Record<string, string> = {};
       r.keys.forEach((k, i) => (params[k] = decodeURIComponent(m[i + 1])));
       if (path.startsWith("/api/pdf/")) await loadPdfImages(url.origin);
-      if (path.startsWith("/api/og/") || path.startsWith("/api/email/") || /^\/api\/previa\/[^/]+\/capa/.test(path)) await prepareResvg(url.origin);
+      if (path.startsWith("/api/og/") || path.startsWith("/api/cobranca/") || path.startsWith("/api/email/") || /^\/api\/previa\/[^/]+\/capa/.test(path)) await prepareResvg(url.origin);
       const rl = r.mod.config?.rateLimit;
       const ip = req.headers.get("cf-connecting-ip") || "";
       if (rl && ip && limited(`${r.re.source}|${ip}`, rl.windowLimit, rl.windowSize)) return withHeaders(new Response(JSON.stringify({ error: "Muitas tentativas. Aguarde um minuto." }), { status: 429, headers: { "content-type": "application/json", "retry-after": String(rl.windowSize) } }), BASE_HEADERS);
@@ -199,6 +200,7 @@ const handler = {
         .on('meta[property="og:title"]', set(title))
         .on('meta[property="og:description"]', set(desc))
         .on('meta[name="description"]', set(desc))
+        .on('meta[property="og:image"]', set(`${url.origin}/api/cobranca/${cid}/card?t=oi&v=${encodeURIComponent(String(c.updatedAt || c.createdAt || "").slice(0, 19))}`))
         .transform(page);
     }
     if (/\.[a-z0-9]{1,6}$/i.test(path)) return withHeaders(res, extra);
@@ -213,6 +215,9 @@ const handler = {
   RT.env = env; RT.ctx = ctx; SELF = { origin: "https://gustavoelian.com", env, ctx };
   ctx.waitUntil(checkGoogleSignatures().then((r) => console.log("assinaturas", JSON.stringify(r))).catch((x) => console.error("assinaturas", x)));
   // pedidos de avaliação: uma vez por hora (o cron roda a cada 10 min)
+  // lembretes de parcela por e-mail: uma vez por dia, às 9h de Brasília (12h UTC)
+  const now = new Date();
+  if (now.getUTCHours() === 12 && now.getUTCMinutes() < 10) ctx.waitUntil(sendDueReminders().then((r) => console.log("lembretes", JSON.stringify(r))).catch((x) => console.error("lembretes", x)));
   if (new Date().getUTCMinutes() < 10) ctx.waitUntil(requestDueReviews().then((r) => console.log("avaliacoes", JSON.stringify(r))).catch((x) => console.error("avaliacoes", x)));
 };
 export default handler;

@@ -1222,7 +1222,7 @@ function termsSheet(slug, s, rest) {
 /* ================= financeiro ================= */
 async function renderFinance() {
   loading("Financeiro");
-  const [list, settings] = await Promise.all([api("/api/quotes"), getSettings()]);
+  const [list, settings, chargeList] = await Promise.all([api("/api/quotes"), getSettings(), api("/api/charges").catch(() => [])]);
   const pct = Number(settings.payments?.entryPct ?? 60);
   const year = new Date().getFullYear();
   const pays = list.flatMap((q) => (q.state?.payments || []).map((p) => ({ ...p, q }))).sort((a, b) => (a.date < b.date ? 1 : -1));
@@ -1247,9 +1247,86 @@ async function renderFinance() {
     secH("A receber", h("span", { class: "faint", style: "font-size:var(--t-sm)" }, brl(recvTotal))),
     recv.length ? h("div", { class: "list" }, ...recv.map(({ q, rest, next }) => h("a", { class: "row-card glass", href: `#/c/${q.slug}` }, avatar(q.client?.name, next?.due && next.due < today() ? "danger" : "warn"),
       h("div", { class: "who" }, h("strong", {}, q.client?.name), h("div", { class: "sub" }, next ? `${next.label}${next.due ? " · " + dateBR(next.due) : ""}` : "Saldo")), h("div", { class: "amt" }, brlShort(rest), h("small", {}, `de ${brlShort(totalOf(q))}`))))) : emptyState("Nada a receber. Tudo quitado."),
+    secH("Links de pagamento", h("button", { type: "button", onclick: () => chargeSheet(null) }, "Nova cobrança")),
+    chargeList.length ? h("div", { class: "list" }, ...chargeList.slice(0, 30).map((c) => h("button", { class: "row-card glass", type: "button", onclick: () => chargeSheet(c) },
+      avatar(c.name, c.status === "paga" ? "ok" : c.dueDate && c.dueDate < today() ? "danger" : "warn"),
+      h("div", { class: "who" }, h("strong", {}, c.name), h("div", { class: "sub" }, [c.status === "paga" ? "Paga" : c.dueDate ? `Vence ${dateBR(c.dueDate)}` : "Sem vencimento", c.desc].filter(Boolean).join(" · "))),
+      h("div", { class: "amt" }, brlShort(c.amount), c.options?.length ? h("small", {}, `${c.options.length} opções`) : null)))) : emptyState("Crie um link de pagamento avulso: Pix ou cartão, com lembretes por e-mail.", h("button", { class: "btn primary", type: "button", onclick: () => chargeSheet(null) }, icon("plus"), "Nova cobrança")),
     secH("Recebimentos", pays.length ? h("button", { type: "button", onclick: csv }, "Exportar CSV") : null),
     pays.length ? h("div", { class: "glass card" }, ...pays.slice(0, 40).map((p) => h("a", { class: "ledger", href: `#/c/${p.q.slug}`, style: "text-decoration:none;color:inherit;grid-template-columns:auto 1fr auto" },
       h("span", { class: "ic" }, icon("down")), h("div", {}, h("span", {}, p.q.client?.name), h("small", {}, `${dateBR(p.date)} · ${METHODS[p.method] || p.method}${p.note ? " · " + p.note : ""}`)), h("span", { class: "v" }, brl(p.amount))))) : emptyState("Registre os recebimentos nos contratos para acompanhar aqui."));
+}
+
+/* ---------- links de pagamento (cobranças avulsas) ---------- */
+function chargeSheet(c) {
+  const f = (l, el, hint) => h("label", { class: "f" }, h("span", {}, l), el, hint ? h("small", { class: "faint" }, hint) : null);
+  const inp = (v, attrs = {}) => { const el = h("input", { class: "in", ...attrs }); el.value = v ?? ""; return el; };
+  const email = inp(c?.email, { type: "email", placeholder: "cliente@email.com", autocomplete: "off" });
+  const due = inp(c?.dueDate, { type: "date" });
+  const rem = h("input", { type: "checkbox", role: "switch", checked: c ? c.reminders !== false : true });
+  const remHint = "Saem sozinhos às 9h: 3 dias antes, no dia e 3 dias depois do vencimento, se ainda estiver em aberto.";
+  if (c) {
+    const link = `${location.origin}/pagar/${c.id}`;
+    const save = async () => api(`/api/charges/${c.id}`, { method: "PATCH", body: { email: email.value.trim(), dueDate: due.value, reminders: rem.checked } });
+    const send = async (teste, btn) => {
+      btn.disabled = true;
+      try { await save(); const r = await api(`/api/charges/${c.id}/lembrete`, { method: "POST", body: { teste } }); toast(teste ? `Teste enviado para ${r.to}` : `Lembrete enviado para ${r.to}`); haptic(); }
+      catch (x) { toast(x.message); } finally { btn.disabled = false; }
+    };
+    const log = c.reminderLog || {};
+    const sentTxt = Object.entries(log).map(([k, v]) => `${{ antes: "3 dias antes", hoje: "no dia", atraso: "atraso" }[k] || k}: ${dateBR(String(v))}`).join(" · ");
+    sheet(c.name, (close) => [
+      h("p", { class: "muted" }, [c.desc, c.options?.length ? c.options.map((o) => `${o.label} ${brl(o.amount)}`).join(" · ") : brl(c.amount), c.status === "paga" ? `Paga em ${dateBR(c.paidAt)}` : "Em aberto"].filter(Boolean).join(" · ")),
+      h("div", { class: "btns grid2" },
+        h("button", { class: "btn", type: "button", onclick: () => copy(link) }, icon("link"), "Copiar link"),
+        h("a", { class: "btn", href: `https://wa.me/${c.phone ? "55" + String(c.phone).replace(/^55/, "") : ""}?text=${encodeURIComponent(link)}`, target: "_blank", rel: "noopener" }, "WhatsApp")),
+      f("Logo do cliente", (() => { const fi = h("input", { class: "in", type: "file", accept: "image/png,image/jpeg,image/webp" }); fi.addEventListener("change", async () => { const file = fi.files?.[0]; if (!file) return; try { const r = await fetch(`/api/charges/${c.id}/logo`, { method: "PUT", body: file, credentials: "same-origin" }); const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.error || "Erro"); toast("Logo enviada: aparece em branco na prévia e no e-mail"); } catch (x) { toast(x.message); } }); return fi; })(), "PNG, JPG ou WebP. Aparece sempre em branco, sem fundo, na prévia do link e no e-mail."),
+      f("E-mail do cliente", email),
+      f("Vencimento", due),
+      h("label", { class: "switch" }, "Lembretes automáticos por e-mail", rem),
+      h("small", { class: "faint", style: "display:block;margin:-4px 0 12px" }, sentTxt ? `Já enviados: ${sentTxt}` : remHint),
+      c.status !== "paga" ? h("div", { class: "btns grid2" },
+        (() => { const b = h("button", { class: "btn", type: "button", onclick: () => send(true, b) }, "Teste para mim"); return b; })(),
+        (() => { const b = h("button", { class: "btn primary", type: "button", onclick: () => send(false, b) }, icon("send"), "Enviar lembrete agora"); return b; })()) : null,
+      h("div", { class: "btns grid2" },
+        c.status !== "paga" ? h("button", { class: "btn", type: "button", onclick: () => { close(); confirmSheet("Marcar como paga?", "Use quando o cliente pagou por fora do link (transferência, dinheiro).", "Marcar como paga", async () => { await api(`/api/charges/${c.id}`, { method: "PATCH", body: { status: "paga", method: "transferencia" } }); toast("Cobrança paga"); renderFinance(); }); } }, "Marcar como paga") : h("span"),
+        h("button", { class: "btn primary", type: "button", onclick: async () => { try { await save(); toast("Salvo"); close(); renderFinance(); } catch (x) { toast(x.message); } } }, icon("check"), "Salvar")),
+    ]);
+    return;
+  }
+  const name = inp("", { placeholder: "Nome do cliente", autocomplete: "off" });
+  const phone = inp("", { inputmode: "tel", placeholder: "(38) 99999-9999" });
+  const desc = inp("", { placeholder: "Ex.: Sistema jurídico · parcela 1" });
+  const value = inp("", { class: "in money", inputmode: "decimal", placeholder: "0,00" });
+  const fee = h("input", { type: "checkbox", role: "switch", checked: true });
+  const two = h("input", { type: "checkbox", role: "switch" });
+  const o1 = inp("Parcela"), v1 = inp("", { class: "in money", inputmode: "decimal", placeholder: "0,00" }), n1 = inp("", { placeholder: "Ex.: o restante na entrega" }), nx = inp("", { class: "in money", inputmode: "decimal", placeholder: "0,00" });
+  const o2 = inp("À vista"), v2 = inp("", { class: "in money", inputmode: "decimal", placeholder: "0,00" }), n2 = inp("", { placeholder: "Ex.: 5% de desconto" });
+  const optBox = h("div", { hidden: true },
+    h("div", { class: "r2" }, f("Opção 1", o1), f("Valor (R$)", v1)), f("Detalhe da opção 1", n1), f("Próxima parcela depois desta (R$)", nx, "Se preencher, ao pagar a opção 1 a parcela seguinte é criada sozinha."),
+    h("div", { class: "r2" }, f("Opção 2", o2), f("Valor (R$)", v2)), f("Detalhe da opção 2", n2));
+  two.addEventListener("change", () => { optBox.hidden = !two.checked; value.closest("label").hidden = two.checked; });
+  sheet("Nova cobrança", (close) => [
+    f("Cliente", name), h("div", { class: "r2" }, f("WhatsApp", phone), f("E-mail", email)),
+    f("Descrição", desc), f("Valor (R$)", value),
+    h("label", { class: "switch" }, "Duas opções de pagamento (ex.: parcela ou à vista)", two), optBox,
+    h("div", { class: "r2" }, f("Vencimento", due), h("div")),
+    h("label", { class: "switch" }, "Repassar a taxa do cartão (4,39%)", fee),
+    h("label", { class: "switch" }, "Lembretes automáticos por e-mail", rem),
+    h("small", { class: "faint", style: "display:block;margin:-4px 0 12px" }, remHint),
+    h("button", { class: "btn primary", type: "button", onclick: async () => {
+      if (!name.value.trim()) { name.focus(); toast("Informe o cliente"); return; }
+      const options = two.checked ? [
+        { label: o1.value.trim(), amount: parseMoney(v1.value), note: n1.value.trim(), ...(parseMoney(nx.value) > 0 ? { next: { amount: parseMoney(nx.value), desc: `${desc.value.trim() || "Projeto"} · parcela final` } } : {}) },
+        { label: o2.value.trim(), amount: parseMoney(v2.value), note: n2.value.trim() }].filter((o) => o.label && o.amount > 0) : [];
+      const amount = options.length ? options[0].amount : parseMoney(value.value);
+      if (!(amount >= 1)) { toast("Informe o valor"); return; }
+      try {
+        const c2 = await api("/api/charges", { method: "POST", body: { name: name.value.trim(), phone: phone.value, email: email.value.trim(), desc: desc.value.trim(), amount, options, cardFeePct: fee.checked ? 4.39 : 0, dueDate: due.value, reminders: rem.checked, ogTitle: due.value ? "Oi, sua parcela está prestes a vencer" : "" } });
+        close(); copy(`${location.origin}/pagar/${c2.id}`); renderFinance();
+      } catch (x) { toast(x.message); }
+    } }, icon("check"), "Criar e copiar link"),
+  ]);
 }
 
 /* ================= serviços (catálogo) ================= */

@@ -6,6 +6,12 @@ import { brl, fail, getSettings, isAdmin, json, shortCode } from "../lib/core.mt
 import { amountOf, cardAmountOf, charges, markChargePaid, optionOf, round2 } from "../lib/charges.mts";
 import { pixPayload } from "./pay.mts";
 import { ipCreateLink, ipReady } from "../lib/infinitepay.mts";
+import { sendReminder, TITLES } from "../lib/charge-reminders.mts";
+import { CARD_V, renderCard, sniff } from "../lib/og-card.mts";
+import { store } from "../lib/core.mts";
+
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const ID_RE = /^[a-z0-9]{6,12}$/;
 const str = (v: any, max: number) => String(v ?? "").trim().slice(0, max);
@@ -15,6 +21,7 @@ const pub = (c: any, s: any) => ({
   id: c.id, amount: c.amount, amountLabel: brl(c.amount), cardAmount: cardAmountOf(c), cardAmountLabel: brl(cardAmountOf(c)), cardFeePct: Number(c.cardFeePct || 0),
   installments: c.installments || 1, desc: c.desc, name: c.name, status: c.status, paidAt: c.paidAt || null, noticeAt: c.noticeAt || null,
   options: Array.isArray(c.options) && c.options.length ? c.options.map((o: any) => ({ id: o.id, label: o.label, note: o.note || "", amount: o.amount, amountLabel: brl(o.amount), cardAmount: cardAmountOf(c, o.amount), cardAmountLabel: brl(cardAmountOf(c, o.amount)) })) : null,
+  dueDate: c.dueDate || null,
   choice: c.choice?.op || null, paidLabel: c.payment?.amount ? brl(c.payment.amount) : null,
   paidOption: c.status === "paga" && optionOf(c, c.choice?.op) ? { label: optionOf(c, c.choice?.op).label, note: optionOf(c, c.choice?.op).note || "" } : null,
   issuer: s.issuer?.name || "Gustavo Elian", pix: !!s.pix?.key, card: ipReady() || !!Netlify.env.get("STRIPE_SECRET_KEY"), provider: ipReady() ? "infinitepay" : "stripe",
@@ -25,6 +32,23 @@ export default async (req: Request, context: Context) => {
   const id = context.params.id || "";
   const action = context.params.action || "";
   const isPublic = url.pathname.startsWith("/api/pagar/");
+
+  /* ---------- cartão (1200×630) da prévia do link e do e-mail de lembrete ---------- */
+  if (url.pathname.startsWith("/api/cobranca/")) {
+    if (!ID_RE.test(id)) return fail("Cobrança não encontrada", 404);
+    const c: any = await charges().get(id, { type: "json" });
+    if (!c) return fail("Cobrança não encontrada", 404);
+    const t = (["oi", "antes", "hoje", "atraso"].includes(url.searchParams.get("t") || "") ? url.searchParams.get("t") : "oi") as keyof typeof TITLES;
+    const headline = t === "oi" && c.ogTitle ? c.ogTitle : TITLES[t];
+    // logo do cliente: a enviada nesta cobrança ou a da proposta ligada a ela (sempre em branco no cartão)
+    const P = store("previews");
+    const logo: any = (await P.get(`charge-logo/${id}`, { type: "arrayBuffer" }).catch(() => null)) || (c.slug ? await P.get(`quote-logo/${c.slug}`, { type: "arrayBuffer" }).catch(() => null) : null);
+    const key = `cobranca-${id}-${t}-${CARD_V}-${(c.ogTitle || "").length}-${String(c.desc || "").length}-${logo ? logo.byteLength : 0}.png`;
+    const og = store("og-images");
+    let png: any = await og.get(key, { type: "arrayBuffer" }).catch(() => null);
+    if (!png) { png = renderCard({ kicker: String(c.name || "").split(" ")[0], headline: headline + ".", sub: c.desc || "", cta: "Pagar agora", logo, inset: t === "oi" ? 150 : 80 }); await og.set(key, png).catch(() => {}); }
+    return new Response(png, { headers: { "content-type": "image/png", "cache-control": "public, max-age=3600" } });
+  }
 
   /* ---------- público ---------- */
   if (isPublic) {
@@ -112,9 +136,12 @@ export default async (req: Request, context: Context) => {
         slug: /^[a-z0-9-]{3,60}$/.test(b?.slug || "") ? b.slug : "",
         cardFeePct: Math.max(0, Math.min(15, Number(b?.cardFeePct) || 0)), installments: Math.max(1, Math.min(12, Number(b?.installments) || 1)),
         ogTitle: str(b?.ogTitle, 120),
+        email: EMAIL_RE.test(str(b?.email, 160)) ? str(b?.email, 160).toLowerCase() : "",
+        dueDate: DATE_RE.test(b?.dueDate || "") ? b.dueDate : "",
+        reminders: b?.reminders !== false,
         status: "aberta", createdAt: new Date().toISOString(),
         // opções de valor que o cliente escolhe na página (ex.: parcela × à vista); a primeira vira o valor de referência
-        ...(Array.isArray(b?.options) && b.options.length ? { options: b.options.slice(0, 4).map((o: any, i: number) => ({ id: `o${i + 1}`, label: str(o?.label, 80), note: str(o?.note, 200), amount: round2(Number(o?.amount)) })).filter((o: any) => o.label && o.amount >= 1) } : {}),
+        ...(Array.isArray(b?.options) && b.options.length ? { options: b.options.slice(0, 4).map((o: any, i: number) => ({ id: `o${i + 1}`, label: str(o?.label, 80), note: str(o?.note, 200), amount: round2(Number(o?.amount)), ...(Number(o?.next?.amount) >= 1 ? { next: { amount: round2(Number(o.next.amount)), desc: str(o.next.desc, 160) } } : {}) })).filter((o: any) => o.label && o.amount >= 1) } : {}),
       };
       await charges().setJSON(nid, c);
       return json(c, 201);
@@ -125,8 +152,36 @@ export default async (req: Request, context: Context) => {
   const c: any = await charges().get(id, { type: "json" });
   if (!c) return fail("Cobrança não encontrada", 404);
   if (req.method === "GET") return json(c);
+  if (url.pathname.endsWith("/logo")) {
+    const P = store("previews"), k = `charge-logo/${id}`;
+    if (req.method === "DELETE") { await P.delete(k); await charges().setJSON(id, { ...c, logoAt: null, updatedAt: new Date().toISOString() }); return json({ has: false }); }
+    if (req.method !== "PUT") return json({ has: !!(await P.getMetadata(k)) });
+    const buf = await req.arrayBuffer();
+    if (!buf.byteLength || buf.byteLength > 1.5 * 1024 * 1024) return fail("Imagem vazia ou acima de 1,5 MB");
+    if (!sniff(new Uint8Array(buf))) return fail("Use uma imagem PNG, JPG ou WebP");
+    await P.set(k, buf);
+    const at = new Date().toISOString();
+    await charges().setJSON(id, { ...c, logoAt: at, updatedAt: at });
+    return json({ has: true });
+  }
+  if (req.method === "POST" && url.pathname.endsWith("/lembrete")) {
+    const b = await req.json().catch(() => ({}));
+    const kind = ["antes", "hoje", "atraso"].includes(b?.kind) ? b.kind : undefined;
+    const r = await sendReminder(id, kind, url.origin, b?.teste ? (await getSettings()).issuer?.email : undefined);
+    return r.ok ? json(r) : fail(r.error || "Falha ao enviar", 502);
+  }
   if (req.method === "PATCH") {
     const b = await req.json().catch(() => ({}));
+    if (b.status == null) {
+      // dados do lembrete: e-mail, vencimento e liga/desliga
+      const next: any = { ...c, updatedAt: new Date().toISOString() };
+      if (b.email !== undefined) { const e = str(b.email, 160).toLowerCase(); if (e && !EMAIL_RE.test(e)) return fail("E-mail inválido"); next.email = e; }
+      if (b.dueDate !== undefined) { if (b.dueDate && !DATE_RE.test(b.dueDate)) return fail("Data inválida"); if (b.dueDate !== c.dueDate) next.reminderLog = {}; next.dueDate = b.dueDate || ""; }
+      if (b.reminders !== undefined) next.reminders = !!b.reminders;
+      if (b.phone !== undefined) next.phone = str(b.phone, 30).replace(/\D/g, "");
+      await charges().setJSON(id, next);
+      return json(next);
+    }
     if (b.status === "paga") {
       const method = ["pix", "cartao", "transferencia", "dinheiro", "outro"].includes(b.method) ? b.method : "pix";
       const base = amountOf(c, c.choice?.op);
@@ -138,4 +193,4 @@ export default async (req: Request, context: Context) => {
   return fail("Método não permitido", 405);
 };
 
-export const config: Config = { path: ["/api/charges", "/api/charges/:id", "/api/pagar/:id", "/api/pagar/:id/:action"] };
+export const config: Config = { path: ["/api/charges", "/api/charges/:id", "/api/charges/:id/lembrete", "/api/charges/:id/logo", "/api/pagar/:id", "/api/pagar/:id/:action", "/api/cobranca/:id/card"] };

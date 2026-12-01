@@ -16,6 +16,18 @@ export async function markChargePaid(id: string, pay: { amount: number; method: 
   const opt = c.choice?.label ? ` · ${c.choice.label}` : "";
   const next = { ...c, status: "paga", paidAt: at, payment: { ...pay, note: (pay.note || "") + opt, option: c.choice || null, at } };
   await charges().setJSON(id, next);
+  // opção com próxima parcela (ex.: R$ 500 agora + R$ 500 na entrega): a cobrança seguinte nasce sozinha, em aberto
+  const chosen = Array.isArray(c.options) ? c.options.find((o: any) => o.id === c.choice?.op) : null;
+  if (chosen?.next && !c.nextId) {
+    let nid = "";
+    for (const cand of [`${id}2`.slice(0, 12), `${id.slice(0, 9)}${Math.random().toString(36).slice(2, 5)}`]) { if (!(await charges().getMetadata(cand))) { nid = cand; break; } }
+    if (nid) {
+      await charges().setJSON(nid, { id: nid, amount: chosen.next.amount, name: c.name, phone: c.phone || "", email: c.email || "", desc: chosen.next.desc || `${c.desc || "Projeto"} · parcela final`, slug: c.slug || "", cardFeePct: c.cardFeePct || 0, installments: c.installments || 1, ogTitle: "Oi, sua parcela está prestes a vencer", dueDate: "", reminders: true, prevId: id, status: "aberta", createdAt: at });
+      await charges().setJSON(id, { ...next, nextId: nid });
+      try { const { notifyOwner } = await import("./signing.mts");
+        await notifyOwner(`Próxima parcela criada · ${c.name || id}`, [`${c.name || "O cliente"} pagou ${c.choice?.label || "a parcela"}. A parcela seguinte (R$ ${Number(chosen.next.amount).toLocaleString("pt-BR", { minimumFractionDigits: 2 })}) já está em aberto em gustavoelian.com/pagar/${nid}.`, "Defina a data de vencimento no Studio para os lembretes por e-mail saírem sozinhos."], { href: "https://gustavoelian.com/app/#/financeiro", label: "Abrir o Financeiro" }); } catch {}
+    }
+  }
   if (c.slug) {
     const cur = await getState(c.slug);
     const payments = [...(cur.payments || []), { id: pay.ref || `chg-${id}`, amount: pay.amount, date: at.slice(0, 10), method: pay.method, note: pay.note || `Cobrança ${id}`, at }];

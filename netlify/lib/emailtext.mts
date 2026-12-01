@@ -52,13 +52,24 @@ export function prep(kind: Kind, text: string) {
 
 /** Quebra em linhas que cabem na largura (texto rico: palavras com o seu peso, negrito preservado em cada linha). */
 export function wrapLines(kind: Kind, text: string) {
+  // regra editorial: mesma quantidade de linhas que a quebra normal, com larguras equilibradas (menor largura que não cria linha nova)
+  const k = KINDS[kind];
+  const base = layLines(kind, text, k.max);
+  if (base.length < 2) return base;
+  const count = (m: number) => layLines(kind, text, m).length;
+  let lo = Math.floor(k.max * 0.4), hi = k.max;
+  while (hi - lo > 2) { const mid = (lo + hi) >> 1; if (count(mid) <= base.length) hi = mid; else lo = mid; }
+  const bal = layLines(kind, text, hi);
+  return bal.length === base.length ? bal : base;
+}
+function layLines(kind: Kind, text: string, max: number) {
   const k = KINDS[kind], t = prep(kind, text);
   if (!k.rich) {
     const extra = (k.dot ? DOT_W : 0) + (k.arrow ? ARROW_W : 0);
     const lines: string[] = []; let cur = "";
-    for (const w of t.split(" ")) {
+    for (const w of t.replace(/(^|\s)(R\$|US\$|nº) (?=\S)/g, "$1$2\u0000").split(" ").map((x) => x.replace(/\u0000/g, " "))) {
       const test = cur ? `${cur} ${w}` : w;
-      if (cur && measure(test, k.weight, k.size, k.track) + extra > k.max) { lines.push(cur); cur = w; } else cur = test;
+      if (cur && measure(test, k.weight, k.size, k.track) + extra > max) { lines.push(cur); cur = w; } else cur = test;
     }
     if (cur) lines.push(cur);
     return lines.slice(0, 4);
@@ -67,12 +78,18 @@ export function wrapLines(kind: Kind, text: string) {
   for (const para of t.split("\n")) {
     // palavras com o estilo de cada uma
     const words: Run[] = [];
-    runsOf(para).forEach((r) => r.t.split(/(\s+)/).forEach((p) => { if (p.trim()) words.push({ t: p, b: r.b }); else if (p && words.length) words[words.length - 1].t += " "; }));
+    runsOf(para).forEach((r) => r.t.split(/(\s+)/).forEach((p) => {
+      if (p.trim()) {
+        // "R$", "US$" e "nº" nunca ficam sozinhos no fim da linha: colam no valor seguinte
+        const prev = words[words.length - 1];
+        if (prev && prev.b === r.b && /^(R\$|US\$|nº)\s$/.test(prev.t)) prev.t += p; else words.push({ t: p, b: r.b });
+      } else if (p && words.length) words[words.length - 1].t += " ";
+    }));
     let cur: Run[] = [], w = 0;
     const flush = () => { if (cur.length) { cur[cur.length - 1].t = cur[cur.length - 1].t.trimEnd(); out.push(encode(merge(cur))); } cur = []; w = 0; };
     for (const wd of words) {
       const ww = runW(k, { t: wd.t.trimEnd(), b: wd.b });
-      if (cur.length && w + ww > k.max) flush();
+      if (cur.length && w + ww > max) flush();
       cur.push({ ...wd }); w += runW(k, wd);
     }
     flush();
