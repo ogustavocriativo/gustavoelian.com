@@ -3,7 +3,7 @@ import type { Config, Context } from "@netlify/functions";
 import { PDFDocument, PDFName, PDFString, rgb, type PDFFont, type PDFPage } from "pdf-lib";
 import fontkit from "@pdf-lib/fontkit";
 import { LTWaveBold, LTWaveLight, LTWaveMedium, LTWaveRegular, pdf_logo_on_white } from "../lib/assets.mts";
-import { brl, fail, formatDoc, getQuote, getSettings, getState, isAdmin, priceOf, entryPctOf } from "../lib/core.mts";
+import { brl, fail, formatDoc, getQuote, getSettings, getState, isAdmin, priceOf, entryPctOf, quotes } from "../lib/core.mts";
 import catalog from "../../public/data/projects.json" with { type: "json" };
 import { buildProposalPdf } from "../lib/proposal-pdf.mts";
 import { DATE_LINE } from "../lib/contract.mts";
@@ -472,6 +472,14 @@ export default async (req: Request, context: Context) => {
     try { bytes = await certificadoPdf(q, s, st, origin); } catch (x: any) { return fail(x.message, 404); }
     name = `Certificado-${st.delivery.certificate.code}.pdf`;
   } else {
+    // PDF pré-gerado (o plano do Worker tem pouco tempo de CPU para montar o PDF inteiro): vale enquanto a proposta não mudar
+    const meta: any = await quotes().get(`pdfcache/${q.slug}.json`, { type: "json" }).catch(() => null);
+    if (meta && meta.updatedAt === q.updatedAt && !st.approvedAt) {
+      const buf = await quotes().get(`pdfcache/${q.slug}.pdf`, { type: "arrayBuffer" }).catch(() => null);
+      if (buf) return new Response(buf as ArrayBuffer, { headers: { "content-type": "application/pdf", "cache-control": "no-store", "content-disposition": `${new URL(req.url).searchParams.has("download") ? "attachment" : "inline"}; filename="Orcamento-${q.slug}.pdf"` } });
+    }
+    const { loadPdfImages } = await import("../lib/assets.mts");
+    await loadPdfImages(origin);
     const projs = (catalog as any).projects.filter((p: any) => (q.projectIds || []).includes(p.id)).map((p: any) => (p.case ? { ...p, url: `${origin}/projetos/${p.id}` } : p));
     const withImg = await Promise.all(projs.slice(0, 4).map(async (p: any) => {
       if (!p.cover) return p;

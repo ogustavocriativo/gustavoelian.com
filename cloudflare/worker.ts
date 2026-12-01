@@ -139,7 +139,7 @@ const handler = {
       if (!m) continue;
       const params: Record<string, string> = {};
       r.keys.forEach((k, i) => (params[k] = decodeURIComponent(m[i + 1])));
-      if (path.startsWith("/api/pdf/")) await loadPdfImages(url.origin);
+      if (path.startsWith("/api/pdf/") && !path.endsWith("/orcamento")) await loadPdfImages(url.origin);
       if (path.startsWith("/api/og/") || path.startsWith("/api/cobranca/") || path.startsWith("/api/email/") || /^\/api\/previa\/[^/]+\/capa/.test(path)) await prepareResvg(url.origin);
       const rl = r.mod.config?.rateLimit;
       const ip = req.headers.get("cf-connecting-ip") || "";
