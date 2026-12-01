@@ -592,7 +592,7 @@ async function renderProposalDetail(slug) {
 const blankQuote = () => ({
   client: { name: "", company: "", email: "", phone: "" }, title: "", intro: "", date: today(), validDays: 15, category: "",
   items: [{ id: rid(), title: "", description: "", deliverables: [], price: 0, deadline: "" }], packages: [], defaultInstallments: 3,
-  bonuses: [], notes: "", projectIds: [], attachments: [], contract: { enabled: true, text: "" }, published: false,
+  bonuses: [], notes: "", projectIds: [], attachments: [], contract: { enabled: true, text: "" }, published: false, extras: { infinitepay: false, hospedagem: false, dominio: "", dominioValor: "" },
 });
 
 async function renderEditor(slug) {
@@ -678,7 +678,12 @@ async function renderEditor(slug) {
     field("Título", bind(b, "title")), field("Detalhe", bind(b, "text")))));
   const secBonus = card("Bônus e observações", bnBox,
     h("button", { class: "btn", type: "button", onclick: () => { q.bonuses.push({ title: "", text: "" }); markDirty(); drawBonus(); } }, icon("plus"), "Adicionar bônus"),
-    field("Observações (domínio, materiais do cliente, validade)", bind(q, "notes", { rows: 3 }, "textarea")));
+    field("Observações (domínio, materiais do cliente, validade)", bind(q, "notes", { rows: 3 }, "textarea")),
+    h("label", { class: "check" }, h("input", { type: "checkbox", checked: !!q.extras?.infinitepay, onchange: (e) => { q.extras = { ...(q.extras || {}), infinitepay: e.target.checked }; markDirty(); } }),
+      h("span", {}, "Incluir “Pagamento seguro com InfinitePay” na proposta e no PDF")),
+    h("label", { class: "check" }, h("input", { type: "checkbox", checked: !!q.extras?.hospedagem, onchange: (e) => { q.extras = { ...(q.extras || {}), hospedagem: e.target.checked }; markDirty(); } }),
+      h("span", {}, "Incluir “Hospedagem e domínio” na proposta e no PDF")),
+    (() => { q.extras = q.extras || {}; return h("div", { class: "grid2" }, field("Domínio sugerido (ex.: ohpote.com.br)", bind(q.extras, "dominio")), field("Valor anual do domínio (ex.: R$ 40,00)", bind(q.extras, "dominioValor"))); })());
 
   const pgrid = h("div", { class: "projgrid" });
   const drawProjects = (front) => {

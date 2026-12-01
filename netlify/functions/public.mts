@@ -14,6 +14,7 @@ function publicView(q: any) {
     bonuses: q.bonuses, notes: q.notes, projectIds: q.projectIds,
     attachments: (q.attachments || []).filter((a: any) => a.showToClient).map(({ id, name, type, size }: any) => ({ id, name, type, size })),
     contractEnabled: q.contract?.enabled !== false,
+    extras: { infinitepay: !!q.extras?.infinitepay, hospedagem: !!q.extras?.hospedagem, dominio: q.extras?.dominio || "", dominioValor: q.extras?.dominioValor || "" },
   };
 }
 const clip = (v: any, n: number) => String(v ?? "").trim().slice(0, n);

@@ -90,10 +90,11 @@ export async function buildProposalPdf(q: any, s: any, st: any, origin: string, 
   const items = q.items || [];
   const pkgs = q.packages || [];
   const sumAll = items.reduce((t: number, i: any) => t + Number(i.price || 0), 0);
-  const minPrice = Math.min(sumAll || Infinity, ...pkgs.map((k: any) => Number(k.cash) || Infinity), ...items.map((i: any) => Number(i.price) || Infinity));
+  // com pacotes, o "a partir de" é o pacote mais barato (um adicional avulso, como entrega expressa, não vira o preço de entrada)
+  const minPrice = pkgs.length ? Math.min(...pkgs.map((k: any) => Number(k.cash) || Infinity)) : Math.min(sumAll || Infinity, ...items.map((i: any) => Number(i.price) || Infinity));
   const entryPct = Number(s.payments?.entryPct ?? 60);
   const sel = st?.selection;
-  const sections = ["Serviços orçados", projects.length ? "Trabalhos que comprovam a entrega" : "", "Condições e pacotes", (q.bonuses || []).length ? "Bônus inclusos" : "", "Próximos passos"].filter(Boolean);
+  const sections = ["Serviços orçados", projects.length ? "Trabalhos que comprovam a entrega" : "", "Condições e pacotes", (q.bonuses || []).length ? "Bônus inclusos" : "", q.extras?.infinitepay ? "Pagamento seguro com InfinitePay" : "", q.extras?.hospedagem ? "Hospedagem e domínio" : "", "Próximos passos"].filter(Boolean);
   let pageN = 0;
 
   /* 1 · CAPA */
@@ -243,9 +244,10 @@ export async function buildProposalPdf(q: any, s: any, st: any, origin: string, 
   top += p.text(pkgs.length ? "Ao fechar os serviços em conjunto, o investimento total é reduzido." : "Formas de pagamento para os serviços desta proposta.", M, top, { size: 18, font: "light", color: C.silver, w: 600, lh: 26 }) + 34;
   const avulso = { k: { name: "Serviços avulsos", itemIds: items.map((i: any) => i.id), avulso: true }, pr: priceOf(q, {}) };
   // pacotes primeiro (destaque no topo); os avulsos entram como âncora de comparação quando há espaço
-  const blocks = pkgs.length ? [...pkgs.slice(0, 3).map((k: any) => ({ k, pr: priceOf(q, { packageId: k.id }) })).sort((a: any, b: any) => (b.k.highlight ? 1 : 0) - (a.k.highlight ? 1 : 0)), ...(pkgs.length < 3 ? [avulso] : [])] : [avulso];
+  const blocks = pkgs.length ? [...pkgs.map((k: any) => ({ k, pr: priceOf(q, { packageId: k.id }) })).sort((a: any, b: any) => (b.k.highlight ? 1 : 0) - (a.k.highlight ? 1 : 0)).slice(0, 4), ...(pkgs.length < 3 ? [avulso] : [])] : [avulso];
   const avail = H - 140 - top - (q.notes ? 150 : 0);
   const bh = Math.min(300, (avail - (blocks.length - 1) * 22) / blocks.length);
+  const compact = blocks.length >= 4; // 4 opções: cartões mais baixos para caber na página
   for (const { k, pr } of blocks) {
     const hl = !!k.highlight, fg = hl ? C.ink : C.white, sub = hl ? C.soft : C.silver;
     if (hl) { p.shadow(M, top, cardW, bh, 22); p.rrect(M, top, cardW, bh, 22, { fill: hex("#E9EEF5") }); }
@@ -257,17 +259,18 @@ export async function buildProposalPdf(q: any, s: any, st: any, origin: string, 
       p.spaced(tag, M + cardW - tw - 10, top - 5, 10, C.white, 1.6);
     }
     let y = top + 26;
-    y += p.text(`| ${String(k.name || "").trim() || "Pacote completo"}`, M + pad, y, { size: 20, font: "med", color: fg, w: innerW }) + 6;
+    y += p.text(`| ${String(k.name || "").trim() || "Pacote completo"}`, M + pad, y, { size: compact ? 18 : 20, font: "med", color: fg, w: innerW }) + (compact ? 4 : 6);
     const nums = items.map((i: any, n: number) => (k.itemIds || []).includes(i.id) ? String(n + 1).padStart(2, "0") : null).filter(Boolean);
     p.text(`Serviços ${nums.join(", ").replace(/, ([^,]*)$/, " e $1")}`, M + pad, y, { size: 13, font: "reg", color: sub }); y += 22;
     if (pr.full > pr.cash) {
       const t = `De ${brl(pr.full)}`; p.text(t, M + pad, y, { size: 13, font: "reg", color: sub });
       const tw2 = p.f.reg.widthOfTextAtSize(t, 13); p.page.drawLine({ start: { x: M + pad, y: H - y - 8 }, end: { x: M + pad + tw2, y: H - y - 8 }, thickness: 0.8, color: sub });
     }
-    y += 34;
+    y += compact ? 28 : 34;
     const colW = (innerW - 24) / 2, cx2 = M + pad + colW + 24;
-    p.spaced("À vista", M + pad, y, 10, sub, 3); p.spaced("A prazo", cx2, y, 10, sub, 3); y += 20;
-    p.text(brl(pr.cash), M + pad, y, { size: 32, font: "bold", color: fg }); p.text(brl(pr.card), cx2, y, { size: 32, font: "bold", color: fg }); y += 46;
+    p.spaced("À vista", M + pad, y, 10, sub, 3); p.spaced("A prazo", cx2, y, 10, sub, 3); y += compact ? 16 : 20;
+    const ps = compact ? 26 : 32;
+    p.text(brl(pr.cash), M + pad, y, { size: ps, font: "bold", color: fg }); p.text(brl(pr.card), cx2, y, { size: ps, font: "bold", color: fg }); y += compact ? 36 : 46;
     const entry = (pr.cash * entryPct) / 100;
     p.text(`Entrada de ${entryPct}% (${brl(entry)}) + ${100 - entryPct}% (${brl(pr.cash - entry)}) na entrega final e aprovação`, M + pad, y, { size: 12.5, font: "reg", color: sub, w: colW, lh: 17 });
     p.text(`Em até ${pr.installments}x de ${brl(pr.card / pr.installments)} no cartão de crédito`, cx2, y, { size: 12.5, font: "reg", color: sub, w: colW, lh: 17 });
@@ -299,6 +302,93 @@ export async function buildProposalPdf(q: any, s: any, st: any, origin: string, 
       p.spaced(String(i + 1).padStart(2, "0"), x + 24, y0 + 26, 10, C.accent, 3);
       const th = p.text(`| ${b.title}`, x + 24, y0 + 60, { size: 18, font: "med", color: C.white, w: gw - 48, lh: 23 });
       if (b.text) p.text(b.text, x + 24, y0 + 72 + th, { size: 13.5, font: "light", color: C.silver, w: gw - 48, lh: 19 });
+    });
+    p.pageNo(pageN, false);
+  }
+
+  /* 6b · PAGAMENTO SEGURO (InfinitePay) — ligado por proposta no Studio */
+  if (q.extras?.infinitepay) {
+    const CONVITE = "https://infinitepay.onelink.me/IGWD/ogustavoelian";
+    const guia = `${origin}/pagamento-seguro?para=${encodeURIComponent(q.client?.company || name)}`;
+    p.add("light2"); pageN++;
+    p.spaced("Pagamento seguro", M, 66, 12, C.accentInk);
+    top = 150;
+    top += p.text("Seu site vende, cobra e confirma sozinho", M, top, { size: 44, font: "bold", lh: 48, w: W - 2 * M }) + 18;
+    top += p.text("Checkout InfinitePay integrado: o cliente paga com Pix ou cartão, o dinheiro cai na sua conta e o pedido aparece pago no painel, sem conferir comprovante.", M, top, { size: 17, font: "light", color: C.soft, w: 640, lh: 25 }) + 30;
+    // como funciona
+    const st3: [string, string][] = [["O cliente escolhe", "Monta o pedido no site e toca em pagar."], ["Paga no checkout", "Pix ou cartão no ambiente seguro da InfinitePay."], ["Pedido confirmado", "O pagamento avisa o site e o painel marca como pago."]];
+    const w3 = (W - 2 * M - 2 * 14) / 3;
+    st3.forEach(([t, d], i) => {
+      const x = M + i * (w3 + 14), dark = i === 2;
+      p.rrect(x, top, w3, 150, 18, { fill: dark ? C.ink : C.card, border: dark ? undefined : hex("#D5DCE6") });
+      p.text(String(i + 1), x + 18, top + 18, { size: 26, font: "bold", color: dark ? C.accent : C.accentInk });
+      p.text(t, x + 18, top + 58, { size: 15.5, font: "med", color: dark ? C.white : C.ink, w: w3 - 36 });
+      p.text(d, x + 18, top + 84, { size: 12.5, font: "light", color: dark ? C.silver : C.soft, w: w3 - 36, lh: 17 });
+    });
+    top += 150 + 30;
+    // estratégia de preço
+    p.rrect(M, top, W - 2 * M, 196, 20, { fill: C.ink });
+    p.spaced("Estratégia de preço", M + 26, top + 22, 10, C.accent, 3);
+    p.text("A taxa vai no preço. O Pix ganha o desconto.", M + 26, top + 46, { size: 21, font: "bold", color: C.white, w: W - 2 * M - 52 });
+    const ex: [string, string][] = [["R$ 50,00", "o que você quer receber"], ["R$ 52,19", "preço no site, no cartão (taxa de 4,20% embutida)"], ["R$ 50,00", "no Pix, com desconto automático; cai na hora"]];
+    const wx = (W - 2 * M - 52 - 2 * 14) / 3;
+    ex.forEach(([v, t], i) => {
+      const x = M + 26 + i * (wx + 14);
+      p.text(v, x, top + 92, { size: 24, font: "bold", color: i === 2 ? hex("#7CF08C") : C.white });
+      p.text(t, x, top + 126, { size: 12, font: "light", color: C.silver, w: wx, lh: 16 });
+    });
+    top += 196 + 30;
+    // taxas
+    p.spaced("Taxas por faturamento mensal · maquininha e InfiniteTap", M, top, 10, C.gray, 2.4); top += 24;
+    const rows = [["Faturamento", "Pix", "Débito", "Crédito", "12x"], ["Até R$ 20 mil", "Grátis", "1,37%", "3,15%", "12,40%"], ["Acima de R$ 20 mil", "Grátis", "0,85%", "2,89%", "10,12%"], ["Acima de R$ 40 mil", "Grátis", "0,79%", "2,79%", "9,56%"], ["Acima de R$ 80 mil", "Grátis", "0,75%", "2,69%", "8,99%"]];
+    const cols = [0, 210, 320, 430, 550];
+    p.rrect(M, top, W - 2 * M, rows.length * 34 + 10, 16, { fill: C.card, border: hex("#D5DCE6") });
+    rows.forEach((r, i) => {
+      r.forEach((c, j) => p.text(c, M + 20 + cols[j], top + 14 + i * 34, { size: i ? 13 : 10.5, font: i ? (j ? "reg" : "med") : "med", color: i ? (j === 1 ? hex("#0A8A22") : C.ink) : C.gray }));
+      if (i < rows.length - 1) p.page.drawLine({ start: { x: M + 16, y: H - (top + 40 + i * 34) }, end: { x: W - M - 16, y: H - (top + 40 + i * 34) }, thickness: 0.5, color: hex("#E2E6EC") });
+    });
+    top += rows.length * 34 + 22;
+    top += p.text("Checkout online (site): Pix grátis · crédito à vista 4,20% · 12x 16,66%. Plano “Em 1 dia útil”, Visa e Mastercard. Fonte: infinitepay.io/taxas, consultado em 1º/12/2026; as taxas podem mudar.", M, top, { size: 11.5, font: "light", color: C.soft, w: W - 2 * M, lh: 16 }) + 22;
+    // conta única + manutenção
+    const half = (W - 2 * M - 14) / 2;
+    p.rrect(M, top, half, 132, 18, { fill: C.card, border: hex("#D5DCE6") });
+    p.text("Uma conta só", M + 18, top + 18, { size: 15.5, font: "med" });
+    p.text("O celular vira maquininha (InfiniteTap) no balcão e o site tem link de pagamento próprio para vendas presenciais. Pagou, você recebe a notificação na hora.", M + 18, top + 44, { size: 12, font: "light", color: C.soft, w: half - 36, lh: 16.5 });
+    p.rrect(M + half + 14, top, half, 132, 18, { fill: C.card, border: hex("#D5DCE6") });
+    p.text("Incluso × sob consulta", M + half + 32, top + 18, { size: 15.5, font: "med" });
+    p.text("Inclusos: checkout, desconto no Pix e confirmação automática. Sob consulta: módulo de WhatsApp, consulta de disponibilidade, preço e taxas de entrega. Hospedagem segura: US$ 5/mês; no plano Pro, 1 ano por nossa conta e 50% de desconto no domínio.", M + half + 32, top + 44, { size: 12, font: "light", color: C.soft, w: half - 36, lh: 16.5 });
+    top += 132 + 26;
+    // chamadas
+    const bw1 = 260, bw2 = 250;
+    p.rrect(M, top, bw1, 44, 22, { fill: C.ink });
+    p.text("Abrir conta InfinitePay", M, top + 13, { size: 14, font: "med", color: C.white, w: bw1, align: "center" });
+    p.link(M, top, bw1, 44, CONVITE);
+    p.rrect(M + bw1 + 14, top, bw2, 44, 22, { fill: C.card, border: hex("#C9CBCE") });
+    p.text("Ver o guia completo", M + bw1 + 14, top + 13, { size: 14, font: "med", w: bw2, align: "center" });
+    p.link(M + bw1 + 14, top, bw2, 44, guia);
+    p.pageNo(pageN, false);
+  }
+
+  /* 6c · HOSPEDAGEM E DOMÍNIO — ligado por proposta no Studio */
+  if (q.extras?.hospedagem) {
+    const xd = q.extras || {};
+    p.add("light3"); pageN++;
+    p.spaced("Hospedagem e domínio", M, 66, 12, C.accentInk);
+    top = 150;
+    top += p.text("Onde o site mora e o endereço que as pessoas digitam", M, top, { size: 44, font: "bold", lh: 48, w: W - 2 * M }) + 40;
+    const blocks2: [string, string, string, string[]][] = [
+      ["Hospedagem segura", "US$ 5 por mês · no plano Pro, 12 meses por nossa conta", "É o servidor onde o site fica guardado e no ar. É ele que garante a segurança e a integridade do site.", ["Cadeado de segurança (HTTPS) em todas as páginas", "Proteção contra invasões e ataques", "Checkout e pedidos funcionando 24 horas", "Seus dados e os dos clientes protegidos"]],
+      [`Domínio próprio${xd.dominio ? " · " + xd.dominio : ""}`, (xd.dominioValor ? `Valor anual: ${xd.dominioValor}` : "Valor anual conforme o nome escolhido") + " · no plano Pro, 50% de desconto", "É o endereço do site, como suamarca.com.br. Fica registrado no seu nome e é renovado uma vez por ano.", ["Passa confiança na hora de pagar: ninguém digita o cartão num link genérico", "Protege a marca: ninguém registra o seu nome antes de você", "Aparece no Google e fica fácil de lembrar e divulgar", "Permite e-mail profissional com o nome da marca"]],
+    ];
+    blocks2.forEach(([t, tag, d, li], i) => {
+      const bh2 = 420, dark = i === 0;
+      p.rrect(M, top, W - 2 * M, bh2, 22, { fill: dark ? C.ink : C.card, border: dark ? undefined : hex("#D5DCE6") });
+      let y = top + 30;
+      p.spaced(tag, M + 30, y, 10, dark ? hex("#7CF08C") : C.accentInk, 2.2); y += 30;
+      y += p.text(t, M + 30, y, { size: 26, font: "bold", color: dark ? C.white : C.ink, w: W - 2 * M - 60 }) + 14;
+      y += p.text(d, M + 30, y, { size: 16, font: "light", color: dark ? C.silver : C.soft, w: W - 2 * M - 60, lh: 23 }) + 18;
+      li.forEach((l) => { p.text("•", M + 30, y, { size: 16, font: "bold", color: dark ? C.accent : C.accentInk }); y += p.text(l, M + 52, y, { size: 15, font: "reg", color: dark ? C.white : C.ink, w: W - 2 * M - 90, lh: 21 }) + 10; });
+      top += bh2 + 26;
     });
     p.pageNo(pageN, false);
   }

@@ -137,6 +137,33 @@ function bonuses() {
     D.quote.notes ? h("p", { class: "lead", style: "font-size:1rem" }, D.quote.notes) : null);
 }
 
+/* Pagamento seguro com InfinitePay (ligado por proposta no Studio) */
+const CONVITE_IP = "https://infinitepay.onelink.me/IGWD/ogustavoelian";
+function infinitepay() {
+  if (!D.quote.extras?.infinitepay) return null;
+  const para = encodeURIComponent(D.quote.client?.company || D.quote.client?.name || "");
+  const card = (big, t, txt) => h("div", {}, h("strong", {}, big), h("p", {}, h("b", {}, t), " ", txt));
+  return h("section", { class: "blk", id: "pagamento-seguro" }, h("span", { class: "eyebrow" }, "Pagamento integrado"), h("h2", {}, "Seu site vende, cobra e confirma o pedido sozinho"),
+    h("p", { class: "lead" }, "O checkout da InfinitePay entra no site: o cliente paga com Pix ou cartão, o dinheiro cai na sua conta e o pedido aparece pago no painel, sem conferir comprovante."),
+    h("div", { class: "bonus" },
+      card("Pix 0%", "Taxa zero.", "Com desconto automático no Pix, o cliente prefere e o dinheiro cai na hora."),
+      card("Até 12x", "Cartão parcelado.", "A taxa vai embutida no preço do site: você recebe o mesmo valor nos dois casos."),
+      card("InfiniteTap", "Celular vira maquininha.", "Uma conta só para o site e para as vendas presenciais."),
+      card("Automático", "Gestão integrada.", "Pagou, o pedido se confirma e você recebe a notificação.")),
+    h("div", { class: "ctas" },
+      h("a", { class: "btn primary", href: `/pagamento-seguro?para=${para}`, target: "_blank" }, "Ver como funciona e as taxas"),
+      h("a", { class: "btn ghost", href: CONVITE_IP, target: "_blank", rel: "noopener" }, "Abrir conta InfinitePay")));
+}
+
+function hospedagem() {
+  const x = D.quote.extras || {};
+  if (!x.hospedagem) return null;
+  return h("section", { class: "blk", id: "hospedagem" }, h("span", { class: "eyebrow" }, "Hospedagem e domínio"), h("h2", {}, "Onde o site mora e o endereço que as pessoas digitam"),
+    h("div", { class: "bonus" },
+      h("div", {}, h("strong", {}, "Hospedagem segura · US$ 5 por mês"), h("p", {}, "O servidor onde o site fica no ar. Garante o cadeado de segurança (HTTPS), proteção contra invasões, checkout e pedidos funcionando 24 horas e os dados protegidos. No plano Pro, 12 meses ficam por nossa conta.")),
+      h("div", {}, h("strong", {}, `Domínio próprio${x.dominio ? " · " + x.dominio : ""}${x.dominioValor ? " · " + x.dominioValor + "/ano" : ""}`), h("p", {}, "O endereço do site, registrado no seu nome e renovado uma vez por ano. Passa confiança na hora de pagar, protege a marca, aparece no Google e permite e-mail profissional. No plano Pro, 50% de desconto na compra."))));
+}
+
 function works() {
   const ids = D.quote.projectIds || [];
   const list = catalog.projects.filter((p) => ids.includes(p.id));
@@ -381,7 +408,7 @@ async function load() {
   const pay = await payment();
   const demoBar = D.demo ? h("div", { class: "demo-bar", role: "note" }, h("strong", {}, "Demonstração"), " Proposta fictícia para você ver como funciona. Nada é gravado nem cobrado. ",
     h("button", { type: "button", onclick: () => { try { sessionStorage.removeItem("ge_demo"); } catch {} location.hash = ""; load(); scrollTo(0, 0); } }, "Recomeçar")) : null;
-  app.replaceChildren(...[demoBar, hero(), services(), chooser(), bonuses(), works(), attachments(), approve(), pay, questions()].filter(Boolean));
+  app.replaceChildren(...[demoBar, hero(), services(), chooser(), bonuses(), infinitepay(), hospedagem(), works(), attachments(), approve(), pay, questions()].filter(Boolean));
   document.getElementById("foot").replaceChildren(h("span", {}, [D.issuer.name, D.issuer.doc].filter(Boolean).join(" · ")), h("span", {}, D.issuer.email), h("a", { href: "/" }, D.issuer.site));
   if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
 }

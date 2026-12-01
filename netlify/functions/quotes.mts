@@ -37,6 +37,7 @@ function clean(input: any, prev: any = {}) {
     attachments: (input.attachments || prev.attachments || []).map((a: any) => ({ ...a, showToClient: a.showToClient !== false })),
     contract: { enabled: input.contract?.enabled !== false, text: str(input.contract?.text, 20000), extra: str(input.contract?.extra, 4000) },
     published: !!input.published,
+    extras: { infinitepay: !!input.extras?.infinitepay, hospedagem: !!input.extras?.hospedagem, dominio: str(input.extras?.dominio, 80), dominioValor: str(input.extras?.dominioValor, 40) },
   };
 }
 

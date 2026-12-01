@@ -244,9 +244,26 @@ footer img{height:18px;width:auto}
     <article class="card rv"><h3>Incluso no site</h3><ul><li>Checkout InfinitePay com Pix e cartão</li><li>Desconto automático no Pix</li><li>Confirmação automática do pagamento no painel</li><li>Link de pagamento do próprio site para vendas presenciais</li></ul></article>
     <article class="card rv"><h3>Sob consulta</h3><ul><li>Módulo de WhatsApp: confirmação do pedido enviada ao cliente</li><li>Consultar disponibilidade</li><li>Consultar preço e condições</li><li>Consultar taxas de entrega</li></ul><p class="note" style="margin-top:6px">Têm custos próprios de serviço, por isso são orçados à parte.</p></article>
   </div>
-  <div class="card rv" style="margin-top:16px;flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px">
-    <div><h3>Manutenção do site: US$ 5 por mês</h3><p>Servidor, hospedagem e segurança sempre no ar.</p></div>
-    <span class="chip" style="background:#E9FFD9;color:#0A6B1B;font-weight:500">No plano Pro: 1 ano de manutenção por nossa conta</span>
+</div>
+</div></section>
+
+<!-- 5c. Hospedagem e domínio -->
+<section id="hospedagem" style="padding-top:0"><div class="wrap">
+  <span class="eyebrow">Hospedagem e domínio</span>
+  <h2>Onde o site mora e o endereço que as pessoas digitam.</h2>
+  <div class="grid g2">
+    <article class="card rv">
+      <span class="tag" style="align-self:flex-start;font-size:var(--s5);padding:6px 14px;border-radius:999px;background:#E9FFD9;color:#0A6B1B">No plano Pro: 12 meses por nossa conta</span>
+      <h3>Hospedagem segura · US$ 5 por mês</h3>
+      <p>É o servidor onde o site fica guardado e no ar. É ele que garante a segurança e a integridade do site:</p>
+      <ul><li>Cadeado de segurança (HTTPS) em todas as páginas</li><li>Proteção contra invasões e ataques</li><li>Checkout e pedidos funcionando 24 horas</li><li>Seus dados e os dos clientes protegidos</li></ul>
+    </article>
+    <article class="card rv">
+      <span class="tag" style="align-self:flex-start;font-size:var(--s5);padding:6px 14px;border-radius:999px;background:var(--bg);color:var(--accent-ink)" id="domPreco">Valor anual: R$ 108,00 · 50% off no plano Pro</span>
+      <h3>Domínio próprio <span id="domNome" style="color:var(--accent-ink)"></span></h3>
+      <p>É o endereço do site, como <b>suamarca.com.br</b>. Ele é registrado no seu nome e renovado uma vez por ano.</p>
+      <ul><li>Passa confiança na hora de pagar: ninguém digita o cartão num link genérico</li><li>Protege a marca: ninguém registra o seu nome antes de você</li><li>Aparece no Google e fica fácil de lembrar e divulgar</li><li>Permite e-mail profissional com o nome da marca</li></ul>
+    </article>
   </div>
 </div></section>
 
@@ -302,6 +319,9 @@ document.querySelectorAll(".invite").forEach((a) => (a.href = CONVITE));
 /* ?para=Nome personaliza o topo (ex.: ?para=Ôh%20Pote!) */
 const para = new URLSearchParams(location.search).get("para");
 if (para) document.getElementById("para").textContent = "Proposta · " + para.slice(0, 60);
+const qs = new URLSearchParams(location.search);
+if (qs.get("dominio")) document.getElementById("domNome").textContent = "· " + qs.get("dominio").slice(0, 60);
+if (qs.get("dvalor")) document.getElementById("domPreco").textContent = "Valor anual: " + qs.get("dvalor").slice(0, 30) + " · 50% off no plano Pro";
 /* entrada suave ao rolar */
 const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add("on"), io.unobserve(e.target))), { threshold: .15 });
 document.querySelectorAll(".rv").forEach((el) => io.observe(el));
