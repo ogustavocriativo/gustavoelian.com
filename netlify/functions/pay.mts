@@ -4,7 +4,7 @@ import QRCode from "qrcode";
 import { markChargePaid } from "../lib/charges.mts";
 import { ipCreateLink, ipReady, parseAddress } from "../lib/infinitepay.mts";
 import { balanceOptions } from "../lib/balance.mts";
-import { addEvent, brl, fail, getQuote, getSettings, getState, json, patchState, priceOf } from "../lib/core.mts";
+import { addEvent, brl, fail, getQuote, getSettings, getState, json, patchState, priceOf, entryOf } from "../lib/core.mts";
 
 function tlv(id: string, value: string) { return id + String(value.length).padStart(2, "0") + value; }
 function crc16(str: string) {
@@ -30,7 +30,7 @@ function amountFor(q: any, settings: any, sel: any) {
   const p = priceOf(q, sel || {});
   if (sel?.method === "cartao") return { amount: p.card, label: `${p.label} · cartão`, installments: p.installments };
   const pct = Number(settings.payments.entryPct ?? 60);
-  return { amount: Math.round(p.cash * pct) / 100, label: `${p.label} · entrada de ${pct}%`, installments: 1 };
+  return { amount: entryOf(p, pct), label: `${p.label} · entrada de ${pct}%${p.extras ? " + extras" : ""}`, installments: 1 };
 }
 
 async function verifyStripe(raw: string, header: string, secret: string) {

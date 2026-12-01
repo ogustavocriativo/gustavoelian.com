@@ -10,7 +10,7 @@ export function planOf(st: any, entryPctDefault = 60) {
     const method = t ? (t.method === "cartao" ? "cartao" : "avista") : st.selection?.method;
     const ep = t?.entryPct ?? entryPctDefault;
     if (method === "cartao" || ep >= 100) rows = [{ label: method === "cartao" ? "Cartão de crédito" : "Pagamento único", amount: tot, due: st.approvedAt.slice(0, 10) }];
-    else { const entry = round2((tot * ep) / 100); rows = [{ label: `Entrada (${ep}%)`, amount: entry, due: st.approvedAt.slice(0, 10) }, { label: `Saldo na entrega (${100 - ep}%)`, amount: round2(tot - entry), due: st.work?.dueDate || "" }]; }
+    else { const up = Math.min(tot, Number(st.upfront || 0)); const entry = round2(((tot - up) * ep) / 100 + up); rows = [{ label: `Entrada (${ep}%)`, amount: entry, due: st.approvedAt.slice(0, 10) }, { label: `Saldo na entrega (${100 - ep}%)`, amount: round2(tot - entry), due: st.work?.dueDate || "" }]; }
   }
   // quanto falta em cada parcela, abatendo o que já foi pago na ordem
   let left = paid;

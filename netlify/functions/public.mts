@@ -12,9 +12,12 @@ function publicView(q: any) {
     client: { name: q.client?.name, company: q.client?.company },
     items: q.items, packages: q.packages, defaultInstallments: q.defaultInstallments,
     bonuses: q.bonuses, notes: q.notes, projectIds: q.projectIds,
+    scopeOnly: !!q.scopeOnly, switchLabel: q.switchLabel || "", bonusTitle: q.bonusTitle || "", bonusEyebrow: q.bonusEyebrow || "",
+    extraItems: (q.extraItems || []).map(({ id, title, price, note, options }: any) => ({ id, title, price: Number(price || 0), note: note || "", options: Array.isArray(options) ? options.map(String) : [] })),
+    related: (q.related || []).map(({ slug, label }: any) => ({ slug: String(slug || ""), label: String(label || "") })).filter((r: any) => r.slug),
     attachments: (q.attachments || []).filter((a: any) => a.showToClient).map(({ id, name, type, size }: any) => ({ id, name, type, size })),
     contractEnabled: q.contract?.enabled !== false,
-    extras: { infinitepay: !!q.extras?.infinitepay, hospedagem: !!q.extras?.hospedagem, dominio: q.extras?.dominio || "", dominioValor: q.extras?.dominioValor || "" },
+    extras: { infinitepay: !!q.extras?.infinitepay, hospedagem: !!q.extras?.hospedagem, dominio: q.extras?.dominio || "", dominioValor: q.extras?.dominioValor || "", ipServico: !!q.extras?.ipServico },
   };
 }
 const clip = (v: any, n: number) => String(v ?? "").trim().slice(0, n);
@@ -130,6 +133,8 @@ export default async (req: Request, context: Context) => {
     const sel = {
       packageId: body.packageId ? clip(body.packageId, 30) : null,
       itemIds: Array.isArray(body.itemIds) ? body.itemIds.map((x: any) => clip(x, 30)).slice(0, 30) : [],
+      extraIds: Array.isArray(body.extraIds) ? body.extraIds.map((x: any) => clip(x, 30)).filter((x: string) => (q.extraItems || []).some((e: any) => e.id === x)).slice(0, 10) : [],
+      extraOpts: Object.fromEntries((q.extraItems || []).filter((e: any) => Array.isArray(e.options) && e.options.includes(body.extraOpts?.[e.id])).map((e: any) => [e.id, body.extraOpts[e.id]])),
       method: body.method === "cartao" ? "cartao" : "avista",
     };
     const st = await getState(slug);
@@ -181,7 +186,7 @@ export default async (req: Request, context: Context) => {
       await patchState(slug, {
         approvedAt: new Date().toISOString(), contractNumber,
         signer: { ...signer, emailVerifiedAt: null, ip: context.ip, userAgent: clip(req.headers.get("user-agent"), 300), city: context.geo?.city || "" },
-        selection: sel, total: pay.total, paymentText: pay.text, contractText: contract, contractHash: await sha256(contract),
+        selection: sel, total: pay.total, upfront: pay.upfront || 0, paymentText: pay.text, contractText: contract, contractHash: await sha256(contract),
         signatureImage: null, otp: null, signing: { mode: "google", status: "preparando" },
       });
       await addEvent(slug, { type: "approve", name: signer.name, total: pay.total, method: sel.method, mode: "google" });
@@ -212,6 +217,7 @@ export default async (req: Request, context: Context) => {
       signer: { ...signer, emailVerifiedAt, ip: context.ip, userAgent: clip(req.headers.get("user-agent"), 300), city: context.geo?.city || "" },
       selection: sel,
       total: pay.total,
+      upfront: pay.upfront || 0,
       paymentText: pay.text,
       contractText: contract,
       contractHash: contract ? await sha256(contract) : "",

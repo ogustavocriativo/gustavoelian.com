@@ -134,7 +134,7 @@ async function quotePdf(q: any, s: any, st: any, origin: string) {
   if ((q.packages || []).length) {
     d.y -= 6; d.label("Pacotes e condições");
     for (const p of q.packages) {
-      const pr = priceOf(q, { packageId: p.id });
+      const pr = priceOf(q, { packageId: p.id, extraIds: [] });
       d.ensure(78); d.rule(12);
       if (p.highlight) d.text(p.tag || "Maior economia", { font: "med", size: 8, color: C.accent, lh: 12 });
       d.text(p.name, { font: "bold", size: 12 });

@@ -37,6 +37,19 @@ const dateLong = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("pt-BR"
 let D, catalog, sel;
 
 function price(selection) {
+  const b = basePrice(selection), q = D.quote;
+  const exIds = Array.isArray(selection.extraIds) ? selection.extraIds : (q.extraItems || []).map((x) => x.id);
+  const ex = (q.extraItems || []).filter((x) => exIds.includes(x.id)).map((x) => x.options?.length ? { ...x, title: `${x.title} · ${(selection.extraOpts || {})[x.id] || x.options[0]}` } : x);
+  const sum = ex.reduce((s, x) => s + Number(x.price || 0), 0);
+  if (!sum) return { ...b, extras: 0 };
+  const ratio = b.cash > 0 ? b.card / b.cash : 1;
+  return { ...b, label: [b.label, ...ex.map((x) => x.title)].join(" + "), full: b.full + sum, cash: b.cash + sum, card: Math.round((b.card + sum * ratio) * 100) / 100, extras: sum };
+}
+
+/** Entrada à vista: % sobre os serviços + extras (domínio, hospedagem) inteiros. */
+const entryOf = (p, pct) => Math.round((((p.cash - (p.extras || 0)) * pct) / 100 + (p.extras || 0)) * 100) / 100;
+
+function basePrice(selection) {
   const q = D.quote;
   if (selection.packageId) {
     const p = q.packages.find((x) => x.id === selection.packageId);
@@ -55,11 +68,21 @@ function waLink(text) {
 }
 
 /* ---------- blocos ---------- */
+/* Menu suspenso para alternar entre propostas ligadas (ex.: etapa 1 e sistema) — uma por vez, com o PDF de cada uma */
+function switcher() {
+  const rel = D.quote.related || [];
+  if (!rel.length) return null;
+  const opts = [{ slug, label: D.quote.switchLabel || D.quote.title }, ...rel.filter((r) => r.slug !== slug)];
+  const s = h("select", { id: "propSwitch", "aria-label": "Escolher a proposta", onchange: (e) => { location.href = `/${e.target.value}${location.search}`; } },
+    ...opts.map((o) => h("option", { value: o.slug, selected: o.slug === slug }, o.label)));
+  return h("label", { class: "switch-prop", for: "propSwitch" }, h("span", {}, "Ver proposta"), s);
+}
 function hero() {
   const q = D.quote, s = D.state;
   const valid = new Date(new Date(q.date + "T12:00:00").getTime() + (q.validDays || 15) * 864e5);
   return h("section", { class: "blk hero" },
     D.preview ? h("p", { class: "notice" }, "Pré-visualização: o link está desativado para o cliente.") : null,
+    switcher(),
     h("span", { class: "eyebrow" }, `${q.scopeOnly ? "Escopo" : "Proposta"} · ${dateLong(q.date)}`),
     h("h1", {}, h("small", {}, "Para"), q.client.name),
     q.title ? h("p", { class: "lead", style: "color:var(--fg);font-weight:500" }, q.title) : null,
@@ -88,6 +111,7 @@ function services() {
 
 function chooser() {
   const q = D.quote, locked = !!D.state.approvedAt;
+  if ((q.extraItems || []).length && !Array.isArray(sel.extraIds)) sel.extraIds = q.extraItems.map((x) => x.id);
   const summary = h("div", { class: "summary", "aria-live": "polite" });
   const methodBtns = {};
   const drawSummary = () => {
@@ -97,7 +121,7 @@ function chooser() {
       h("small", {}, `${p.label} · ${sel.method === "cartao" ? "cartão de crédito" : "à vista"}`),
       sel.method === "cartao"
         ? [h("div", { class: "big" }, `${p.n}x de ${brl(p.card / p.n)}`), h("small", {}, `Total ${brl(p.card)} no cartão`)]
-        : [h("div", { class: "big" }, brl(p.cash)), h("small", {}, `Entrada de ${pct}% (${brl((p.cash * pct) / 100)}) e ${100 - pct}% (${brl(p.cash - (p.cash * pct) / 100)}) na entrega`)],
+        : [h("div", { class: "big" }, brl(p.cash)), h("small", {}, `Entrada de ${brl(entryOf(p, pct))}${p.extras ? ` (${pct}% dos serviços + ${brl(p.extras)} de extras)` : ` (${pct}%)`} e ${brl(p.cash - entryOf(p, pct))} na entrega`)],
       p.full > (sel.method === "cartao" ? p.card : p.cash) ? h("small", {}, `Você economiza ${brl(p.full - (sel.method === "cartao" ? p.card : p.cash))} em relação aos valores avulsos`) : null].flat().filter(Boolean));
     Object.entries(methodBtns).forEach(([k, b]) => b.setAttribute("aria-pressed", String(sel.method === k)));
   };
@@ -117,7 +141,7 @@ function chooser() {
     persist();
   } }), ...content);
   for (const p of q.packages) {
-    const pr = price({ packageId: p.id });
+    const pr = price({ packageId: p.id, extraIds: [] });
     opts.append(radio(p.id, [h("div", {}, h("strong", {}, p.name), p.highlight ? h("div", { class: "tags" }, h("span", { class: "tag" }, p.tag || "Maior economia"), pr.full > pr.cash ? h("span", { class: "tag off" }, `Desconto de ${brl(pr.full - pr.cash)}`) : null) : null),
       h("div", { class: "v" }, pr.full > pr.cash ? h("s", {}, brl(pr.full)) : null, brl(pr.cash)),
       h("small", {}, `${q.items.filter((i) => p.itemIds.includes(i.id)).map((i) => i.title).join(" + ")} · ou ${pr.n}x de ${brl(pr.card / pr.n)} no cartão`)]));
@@ -131,7 +155,25 @@ function chooser() {
   drawSummary();
   return h("section", { class: "blk", id: "escolha" }, h("span", { class: "eyebrow" }, "Sua escolha"), h("h2", {}, locked ? "Condição aprovada" : "Monte a sua proposta"),
     locked ? null : h("p", { class: "lead" }, "Escolha um pacote ou os serviços avulsos e a forma de pagamento. O valor atualiza na hora."),
-    opts, seg, summary);
+    opts, extrasBox(), seg, summary);
+
+  function extrasBox() {
+    const list = q.extraItems || [];
+    if (!list.length) return null;
+    sel.extraIds = Array.isArray(sel.extraIds) ? sel.extraIds : list.map((x) => x.id);
+    return h("div", { class: "extras" }, h("strong", {}, "Some ao pagamento"),
+      h("div", { class: "subitems" }, ...list.map((x) => h("div", { class: "ex-row" }, h("label", {}, h("input", { type: "checkbox", value: x.id, disabled: locked, checked: sel.extraIds.includes(x.id), onchange: (e) => {
+        sel.extraIds = e.target.checked ? [...new Set([...sel.extraIds, x.id])] : sel.extraIds.filter((v) => v !== x.id);
+        persist();
+      } }), h("span", { class: "t" }, x.title, x.note ? h("small", {}, x.note) : null), h("span", { class: "p" }, brl(x.price))), x.options?.length ? optPicker(x) : null))));
+  }
+  function optPicker(x) {
+    sel.extraOpts = sel.extraOpts || {};
+    if (!x.options.includes(sel.extraOpts[x.id])) sel.extraOpts[x.id] = x.options[0];
+    return h("span", { class: "dom-opts", role: "radiogroup", "aria-label": `Escolha: ${x.title}` }, ...x.options.map((o) => h("label", { class: "dom" },
+      h("input", { type: "radio", name: `opt-${x.id}`, value: o, disabled: locked, checked: sel.extraOpts[x.id] === o, onchange: () => { sel.extraOpts = { ...sel.extraOpts, [x.id]: o }; persist(); } }),
+      h("span", {}, o))));
+  }
 }
 
 function bonuses() {

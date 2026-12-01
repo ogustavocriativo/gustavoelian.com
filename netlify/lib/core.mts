@@ -280,7 +280,18 @@ export async function getSettings() {
 }
 
 /* ---------- Cálculos de preço (mesma regra no app, na página e no PDF) ---------- */
-export function priceOf(q: Quote, sel: { packageId?: string | null; itemIds?: string[] }) {
+/** Extras escolhidos no pagamento (domínio, 1º mês de hospedagem...): pagos integralmente já na entrada. */
+export function extrasOf(q: any, sel: any) {
+  const ids: string[] = Array.isArray(sel?.extraIds) ? sel.extraIds : (q.extraItems || []).map((x: any) => x.id); // sem escolha registrada: todos marcados, como na página
+  const opts = sel?.extraOpts || {};
+  const list = (q.extraItems || []).filter((x: any) => ids.includes(x.id)).map((x: any) => {
+    const o = Array.isArray(x.options) && x.options.length ? (x.options.includes(opts[x.id]) ? opts[x.id] : x.options[0]) : "";
+    return o ? { ...x, title: `${x.title} · ${o}` } : x;
+  });
+  return { list, sum: list.reduce((s: number, x: any) => s + Number(x.price || 0), 0) };
+}
+
+function basePriceOf(q: Quote, sel: { packageId?: string | null; itemIds?: string[] }) {
   const items = q.items || [];
   if (sel.packageId) {
     const p = (q.packages || []).find((x: any) => x.id === sel.packageId);
@@ -293,6 +304,20 @@ export function priceOf(q: Quote, sel: { packageId?: string | null; itemIds?: st
   const chosen = items.filter((i: any) => ids.includes(i.id));
   const full = chosen.reduce((s: number, i: any) => s + Number(i.price || 0), 0);
   return { label: chosen.map((i: any) => i.title).join(" + "), itemIds: ids, full, cash: full, card: full, installments: Number(q.defaultInstallments || 1) };
+}
+
+export function priceOf(q: Quote, sel: { packageId?: string | null; itemIds?: string[]; extraIds?: string[] }) {
+  const b = basePriceOf(q, sel);
+  const x = extrasOf(q, sel);
+  if (!x.sum) return { ...b, extras: 0, extraLabels: [] as string[] };
+  const ratio = b.cash > 0 ? b.card / b.cash : 1; // a taxa do cartão vale também para os extras
+  return { ...b, label: [b.label, ...x.list.map((i: any) => i.title)].join(" + "), full: b.full + x.sum, cash: b.cash + x.sum, card: Math.round((b.card + x.sum * ratio) * 100) / 100, extras: x.sum, extraLabels: x.list.map((i: any) => i.title) };
+}
+
+/** Entrada à vista: % sobre os serviços + extras inteiros. */
+export function entryOf(p: { cash: number; extras?: number }, pct: number) {
+  const ex = Number(p.extras || 0);
+  return Math.round((((p.cash - ex) * pct) / 100 + ex) * 100) / 100;
 }
 export const brl = (v: number) => "R$ " + Number(v || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
