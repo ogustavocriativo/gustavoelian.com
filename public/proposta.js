@@ -105,7 +105,7 @@ function chooser() {
     sel.itemIds = [...itemChecks.querySelectorAll("input:checked")].map((x) => x.value);
     if (!sel.itemIds.length) { toast("Escolha pelo menos um serviço"); sel.itemIds = [it.id]; itemChecks.querySelector(`input[value="${it.id}"]`).checked = true; }
     persist();
-  } }), `${it.title} · ${it.addon ? "+ " : ""}${brl(it.price)}`)));
+  } }), h("span", { class: "t" }, it.title), h("span", { class: "p" }, `${it.addon ? "+ " : ""}${brl(it.price)}`))));
   const radio = (id, content) => h("label", { class: "opt" }, h("input", { type: "radio", name: "opt", value: id, disabled: locked, checked: (sel.packageId || "avulso") === id, onchange: () => {
     sel.packageId = id === "avulso" ? null : id;
     if (!sel.packageId && !sel.itemIds?.length) sel.itemIds = q.items.map((i) => i.id);
