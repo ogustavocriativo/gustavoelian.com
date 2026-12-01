@@ -4237,7 +4237,7 @@
     "branding",
     "web"
    ],
-   "summary": "Marca e sistema de aluguel de triciclos elétricos de drift para crianças: o pai lê o QR do totem, escolhe, paga no Pix e acompanha a corrida pelo celular, sem baixar app. O dono controla frota, pontos, preços e caixa num painel ao vivo.",
+   "summary": "Marca e sistema no ar em driftkids.pro: o pai lê o QR do totem, escolhe o triciclo, paga no Pix ou cartão e acompanha a corrida pelo celular, sem baixar app. O dono e a equipe operam tudo num painel ao vivo.",
    "cover": "video/driftkids/capa.jpg",
    "coverPoster": "video/driftkids/capa.jpg",
    "theme": {
@@ -4404,6 +4404,53 @@
          "r": -4
         }
        ]
+      }
+     ]
+    },
+    {
+     "type": "dkDelivery",
+     "eyebrow": "Entrega final · dezembro 2026",
+     "title": "O projeto está pronto para uso.",
+     "text": [
+      "O app está publicado em driftkids.pro, com domínio próprio, banco de dados na nuvem, pagamento online pela InfinitePay e painel com login para o dono e a equipe.",
+      "A entrega vai acompanhada do tutorial de primeiro acesso: criar o login do dono, ligar o pagamento, cadastrar o ponto, imprimir o QR do totem, levar os triciclos e montar a equipe."
+     ],
+     "links": [
+      {
+       "t": "Abrir o app no ar",
+       "href": "https://driftkids.pro",
+       "ic": "qr"
+      },
+      {
+       "t": "Tutorial de primeiro acesso (PDF)",
+       "href": "docs/driftkids-tutorial-primeiro-acesso.pdf",
+       "ic": "confirmado",
+       "style": "alt"
+      },
+      {
+       "t": "Painel do dono",
+       "href": "https://driftkids.pro/gestao",
+       "ic": "painel",
+       "style": "alt"
+      }
+     ],
+     "note": "O painel pede login: o primeiro acesso é feito pelo dono, seguindo o tutorial.",
+     "stats": [
+      {
+       "n": "5",
+       "l": "triciclos e 4 modelos cadastrados"
+      },
+      {
+       "n": "10",
+       "l": "áreas no painel, com permissão por colaborador"
+      },
+      {
+       "n": "140+",
+       "l": "testes de segurança, pagamento e acessibilidade aprovados"
+      },
+      {
+       "n": "0",
+       "l": "apps para baixar: abre pelo QR do totem"
       }
      ]
     },
@@ -4765,7 +4812,7 @@
       },
       {
        "k": "Entregas",
-       "v": "Marca, app web do pai, painel do dono, manual de referências"
+       "v": "Marca, app web do pai, painel do dono com equipe e permissões, checkout InfinitePay, domínio driftkids.pro e tutorial de primeiro acesso"
       },
       {
        "k": "Direção, design e desenvolvimento",
@@ -4774,7 +4821,8 @@
      ]
     }
    ],
-   "coverVideo": "video/driftkids/capa.mp4"
+   "coverVideo": "video/driftkids/capa.mp4",
+   "url": "https://driftkids.pro"
   },
   {
    "id": "fazenda-encantada-loja",

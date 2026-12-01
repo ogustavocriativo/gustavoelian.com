@@ -303,3 +303,12 @@
 .drk-fl-c img{display:block;height:100%;width:auto}
 @keyframes drkFl{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.drk-fl-run,.drk-orbit{animation:none}}
+
+/* entrega final */
+.drk-dlv{background:var(--ye);border:var(--bd)}
+.drk-dlv-g{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.drk-dlv-cta{display:flex;flex-direction:column;gap:14px}
+.drk-dlv-cta .drk-btn{justify-content:flex-start}
+.drk-dlv-cta .drk-ico{width:28px;height:28px}
+.drk-dlv-s{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(24px,4vw,40px)}
+@media (max-width:860px){.drk-dlv-g{grid-template-columns:1fr}.drk-dlv-s{grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -63,6 +63,15 @@ window.DriftCase = (R, h, src) => {
     h("div", { class: "drk-ba" }, ...s.compare.map((c, i) => rv(h("div", { class: `drk-ba-c ${i ? "after" : "before"}` },
       h("span", { class: "drk-ba-k" }, c.k), h("ul", {}, ...c.items.map((t) => h("li", {}, t)))), i)))));
 
+  /* ---------- entrega final: app no ar + tutorial ---------- */
+  R.dkDelivery = (s) => h("section", { class: "blk drk drk-dlv" }, h("div", { class: "wrap" },
+    h("div", { class: "drk-dlv-g" },
+      rv(head(s)),
+      h("div", { class: "drk-dlv-cta" },
+        ...s.links.map((l, i) => rv(h("a", { class: `drk-btn ${l.style || ""}`, href: l.href, ...(l.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {}), ...(l.download ? { download: "" } : {}) }, l.ic ? ico(l.ic) : null, l.t), i)),
+        s.note ? h("p", { class: "drk-note" }, s.note) : null)),
+    h("div", { class: "drk-stats drk-dlv-s" }, ...s.stats.map((st, i) => rv(h("div", { class: `drk-stat c${i % 5}` }, h("b", {}, st.n), h("span", {}, st.l)), i)))));
+
   /* ---------- jornada do pai: celular fixo, telas trocam com a rolagem ---------- */
   R.dkJourney = (s) => {
     const imgs = s.steps.map((st, i) => h("img", { src: src(`${IMG}telas/${st.img}.webp`), alt: st.t, class: i ? "" : "on", loading: "lazy", decoding: "async" }));
@@ -101,7 +110,7 @@ window.DriftCase = (R, h, src) => {
     const reset = h("button", { type: "button", class: "drk-btn alt sm", onclick: () => { try { ["dk_state", "dk_me", "dk_live"].forEach((k) => localStorage.removeItem(k)); } catch {} [fPai, fDono].forEach((f) => { f.src = f.dataset.src + "&r=" + Date.now(); }); } }, "Recomeçar a demonstração");
     const stage = h("div", { class: "drk-stage", "data-m": "pai" },
       h("div", { class: "drk-dev pai" }, phone(fPai, "demo", false), h("span", { class: "drk-dev-l" }, "Celular do pai · leu o QR do totem")),
-      h("div", { class: "drk-dev dono" }, h("div", { class: "drk-lap" }, h("div", { class: "drk-lap-bar" }, h("i", {}), h("i", {}), h("i", {}), h("span", {}, "driftkids.app/painel")), scaler), h("span", { class: "drk-dev-l" }, "Painel do dono · em tempo real")));
+      h("div", { class: "drk-dev dono" }, h("div", { class: "drk-lap" }, h("div", { class: "drk-lap-bar" }, h("i", {}), h("i", {}), h("i", {}), h("span", {}, "driftkids.pro/gestao")), scaler), h("span", { class: "drk-dev-l" }, "Painel do dono · em tempo real")));
     const sec = h("section", { class: "blk drk drk-demo", id: "drk-demo" }, h("div", { class: "wrap" },
       h("div", { class: "drk-demo-top" }, rv(head(s)), h("ol", { class: "drk-how" }, ...s.how.map((t, i) => rv(h("li", {}, h("b", {}, String(i + 1)), t), i)))),
       h("div", { class: "drk-demo-bar" }, tabs, reset),
@@ -148,7 +157,7 @@ window.DriftCase = (R, h, src) => {
     let cur = 0, iv = 0, user = false;
     const go = (i) => { imgs[cur].classList.remove("on"); btns[cur].setAttribute("aria-pressed", "false"); cur = i; imgs[i].classList.add("on"); btns[i].setAttribute("aria-pressed", "true"); cap.textContent = s.tabs[i].d; };
     const btns = s.tabs.map((t, i) => h("button", { type: "button", "aria-pressed": String(!i), onclick: () => { user = true; clearInterval(iv); go(i); } }, ico(t.ic), t.t));
-    const frame = h("div", { class: "drk-browser" }, h("div", { class: "drk-lap-bar" }, h("i", {}), h("i", {}), h("i", {}), h("span", {}, "driftkids.app/painel")), h("div", { class: "drk-pn-shots" }, ...imgs));
+    const frame = h("div", { class: "drk-browser" }, h("div", { class: "drk-lap-bar" }, h("i", {}), h("i", {}), h("i", {}), h("span", {}, "driftkids.pro/gestao")), h("div", { class: "drk-pn-shots" }, ...imgs));
     const sec = h("section", { class: "blk drk drk-panel" }, h("div", { class: "wrap" },
       rv(head(s)), h("div", { class: "drk-pn-g" }, h("nav", { class: "drk-pn-tabs", "aria-label": "Telas do painel" }, ...btns), h("div", {}, rv(frame), cap))));
     if (!RM) whenVisible(sec, () => { if (user) return; clearInterval(iv); iv = setInterval(() => { if (!document.hidden) go((cur + 1) % imgs.length); }, 3400); }, () => clearInterval(iv));
