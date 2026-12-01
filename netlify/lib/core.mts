@@ -314,6 +314,12 @@ export function priceOf(q: Quote, sel: { packageId?: string | null; itemIds?: st
   return { ...b, label: [b.label, ...x.list.map((i: any) => i.title)].join(" + "), full: b.full + x.sum, cash: b.cash + x.sum, card: Math.round((b.card + x.sum * ratio) * 100) / 100, extras: x.sum, extraLabels: x.list.map((i: any) => i.title) };
 }
 
+/** % de entrada à vista: a proposta pode definir o seu (100 = pagamento único na aprovação). */
+export function entryPctOf(q: any, settings: any) {
+  const v = Number(q?.entryPct);
+  return Number.isFinite(v) && v > 0 && v <= 100 ? v : Number(settings?.payments?.entryPct ?? 60);
+}
+
 /** Entrada à vista: % sobre os serviços + extras inteiros. */
 export function entryOf(p: { cash: number; extras?: number }, pct: number) {
   const ex = Number(p.extras || 0);

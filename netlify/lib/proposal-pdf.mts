@@ -4,7 +4,7 @@ import { PDFDocument, PDFName, PDFString, clip, endPath, popGraphicsState, pushG
 import fontkit from "@pdf-lib/fontkit";
 import QRCode from "qrcode";
 import * as A from "./assets.mts";
-import { brl, priceOf } from "./core.mts";
+import { brl, priceOf, entryPctOf } from "./core.mts";
 
 const W = 810, H = 1440, M = 66; // 88 px de margem no grid de 8
 const hex = (h: string) => rgb(parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255);
@@ -104,7 +104,7 @@ export async function buildProposalPdf(q: any, s: any, st: any, origin: string, 
   const sumAll = items.reduce((t: number, i: any) => t + Number(i.price || 0), 0);
   // com pacotes, o "a partir de" é o pacote mais barato (um adicional avulso, como entrega expressa, não vira o preço de entrada)
   const minPrice = pkgs.length ? Math.min(...pkgs.map((k: any) => Number(k.cash) || Infinity)) : Math.min(sumAll || Infinity, ...items.map((i: any) => Number(i.price) || Infinity));
-  const entryPct = Number(s.payments?.entryPct ?? 60);
+  const entryPct = entryPctOf(q, s);
   const sel = st?.selection;
   const scope = !!q.scopeOnly, svc = scope || !!q.extras?.ipServico, hasPro = items.some((i: any) => i.id === "pro");
   const sections = scope ? ["Módulos do sistema", (q.bonuses || []).length ? (q.bonusTitle || "Próximos passos") : "", q.extras?.infinitepay ? "Pagamento seguro com InfinitePay" : "", "Contato"].filter(Boolean) : ["Serviços orçados", projects.length ? "Trabalhos que comprovam a entrega" : "", "Condições e pacotes", (q.bonuses || []).length ? "Bônus inclusos" : "", q.extras?.infinitepay ? "Pagamento seguro com InfinitePay" : "", q.extras?.hospedagem ? "Hospedagem e domínio" : "", "Próximos passos"].filter(Boolean);
@@ -289,7 +289,7 @@ export async function buildProposalPdf(q: any, s: any, st: any, origin: string, 
     const ps = compact ? 26 : 32;
     p.text(brl(pr.cash), M + pad, y, { size: ps, font: "bold", color: fg }); p.text(brl(pr.card), cx2, y, { size: ps, font: "bold", color: fg }); y += compact ? 36 : 46;
     const entry = (pr.cash * entryPct) / 100;
-    p.text(`Entrada de ${entryPct}% (${brl(entry)}) + ${100 - entryPct}% (${brl(pr.cash - entry)}) na entrega final e aprovação`, M + pad, y, { size: 12.5, font: "reg", color: sub, w: colW, lh: 17 });
+    p.text(entryPct >= 100 ? "Pagamento único na aprovação, no Pix" : `Entrada de ${entryPct}% (${brl(entry)}) + ${100 - entryPct}% (${brl(pr.cash - entry)}) na entrega final e aprovação`, M + pad, y, { size: 12.5, font: "reg", color: sub, w: colW, lh: 17 });
     p.text(`Em até ${pr.installments}x de ${brl(pr.card / pr.installments)} no cartão de crédito`, cx2, y, { size: 12.5, font: "reg", color: sub, w: colW, lh: 17 });
     if (sel && ((sel.packageId && sel.packageId === k.id) || (!sel.packageId && k.avulso)) && st?.approvedAt) {
       p.spaced("Condição aprovada", M + pad, top + bh - 30, 10, hl ? C.accentInk : C.accent, 3);
@@ -419,7 +419,7 @@ export async function buildProposalPdf(q: any, s: any, st: any, origin: string, 
     ["Fechamos escopo e valor", "Com a sua avaliação, defino o escopo final e o valor do seu sistema."],
   ] : [
     ["Aprove online", "Abra a proposta interativa, escolha o pacote e a forma de pagamento e assine digitalmente."],
-    ["Pague a entrada", `Pix ou cartão, direto na página. À vista, a entrada é de ${entryPct}% e o restante na entrega.`],
+    entryPct >= 100 ? ["Pague", "Pix ou cartão, direto na página: à vista no Pix ou parcelado no cartão."] : ["Pague a entrada", `Pix ou cartão, direto na página. À vista, a entrada é de ${entryPct}% e o restante na entrega.`],
     ["Começamos", "Recebo o seu aceite, agendamos o briefing e iniciamos o cronograma combinado."],
   ];
   const qrSize = 196, stepsW = W - 2 * M - qrSize - 36;

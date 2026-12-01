@@ -1,6 +1,6 @@
 // Página do cliente: leitura da proposta e interações (seleção, comentário, aprovação/assinatura, aviso de pagamento).
 import type { Config, Context } from "@netlify/functions";
-import { addEvent, nextContractNumber, aliasOf, fail, files, getQuote, getSettings, getState, isAdmin, json, patchState, priceOf, quotes, sha256, uid, formatDoc } from "../lib/core.mts";
+import { entryPctOf, addEvent, nextContractNumber, aliasOf, fail, files, getQuote, getSettings, getState, isAdmin, json, patchState, priceOf, quotes, sha256, uid, formatDoc } from "../lib/core.mts";
 import { buildContract, paymentLabel } from "../lib/contract.mts";
 import { sendMail, callGoogle, esc, firstName, googleReady, sendContractToDrive } from "../lib/google.mts";
 import { mails } from "../lib/mails.mts";
@@ -12,7 +12,7 @@ function publicView(q: any) {
     client: { name: q.client?.name, company: q.client?.company },
     items: q.items, packages: q.packages, defaultInstallments: q.defaultInstallments,
     bonuses: q.bonuses, notes: q.notes, projectIds: q.projectIds,
-    scopeOnly: !!q.scopeOnly, switchLabel: q.switchLabel || "", bonusTitle: q.bonusTitle || "", bonusEyebrow: q.bonusEyebrow || "",
+    scopeOnly: !!q.scopeOnly, switchLabel: q.switchLabel || "", relatedText: q.relatedText || "", bonusTitle: q.bonusTitle || "", bonusEyebrow: q.bonusEyebrow || "",
     extraItems: (q.extraItems || []).map(({ id, title, price, note, options }: any) => ({ id, title, price: Number(price || 0), note: note || "", options: Array.isArray(options) ? options.map(String) : [] })),
     related: (q.related || []).map(({ slug, label }: any) => ({ slug: String(slug || ""), label: String(label || "") })).filter((r: any) => r.slug),
     attachments: (q.attachments || []).filter((a: any) => a.showToClient).map(({ id, name, type, size }: any) => ({ id, name, type, size })),
@@ -48,7 +48,7 @@ async function demo(req: Request, action: string | undefined) {
   const q = { ...DEMO, date: new Date().toISOString().slice(0, 10), ...(para ? { client: { name: para, company: "" }, intro: DEMO.intro.replace("com cliente fictícia", `feita para ${para.split(" ")[0]}`) } : {}) };
   if (req.method === "GET" && !action) return json({
     quote: publicView(q), state: { selection: null, approvedAt: null, signer: null, paidAt: null, paymentNotice: null }, issuer: settings.issuer,
-    payments: { entryPct: settings.payments.entryPct, pix: !!settings.pix.key, card: false }, contractPreview: buildContract(q, settings, null, {}), preview: false, demo: true,
+    payments: { entryPct: entryPctOf(q, settings), pix: !!settings.pix.key, card: false }, contractPreview: buildContract(q, settings, null, {}), preview: false, demo: true,
   }, 200, { "cache-control": "no-store" });
   if (req.method !== "POST") return fail("Método não permitido", 405);
   if (action === "receipt") return json({ ok: true, demo: true });
@@ -101,7 +101,7 @@ export default async (req: Request, context: Context) => {
       state: { selection: state.selection || null, approvedAt: state.approvedAt || null, signer: state.signer ? { name: state.signer.name } : null, paidAt: state.paidAt || null, paymentNotice: state.paymentNotice || null, signing: state.signing ? { mode: state.signing.mode, status: state.signing.status, signedAt: state.signing.signedAt || null } : null },
       signingMode: settings.signing === "google" ? "google" : "sistema",
       issuer: settings.issuer,
-      payments: { entryPct: settings.payments.entryPct, pix: !!settings.pix.key && !Netlify.env.get("INFINITEPAY_HANDLE"), card: !!Netlify.env.get("INFINITEPAY_HANDLE") || !!Netlify.env.get("STRIPE_SECRET_KEY"), provider: Netlify.env.get("INFINITEPAY_HANDLE") ? "infinitepay" : "stripe" },
+      payments: { entryPct: entryPctOf(q, settings), pix: !!settings.pix.key && !Netlify.env.get("INFINITEPAY_HANDLE"), card: !!Netlify.env.get("INFINITEPAY_HANDLE") || !!Netlify.env.get("STRIPE_SECRET_KEY"), provider: Netlify.env.get("INFINITEPAY_HANDLE") ? "infinitepay" : "stripe" },
       otp: true, // assinatura sempre exige o código enviado ao e-mail de quem assina
       signing: googleReady(),
       contractPreview,

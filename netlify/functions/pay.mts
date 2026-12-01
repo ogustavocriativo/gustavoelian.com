@@ -4,7 +4,7 @@ import QRCode from "qrcode";
 import { markChargePaid } from "../lib/charges.mts";
 import { ipCreateLink, ipReady, parseAddress } from "../lib/infinitepay.mts";
 import { balanceOptions } from "../lib/balance.mts";
-import { addEvent, brl, fail, getQuote, getSettings, getState, json, patchState, priceOf, entryOf } from "../lib/core.mts";
+import { addEvent, brl, fail, getQuote, getSettings, getState, json, patchState, priceOf, entryOf, entryPctOf } from "../lib/core.mts";
 
 function tlv(id: string, value: string) { return id + String(value.length).padStart(2, "0") + value; }
 function crc16(str: string) {
@@ -29,8 +29,8 @@ export function pixPayload(key: string, name: string, city: string, amount: numb
 function amountFor(q: any, settings: any, sel: any) {
   const p = priceOf(q, sel || {});
   if (sel?.method === "cartao") return { amount: p.card, label: `${p.label} · cartão`, installments: p.installments };
-  const pct = Number(settings.payments.entryPct ?? 60);
-  return { amount: entryOf(p, pct), label: `${p.label} · entrada de ${pct}%${p.extras ? " + extras" : ""}`, installments: 1 };
+  const pct = entryPctOf(q, settings);
+  return { amount: entryOf(p, pct), label: pct >= 100 ? `${p.label} · à vista` : `${p.label} · entrada de ${pct}%${p.extras ? " + extras" : ""}`, installments: 1 };
 }
 
 async function verifyStripe(raw: string, header: string, secret: string) {
@@ -87,7 +87,7 @@ export default async (req: Request, context: Context) => {
   if (action === "saldo") {
     if (!st.approvedAt) return fail("A proposta ainda não foi aprovada", 409);
     const b = await (req.method === "POST" ? req.json().catch(() => ({})) : Promise.resolve({}));
-    const { rest, options, pending } = balanceOptions(st, settings.payments?.entryPct ?? 60);
+    const { rest, options, pending } = balanceOptions(st, entryPctOf(q, settings));
     if (req.method === "GET") return json({ rest, options, pending });
     if (req.method !== "POST") return fail("Método não permitido", 405);
     if (st.signing?.mode === "google" && st.signing.status !== "assinado") return fail("O pagamento abre depois que o contrato for assinado", 409);

@@ -68,6 +68,15 @@ function waLink(text) {
 }
 
 /* ---------- blocos ---------- */
+/* Próxima etapa: cartão com botão para abrir cada proposta ligada (ex.: escopo do sistema) */
+function relatedBlock() {
+  const rel = (D.quote.related || []).filter((r) => r.slug !== slug);
+  if (!rel.length || D.quote.scopeOnly) return null;
+  return h("section", { class: "blk", id: "proxima-etapa" }, h("span", { class: "eyebrow" }, "Próxima etapa"), h("h2", {}, rel.length > 1 ? "As próximas etapas" : rel[0].label.replace(/^Etapa \d+ · /, "")),
+    D.quote.relatedText ? h("p", { class: "lead" }, D.quote.relatedText) : null,
+    h("div", { class: "ctas" }, ...rel.map((r, i) => h("a", { class: i ? "btn ghost" : "btn primary", href: `/${r.slug}${location.search}` }, rel.length > 1 ? r.label : "Ver o escopo do sistema"))));
+}
+
 /* Menu suspenso para alternar entre propostas ligadas (ex.: etapa 1 e sistema) — uma por vez, com o PDF de cada uma */
 function switcher() {
   const rel = D.quote.related || [];
@@ -121,7 +130,7 @@ function chooser() {
       h("small", {}, `${p.label} · ${sel.method === "cartao" ? "cartão de crédito" : "à vista"}`),
       sel.method === "cartao"
         ? [h("div", { class: "big" }, `${p.n}x de ${brl(p.card / p.n)}`), h("small", {}, `Total ${brl(p.card)} no cartão`)]
-        : [h("div", { class: "big" }, brl(p.cash)), h("small", {}, `Entrada de ${brl(entryOf(p, pct))}${p.extras ? ` (${pct}% dos serviços + ${brl(p.extras)} de extras)` : ` (${pct}%)`} e ${brl(p.cash - entryOf(p, pct))} na entrega`)],
+        : [h("div", { class: "big" }, brl(p.cash)), pct >= 100 ? h("small", {}, "Pagamento único no Pix, na aprovação") : h("small", {}, `Entrada de ${brl(entryOf(p, pct))}${p.extras ? ` (${pct}% dos serviços + ${brl(p.extras)} de extras)` : ` (${pct}%)`} e ${brl(p.cash - entryOf(p, pct))} na entrega`)],
       p.full > (sel.method === "cartao" ? p.card : p.cash) ? h("small", {}, `Você economiza ${brl(p.full - (sel.method === "cartao" ? p.card : p.cash))} em relação aos valores avulsos`) : null].flat().filter(Boolean));
     Object.entries(methodBtns).forEach(([k, b]) => b.setAttribute("aria-pressed", String(sel.method === k)));
   };
@@ -414,7 +423,7 @@ async function payment() {
       const r = await fetch(`/api/pay/${slug}/pix`); const pix = await r.json();
       if (r.ok) {
         const code = h("code", {}, pix.payload);
-        sec.append(h("p", { class: "lead" }, method === "cartao" && D.payments.card ? "Prefere Pix? Pague aqui mesmo, sem sair da página:" : `Pague a entrada de ${D.payments.entryPct}% por Pix. O restante fica para a entrega.`),
+        sec.append(h("p", { class: "lead" }, method === "cartao" && D.payments.card ? "Prefere Pix? Pague aqui mesmo, sem sair da página:" : (D.payments.entryPct >= 100 ? "Pague à vista por Pix." : `Pague a entrada de ${D.payments.entryPct}% por Pix. O restante fica para a entrega.`)),
           h("div", { class: "pix" }, h("div", { class: "qr", html: pix.svg, role: "img", "aria-label": "QR Code Pix" }),
             h("div", { class: "stack" }, h("strong", { style: "font-size:1.75rem" }, pix.amountLabel), h("small", {}, pix.label), code,
               h("button", { class: "btn primary", type: "button", onclick: async () => { try { await navigator.clipboard.writeText(pix.payload); toast("Código Pix copiado"); } catch { const r2 = document.createRange(); r2.selectNodeContents(code); getSelection().removeAllRanges(); getSelection().addRange(r2); toast("Código selecionado: copie e cole no app do banco"); } } }, "Copiar código Pix"))));
@@ -475,7 +484,7 @@ async function load() {
   if (scope) document.getElementById("topPdf").style.display = "none";
   app.replaceChildren(...(scope
     ? [hero(), services(), bonuses(), infinitepay(), attachments(), questions()]
-    : [demoBar, hero(), services(), chooser(), bonuses(), infinitepay(), hospedagem(), works(), attachments(), approve(), pay, questions()]).filter(Boolean));
+    : [demoBar, hero(), services(), chooser(), bonuses(), infinitepay(), hospedagem(), works(), relatedBlock(), attachments(), approve(), pay, questions()]).filter(Boolean));
   document.getElementById("foot").replaceChildren(h("span", {}, [D.issuer.name, D.issuer.doc].filter(Boolean).join(" · ")), h("span", {}, D.issuer.email), h("a", { href: "/" }, D.issuer.site));
   if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
 }

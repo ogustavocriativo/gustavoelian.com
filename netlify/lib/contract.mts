@@ -1,14 +1,15 @@
 // Monta o texto do contrato a partir do modelo + proposta + seleção do cliente.
-import { brl, priceOf, entryOf, type Quote } from "./core.mts";
+import { brl, priceOf, entryOf, entryPctOf, type Quote } from "./core.mts";
 
 export function paymentLabel(q: Quote, settings: any, sel: any) {
   const p = priceOf(q, sel || {});
-  const entryPct = Number(settings.payments?.entryPct ?? 60);
+  const entryPct = entryPctOf(q, settings);
   if (sel?.method === "cartao") {
     const n = Math.max(1, p.installments);
     return { total: p.card, text: `cartão de crédito, ${brl(p.card)} em até ${n}x de ${brl(p.card / n)}` };
   }
   const entry = entryOf(p, entryPct);
+  if (entryPct >= 100) return { total: p.cash, upfront: p.extras || 0, text: `à vista, ${brl(p.cash)}, em pagamento único na aprovação` };
   return { total: p.cash, upfront: p.extras || 0, text: `à vista, ${brl(p.cash)}: entrada de ${entryPct}%${p.extras ? " dos serviços mais " + p.extraLabels.join(" e ") : ""} (${brl(entry)}) e ${100 - entryPct}% (${brl(p.cash - entry)}) na entrega final e aprovação` };
 }
 

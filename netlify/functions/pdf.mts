@@ -3,7 +3,7 @@ import type { Config, Context } from "@netlify/functions";
 import { PDFDocument, PDFName, PDFString, rgb, type PDFFont, type PDFPage } from "pdf-lib";
 import fontkit from "@pdf-lib/fontkit";
 import { LTWaveBold, LTWaveLight, LTWaveMedium, LTWaveRegular, pdf_logo_on_white } from "../lib/assets.mts";
-import { brl, fail, formatDoc, getQuote, getSettings, getState, isAdmin, priceOf } from "../lib/core.mts";
+import { brl, fail, formatDoc, getQuote, getSettings, getState, isAdmin, priceOf, entryPctOf } from "../lib/core.mts";
 import catalog from "../../public/data/projects.json" with { type: "json" };
 import { buildProposalPdf } from "../lib/proposal-pdf.mts";
 import { DATE_LINE } from "../lib/contract.mts";
@@ -139,7 +139,7 @@ async function quotePdf(q: any, s: any, st: any, origin: string) {
       if (p.highlight) d.text(p.tag || "Maior economia", { font: "med", size: 8, color: C.accent, lh: 12 });
       d.text(p.name, { font: "bold", size: 12 });
       d.text(`De ${brl(pr.full)} por:`, { size: 9, color: C.soft, lh: 13 });
-      d.text(`À vista: ${brl(pr.cash)} (entrada de ${s.payments.entryPct}% e o restante na entrega)`, { font: "med", size: 10.5 });
+      d.text(entryPctOf(q, s) >= 100 ? `À vista: ${brl(pr.cash)} (pagamento único na aprovação)` : `À vista: ${brl(pr.cash)} (entrada de ${entryPctOf(q, s)}% e o restante na entrega)`, { font: "med", size: 10.5 });
       d.text(`Cartão: ${brl(pr.card)} em até ${pr.installments}x de ${brl(pr.card / pr.installments)}`, { font: "med", size: 10.5 });
       if (pr.full > pr.cash) d.text(`Economia à vista: ${brl(pr.full - pr.cash)}`, { size: 9, color: C.accent });
     }
