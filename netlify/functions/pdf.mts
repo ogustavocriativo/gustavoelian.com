@@ -45,6 +45,7 @@ class Doc {
         if (part) words.push(part);
       }
       // regra editorial: equilibra as palavras entre as linhas (mesmo nº de linhas, larguras parecidas)
+      { const m: string[] = []; for (const w of words) { if (m.length && /^(R\$|US\$|nº)$/.test(m[m.length - 1])) m[m.length - 1] += " " + w; else m.push(w); } words.splice(0, words.length, ...m); } // "R$" junto do valor
       const greedy = (w: number) => { const ls: string[] = []; let ln = ""; for (const word of words) { const t2 = ln ? ln + " " + word : word; if (font.widthOfTextAtSize(t2, size) > w && ln) { ls.push(ln); ln = word; } else ln = t2; } ls.push(ln); return ls; };
       let ls = greedy(width);
       if (ls.length > 1) {

@@ -56,7 +56,8 @@ class P {
     };
     const out: string[] = [];
     for (const para of text.split("\n")) {
-      const words = para.split(/\s+/).filter(Boolean);
+      // "R$" nunca fica separado do valor
+      const words = para.split(/\s+/).filter(Boolean).reduce((acc: string[], w) => { if (acc.length && /^(R\$|US\$|nº)$/.test(acc[acc.length - 1])) acc[acc.length - 1] += " " + w; else acc.push(w); return acc; }, []);
       let ls = greedy(words, width);
       if (ls.length > 1) {
         let lo = Math.max(...words.map((x) => font.widthOfTextAtSize(x, size))), hi = width;
@@ -211,9 +212,11 @@ export async function buildProposalPdf(q: any, s: any, st: any, origin: string, 
     top = 150;
     top += p.text("Trabalhos que comprovam a entrega", M, top, { size: 46, font: "bold", w: 600, lh: 50 }) + 16;
     top += p.text("Projetos próximos ao que vamos construir juntos. Toque em cada um para ver no ar.", M, top, { size: 18, font: "light", color: C.soft, w: 600, lh: 26 }) + 34;
-    const list = projects.slice(0, 4), gw = (W - 2 * M - 18) / 2, imgH = (gw - 24) * 0.625 + 12, ch = imgH + 210;
+    // até 2 trabalhos: um por linha, em largura total, para a página terminar cheia; 3 ou 4: grade 2 × 2
+    const list = projects.slice(0, 4), solo = list.length <= 2;
+    const gw = solo ? W - 2 * M : (W - 2 * M - 18) / 2, imgH = solo ? (gw - 24) * 0.4 + 12 : (gw - 24) * 0.625 + 12, ch = imgH + (solo ? 150 : 210);
     for (let i = 0; i < list.length; i++) {
-      const pr = list[i], x = M + (i % 2) * (gw + 18), y0 = top + Math.floor(i / 2) * (ch + 18);
+      const pr = list[i], x = solo ? M : M + (i % 2) * (gw + 18), y0 = solo ? top + i * (ch + 22) : top + Math.floor(i / 2) * (ch + 18);
       p.shadow(x, y0, gw, ch, 20);
       p.rrect(x, y0, gw, ch, 20, { fill: C.card });
       let im: PDFImage | null = null;
@@ -324,52 +327,49 @@ export async function buildProposalPdf(q: any, s: any, st: any, origin: string, 
     const guia = `${origin}/pagamento-seguro?para=${encodeURIComponent(q.client?.company || name)}`;
     p.add("light2"); pageN++;
     p.spaced("Pagamento seguro", M, 66, 12, C.accentInk);
+    // logo InfinitePay no topo, à direita
+    try { if ((A as any).pdf_ip_logo) { const lg = await p.doc.embedPng(Buffer.from((A as any).pdf_ip_logo, "base64")); const lw = 170, lh = (lw * lg.height) / lg.width; p.page.drawImage(lg, { x: W - M - lw, y: H - 56 - lh, width: lw, height: lh }); } } catch { /* sem logo, segue */ }
     top = 150;
     top += p.text("Seu site vende, cobra e confirma sozinho", M, top, { size: 44, font: "bold", lh: 48, w: W - 2 * M }) + 18;
-    top += p.text("Checkout InfinitePay integrado: o cliente paga com Pix ou cartão, o dinheiro cai na sua conta e o pedido aparece pago no painel, sem conferir comprovante.", M, top, { size: 17, font: "light", color: C.soft, w: 640, lh: 25 }) + 30;
+    top += p.text("Checkout InfinitePay integrado: o cliente paga com Pix ou cartão, o dinheiro cai na sua conta, o pedido aparece pago no painel e o cliente recebe o comprovante na hora, no e-mail.", M, top, { size: 17, font: "light", color: C.soft, w: 640, lh: 25 }) + 30;
     // como funciona
-    const st3: [string, string][] = [["O cliente escolhe", "Monta o pedido no site e toca em pagar."], ["Paga no checkout", "Pix ou cartão no ambiente seguro da InfinitePay."], ["Pedido confirmado", "O painel marca como pago e o cliente recebe o comprovante na hora, no e-mail."]];
+    const st3: [string, string][] = [["O cliente escolhe", "Monta o pedido no site e toca em pagar."], ["Paga no checkout", "Pix ou cartão no ambiente seguro da InfinitePay."], ["Pedido confirmado", "O painel marca como pago e o cliente recebe o comprovante no e-mail."]];
     const w3 = (W - 2 * M - 2 * 14) / 3;
     st3.forEach(([t, d], i) => {
-      const x = M + i * (w3 + 14), dark = i === 2;
-      p.rrect(x, top, w3, 150, 18, { fill: dark ? C.ink : C.card, border: dark ? undefined : hex("#D5DCE6") });
-      p.text(String(i + 1), x + 18, top + 18, { size: 26, font: "bold", color: dark ? C.accent : C.accentInk });
-      p.text(t, x + 18, top + 58, { size: 15.5, font: "med", color: dark ? C.white : C.ink, w: w3 - 36 });
-      p.text(d, x + 18, top + 84, { size: 12.5, font: "light", color: dark ? C.silver : C.soft, w: w3 - 36, lh: 17 });
+      const x = M + i * (w3 + 14);
+      p.rrect(x, top, w3, 142, 18, { fill: C.card, border: hex("#D5DCE6") });
+      p.text(String(i + 1), x + 18, top + 18, { size: 26, font: "bold", color: C.accentInk });
+      p.text(t, x + 18, top + 58, { size: 15.5, font: "med", w: w3 - 36 });
+      p.text(d, x + 18, top + 84, { size: 12.5, font: "light", color: C.soft, w: w3 - 36, lh: 17 });
     });
-    top += 150 + 30;
-    // estratégia de preço
-    p.rrect(M, top, W - 2 * M, 196, 20, { fill: C.ink });
-    p.spaced("Estratégia de preço", M + 26, top + 22, 10, C.accent, 3);
-    p.text("A taxa vai no preço. O Pix ganha o desconto.", M + 26, top + 46, { size: 21, font: "bold", color: C.white, w: W - 2 * M - 52 });
-    const ex: [string, string][] = [["R$ 50,00", "o que você quer receber"], ["R$ 52,19", "preço no site, no cartão (taxa de 4,20% embutida)"], ["R$ 50,00", "no Pix, com desconto automático; cai na hora"]];
-    const wx = (W - 2 * M - 52 - 2 * 14) / 3;
-    ex.forEach(([v, t], i) => {
-      const x = M + 26 + i * (wx + 14);
-      p.text(v, x, top + 92, { size: 24, font: "bold", color: i === 2 ? hex("#7CF08C") : C.white });
-      p.text(t, x, top + 126, { size: 12, font: "light", color: C.silver, w: wx, lh: 16 });
-    });
-    top += 196 + 30;
+    top += 142 + 30;
     // taxas
     p.spaced("Taxas por faturamento mensal · maquininha e InfiniteTap", M, top, 10, C.gray, 2.4); top += 24;
     const rows = [["Faturamento", "Pix", "Débito", "Crédito", "12x"], ["Até R$ 20 mil", "Grátis", "1,37%", "3,15%", "12,40%"], ["Acima de R$ 20 mil", "Grátis", "0,85%", "2,89%", "10,12%"], ["Acima de R$ 40 mil", "Grátis", "0,79%", "2,79%", "9,56%"], ["Acima de R$ 80 mil", "Grátis", "0,75%", "2,69%", "8,99%"]];
     const cols = [0, 210, 320, 430, 550];
     p.rrect(M, top, W - 2 * M, rows.length * 34 + 10, 16, { fill: C.card, border: hex("#D5DCE6") });
     rows.forEach((r, i) => {
-      r.forEach((c, j) => p.text(c, M + 20 + cols[j], top + 14 + i * 34, { size: i ? 13 : 10.5, font: i ? (j ? "reg" : "med") : "med", color: i ? (j === 1 ? hex("#0A8A22") : C.ink) : C.gray }));
+      r.forEach((c, j) => p.text(c, M + 20 + cols[j], top + 14 + i * 34, { size: i ? 13 : 10.5, font: "med", color: i ? (j === 1 ? hex("#0A8A22") : C.ink) : C.gray }));
       if (i < rows.length - 1) p.page.drawLine({ start: { x: M + 16, y: H - (top + 40 + i * 34) }, end: { x: W - M - 16, y: H - (top + 40 + i * 34) }, thickness: 0.5, color: hex("#E2E6EC") });
     });
     top += rows.length * 34 + 22;
-    top += p.text("Checkout online (site): Pix grátis · crédito à vista 4,20% · 12x 16,66%. Plano “Em 1 dia útil”, Visa e Mastercard. Fonte: infinitepay.io/taxas, consultado em 1º/12/2026; as taxas podem mudar.", M, top, { size: 11.5, font: "light", color: C.soft, w: W - 2 * M, lh: 16 }) + 22;
-    // conta única + manutenção
-    const half = (W - 2 * M - 14) / 2;
-    p.rrect(M, top, half, 132, 18, { fill: C.card, border: hex("#D5DCE6") });
-    p.text("Uma conta só", M + 18, top + 18, { size: 15.5, font: "med" });
-    p.text("O celular vira maquininha (InfiniteTap) no balcão e o site tem link de pagamento próprio para vendas presenciais. Pagou, você recebe a notificação na hora.", M + 18, top + 44, { size: 12, font: "light", color: C.soft, w: half - 36, lh: 16.5 });
-    p.rrect(M + half + 14, top, half, 132, 18, { fill: C.card, border: hex("#D5DCE6") });
-    p.text("Incluso × sob consulta", M + half + 32, top + 18, { size: 15.5, font: "med" });
-    p.text("Inclusos: checkout, desconto no Pix e confirmação automática. Sob consulta: módulo de WhatsApp, consulta de disponibilidade, preço e taxas de entrega. Hospedagem segura: US$ 5/mês; no plano Pro, 1 ano por nossa conta e 50% de desconto no domínio.", M + half + 32, top + 44, { size: 12, font: "light", color: C.soft, w: half - 36, lh: 16.5 });
-    top += 132 + 26;
+    top += p.text("Checkout online (site): Pix grátis · crédito à vista 4,20% · 12x 16,66%. Plano “Em 1 dia útil”, Visa e Mastercard. Fonte: infinitepay.io/taxas, consultado em 1º/12/2026; as taxas podem mudar.", M, top, { size: 11.5, font: "light", color: C.soft, w: W - 2 * M, lh: 16 }) + 30;
+    // benefícios em quadros na base: InfiniteTap · Pix grátis · preço que estimula o Pix
+    const bx = (W - 2 * M - 2 * 14) / 3, bhh = 270;
+    const ben: { tag: string; big: string; t: string; d: string; dark?: boolean }[] = [
+      { tag: "InfiniteTap", big: "Celular", t: "vira maquininha", d: "Cartão por aproximação no balcão, em feiras e entregas. Mesma conta e mesmo plano de taxas do site." },
+      { tag: "Pix", big: "Grátis", t: "taxa zero, cai na hora", d: "Sem limite mensal, 24 horas por dia, com comprovante enviado ao cliente por e-mail." },
+      { tag: "Estratégia de preço", big: "R$ 50,00", t: "no Pix, com desconto", d: "No cartão, R$ 52,19: a taxa vai embutida no preço do site e o Pix ganha o desconto automático. Você recebe o mesmo valor e estimula o pagamento que cai na hora.", dark: true },
+    ];
+    ben.forEach((b, i) => {
+      const x = M + i * (bx + 14), dk = !!b.dark;
+      p.rrect(x, top, bx, bhh, 20, { fill: dk ? C.ink : C.card, border: dk ? undefined : hex("#D5DCE6") });
+      p.spaced(b.tag, x + 18, top + 22, 9.5, dk ? hex("#7CF08C") : C.accentInk, 2.2);
+      const bigH = p.text(b.big, x + 18, top + 52, { size: 30, font: "bold", color: dk ? hex("#7CF08C") : i === 1 ? hex("#0A8A22") : C.ink, w: bx - 36, lh: 33 });
+      const th = p.text(b.t, x + 18, top + 60 + bigH, { size: 14.5, font: "med", color: dk ? C.white : C.ink, w: bx - 36, lh: 19 });
+      p.text(b.d, x + 18, top + 72 + bigH + th, { size: 12.5, font: "light", color: dk ? C.silver : C.soft, w: bx - 36, lh: 17.5 });
+    });
+    top += bhh + 26;
     // chamadas
     const bw1 = 260, bw2 = 250;
     p.rrect(M, top, bw1, 44, 22, { fill: C.ink });
