@@ -3,7 +3,7 @@
 import type { Config, Context } from "@netlify/functions";
 import QRCode from "qrcode";
 import { brl, fail, getSettings, isAdmin, json, shortCode } from "../lib/core.mts";
-import { cardAmountOf, charges, markChargePaid, round2 } from "../lib/charges.mts";
+import { amountOf, cardAmountOf, charges, markChargePaid, optionOf, round2 } from "../lib/charges.mts";
 import { pixPayload } from "./pay.mts";
 import { ipCreateLink, ipReady } from "../lib/infinitepay.mts";
 
@@ -14,7 +14,10 @@ const str = (v: any, max: number) => String(v ?? "").trim().slice(0, max);
 const pub = (c: any, s: any) => ({
   id: c.id, amount: c.amount, amountLabel: brl(c.amount), cardAmount: cardAmountOf(c), cardAmountLabel: brl(cardAmountOf(c)), cardFeePct: Number(c.cardFeePct || 0),
   installments: c.installments || 1, desc: c.desc, name: c.name, status: c.status, paidAt: c.paidAt || null, noticeAt: c.noticeAt || null,
-  issuer: s.issuer?.name || "Gustavo Elian", pix: !!s.pix?.key && !ipReady(), card: ipReady() || !!Netlify.env.get("STRIPE_SECRET_KEY"), provider: ipReady() ? "infinitepay" : "stripe",
+  options: Array.isArray(c.options) && c.options.length ? c.options.map((o: any) => ({ id: o.id, label: o.label, note: o.note || "", amount: o.amount, amountLabel: brl(o.amount), cardAmount: cardAmountOf(c, o.amount), cardAmountLabel: brl(cardAmountOf(c, o.amount)) })) : null,
+  choice: c.choice?.op || null, paidLabel: c.payment?.amount ? brl(c.payment.amount) : null,
+  paidOption: c.status === "paga" && optionOf(c, c.choice?.op) ? { label: optionOf(c, c.choice?.op).label, note: optionOf(c, c.choice?.op).note || "" } : null,
+  issuer: s.issuer?.name || "Gustavo Elian", pix: !!s.pix?.key, card: ipReady() || !!Netlify.env.get("STRIPE_SECRET_KEY"), provider: ipReady() ? "infinitepay" : "stripe",
 });
 
 export default async (req: Request, context: Context) => {
@@ -34,27 +37,40 @@ export default async (req: Request, context: Context) => {
       return json(pub(c, s));
     }
     if (c.status === "paga") return fail("Esta cobrança já foi paga", 409);
+    const op = url.searchParams.get("op") || "";
+    if (c.options?.length && (action === "pix" || action === "checkout") && !optionOf(c, op)) return fail("Escolha uma das opções de pagamento");
+    const opt = optionOf(c, op);
+    const remember = async (method: string) => { if (opt) await charges().setJSON(id, { ...c, choice: { op: opt.id, label: opt.label, method, at: new Date().toISOString() } }); };
     if (action === "pix") {
       if (!s.pix?.key) return fail("Pix ainda não configurado", 404);
-      const payload = pixPayload(s.pix.key, s.pix.merchantName, s.pix.merchantCity, Number(c.amount), `GE${id}`);
+      const amt = amountOf(c, op);
+      const payload = pixPayload(s.pix.key, s.pix.merchantName, s.pix.merchantCity, amt, `GE${id}`);
       const svg = await QRCode.toString(payload, { type: "svg", margin: 1, errorCorrectionLevel: "M" });
-      return json({ payload, svg, amountLabel: brl(c.amount) });
+      await remember("pix");
+      return json({ payload, svg, amountLabel: brl(amt) });
     }
     if (action === "aviso" && req.method === "POST") {
       await charges().setJSON(id, { ...c, noticeAt: new Date().toISOString() });
       return json({ ok: true });
     }
     if (action === "checkout" && req.method === "POST") {
+      const how = url.searchParams.get("metodo") === "pix" ? "pix" : "cartao";
       if (ipReady()) {
         try {
-          const r = await ipCreateLink({ kind: "charge", id, amount: c.amount, /* a InfinitePay mostra Pix e as taxas do cartão na página dela */ label: c.desc || `Pagamento para ${s.issuer?.name || "Gustavo Elian"}`, origin: url.origin, back: `/pagar/${id}`, customer: { name: c.name, phone: c.phone } });
-          await charges().setJSON(id, { ...c, checkoutAt: new Date().toISOString(), provider: "infinitepay" });
+          // cartão: valor com a taxa repassada (cardFeePct) e só cartão; Pix (quando não há QR próprio): valor cheio e só Pix
+          const base = amountOf(c, op);
+          const amount = how === "cartao" && Number(c.cardFeePct) > 0 ? cardAmountOf(c, base) : base;
+          const label = [c.desc || `Pagamento para ${s.issuer?.name || "Gustavo Elian"}`, opt?.label].filter(Boolean).join(" · ");
+          const strict = Number(c.cardFeePct) > 0 || !!opt;
+          const r = await ipCreateLink({ kind: "charge", id, amount, label, origin: url.origin, back: `/pagar/${id}`, customer: { name: c.name, phone: c.phone }, cardOnly: strict && how === "cartao", pixOnly: strict && how === "pix" });
+          await charges().setJSON(id, { ...c, ...(opt ? { choice: { op: opt.id, label: opt.label, method: how, at: new Date().toISOString() } } : {}), checkoutAt: new Date().toISOString(), provider: "infinitepay" });
           return json({ url: r.url });
         } catch (x: any) { return fail(x.message || "Não foi possível iniciar o pagamento", 502); }
       }
       const key = Netlify.env.get("STRIPE_SECRET_KEY");
       if (!key) return fail("Pagamento com cartão ainda não configurado", 404);
-      const amount = cardAmountOf(c);
+      const amount = cardAmountOf(c, amountOf(c, op));
+      await remember("cartao");
       const form = new URLSearchParams({
         mode: "payment",
         "line_items[0][quantity]": "1",
@@ -96,6 +112,8 @@ export default async (req: Request, context: Context) => {
         slug: /^[a-z0-9-]{3,60}$/.test(b?.slug || "") ? b.slug : "",
         cardFeePct: Math.max(0, Math.min(15, Number(b?.cardFeePct) || 0)), installments: Math.max(1, Math.min(12, Number(b?.installments) || 1)),
         status: "aberta", createdAt: new Date().toISOString(),
+        // opções de valor que o cliente escolhe na página (ex.: parcela × à vista); a primeira vira o valor de referência
+        ...(Array.isArray(b?.options) && b.options.length ? { options: b.options.slice(0, 4).map((o: any, i: number) => ({ id: `o${i + 1}`, label: str(o?.label, 80), note: str(o?.note, 200), amount: round2(Number(o?.amount)) })).filter((o: any) => o.label && o.amount >= 1) } : {}),
       };
       await charges().setJSON(nid, c);
       return json(c, 201);
@@ -110,7 +128,8 @@ export default async (req: Request, context: Context) => {
     const b = await req.json().catch(() => ({}));
     if (b.status === "paga") {
       const method = ["pix", "cartao", "transferencia", "dinheiro", "outro"].includes(b.method) ? b.method : "pix";
-      return json(await markChargePaid(id, { amount: method === "cartao" ? cardAmountOf(c) : Number(c.amount), method, note: str(b.note, 120) || "Confirmado no Studio" }));
+      const base = amountOf(c, c.choice?.op);
+      return json(await markChargePaid(id, { amount: method === "cartao" ? cardAmountOf(c, base) : base, method, note: str(b.note, 120) || "Confirmado no Studio" }));
     }
     if (b.status === "cancelada") { const n = { ...c, status: "cancelada", canceledAt: new Date().toISOString() }; await charges().setJSON(id, n); return json(n); }
     return fail("Alteração inválida");

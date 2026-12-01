@@ -20,8 +20,9 @@ const api = async (path, opts) => { const r = await fetch(path, opts); const d =
 
 function paid(c, just) {
   app.replaceChildren(h("section", { class: "pg-ok" },
-    h("span", { class: "ck", html: CHECK }), h("h1", {}, c.amountLabel), h("p", {}, just ? "Pagamento recebido. Obrigado!" : `Pago para ${c.issuer}`),
-    h("a", { class: "btn dark", href: `https://wa.me/${WA}?text=${encodeURIComponent(`Olá, Gustavo! Acabei de pagar ${c.amountLabel}${c.desc ? ` (${c.desc})` : ""}.`)}`, target: "_blank", rel: "noopener", style: "margin-top:16px;max-width:320px" }, "Avisar no WhatsApp")));
+    h("span", { class: "ck", html: CHECK }), h("h1", {}, c.paidLabel || c.amountLabel), h("p", {}, just ? "Pagamento recebido. Obrigado!" : `Pago para ${c.issuer}`),
+    c.paidOption ? h("p", { class: "pg-note" }, [c.paidOption.label, c.paidOption.note].filter(Boolean).join(". ")) : null,
+    h("a", { class: "btn dark", href: `https://wa.me/${WA}?text=${encodeURIComponent(`Olá, Gustavo! Acabei de pagar ${c.paidLabel || c.amountLabel}${c.desc ? ` (${c.desc})` : ""}.`)}`, target: "_blank", rel: "noopener", style: "margin-top:16px;max-width:320px" }, "Avisar no WhatsApp")));
 }
 
 async function main() {
@@ -34,19 +35,36 @@ async function main() {
   if (q.get("pagamento") === "pendente") setTimeout(() => toast("Ainda não recebemos a confirmação do pagamento. Se você pagou, ela chega em instantes."), 300);
   if (q.get("pagamento") === "cancelado") setTimeout(() => toast("Pagamento no cartão cancelado. Você pode tentar de novo ou usar Pix."), 300);
 
-  const methods = [c.pix && "pix", c.card && "cartao"].filter(Boolean);
+  // Opções de valor (ex.: parcela × à vista): o cliente escolhe aqui e a escolha segue para o Pix e o cartão
+  const opts = c.options || null;
+  let op = opts ? (opts.find((o) => o.id === (q.get("opcao") || c.choice)) || opts[0]).id : "";
+  const cur$ = () => (opts ? opts.find((o) => o.id === op) : c);
+  const opq = () => (op ? `?op=${encodeURIComponent(op)}` : "");
+  const methods = [c.pix || (c.provider === "infinitepay" && opts) ? "pix" : null, c.card && "cartao"].filter(Boolean);
   let cur = methods[0];
   const pane = h("div", { class: "pg-pane" });
-  const head = h("div", { class: "pg-head" }, h("span", { class: "pg-to" }, `${c.name ? c.name.split(" ")[0] + ", seu" : "Seu"} pagamento para ${c.issuer}`), money(c.amountLabel), c.desc ? h("p", { class: "pg-desc" }, c.desc) : null);
-  const segBtns = methods.map((m) => h("button", { type: "button", "aria-pressed": String(m === cur), onclick: () => { cur = m; segBtns.forEach((b, i) => b.setAttribute("aria-pressed", String(methods[i] === m))); draw(); } }, m === "pix" ? "Pix" : c.provider === "infinitepay" ? "Pix ou cartão" : "Cartão"));
+  const amtBox = h("div", {});
+  const drawAmt = () => amtBox.replaceChildren(money(cur === "cartao" && c.cardFeePct > 0 ? cur$().cardAmountLabel : cur$().amountLabel));
+  const head = h("div", { class: "pg-head" }, h("span", { class: "pg-to" }, `${c.name ? c.name.split(" ")[0] + ", seu" : "Seu"} pagamento para ${c.issuer}`), amtBox, c.desc ? h("p", { class: "pg-desc" }, c.desc) : null);
+  const optBox = opts ? h("div", { class: "pg-opts", role: "radiogroup", "aria-label": "Como você prefere pagar" }, ...opts.map((o) => h("label", { class: "pg-opt" },
+    h("input", { type: "radio", name: "op", value: o.id, checked: o.id === op, onchange: () => { op = o.id; drawAmt(); draw(); } }),
+    h("span", { class: "pg-opt-t" }, h("b", {}, o.label), o.note ? h("small", {}, o.note) : null),
+    h("span", { class: "pg-opt-v" }, o.amountLabel)))) : null;
+  const segBtns = methods.map((m) => h("button", { type: "button", "aria-pressed": String(m === cur), onclick: () => { cur = m; segBtns.forEach((b, i) => b.setAttribute("aria-pressed", String(methods[i] === m))); drawAmt(); draw(); } }, m === "pix" ? "Pix" : c.provider === "infinitepay" && !opts && !(c.cardFeePct > 0) ? "Pix ou cartão" : "Cartão de crédito"));
   const seg = methods.length > 1 ? h("div", { class: "seg", role: "group", "aria-label": "Forma de pagamento" }, ...segBtns) : null;
+  const checkout = async (btn, metodo, label) => { btn.disabled = true; btn.textContent = "Abrindo pagamento seguro…"; try { const r = await api(`/api/pagar/${id}/checkout${opq()}${opq() ? "&" : "?"}metodo=${metodo}`, { method: "POST" }); location.href = r.url; } catch (x) { toast(x.message); btn.disabled = false; btn.textContent = label; } };
 
   async function draw() {
+    const o = cur$();
     if (!cur) { pane.replaceChildren(h("p", { class: "pg-note" }, "Formas de pagamento em configuração. Fale com o Gustavo."), h("a", { class: "btn primary", href: `https://wa.me/${WA}` }, "Falar no WhatsApp")); return; }
-    if (cur === "pix") {
+    if (cur === "pix" && !c.pix) {
+      const label = `Pagar ${o.amountLabel} no Pix`;
+      const go = h("button", { class: "btn primary", type: "button", onclick: () => checkout(go, "pix", label) }, label);
+      pane.replaceChildren(go, h("p", { class: "pg-note" }, "Sem taxa. Abre a página segura da InfinitePay com o QR Code e o Pix copia e cola."));
+    } else if (cur === "pix") {
       pane.replaceChildren(h("div", { class: "pg-qr", "aria-busy": "true" }));
       try {
-        const p = await api(`/api/pagar/${id}/pix`);
+        const p = await api(`/api/pagar/${id}/pix${opq()}`);
         const copy = h("button", { class: "btn small primary", type: "button", style: "width:auto;min-height:40px", onclick: async () => { try { await navigator.clipboard.writeText(p.payload); toast("Código Pix copiado"); } catch { toast("Não deu para copiar. Segure o código para copiar."); } } }, "Copiar");
         const done = h("button", { class: "btn ghost", type: "button", onclick: async () => { done.disabled = true; try { await api(`/api/pagar/${id}/aviso`, { method: "POST" }); } catch {} done.textContent = "Obrigado! O Gustavo vai confirmar o recebimento."; } }, "Já paguei");
         pane.replaceChildren(
@@ -56,15 +74,19 @@ async function main() {
           h("p", { class: "pg-note" }, "Sem taxa. Cai na hora."), done);
       } catch (x) { pane.replaceChildren(h("p", { class: "pg-note" }, x.message)); }
     } else {
-      const go = h("button", { class: "btn primary", type: "button", onclick: async () => { go.disabled = true; go.textContent = "Abrindo pagamento seguro…"; try { const r = await api(`/api/pagar/${id}/checkout`, { method: "POST" }); location.href = r.url; } catch (x) { toast(x.message); go.disabled = false; go.textContent = `Pagar ${c.provider === "infinitepay" ? c.amountLabel : c.cardAmountLabel}`; } } }, `Pagar ${c.provider === "infinitepay" ? c.amountLabel : c.cardAmountLabel}`);
+      const ip = c.provider === "infinitepay";
+      const fee = c.cardFeePct > 0;
+      const label = `Pagar ${fee ? o.cardAmountLabel : o.amountLabel} no cartão`;
+      const go = h("button", { class: "btn primary", type: "button", onclick: () => checkout(go, "cartao", label) }, label);
       pane.replaceChildren(
-        c.cardFeePct > 0 && c.provider !== "infinitepay" ? h("div", { class: "pg-row" }, h("span", {}, "No cartão"), h("b", {}, c.cardAmountLabel)) : "",
-        c.cardFeePct > 0 && c.provider !== "infinitepay" ? h("p", { class: "pg-note" }, `Inclui a taxa da operadora (${String(c.cardFeePct).replace(".", ",")}%). No Pix o valor é ${c.amountLabel}.`) : "",
+        fee ? h("div", { class: "pg-row" }, h("span", {}, "No cartão de crédito"), h("b", {}, o.cardAmountLabel)) : "",
+        fee ? h("p", { class: "pg-note" }, `Inclui a taxa da operadora do cartão (${String(c.cardFeePct).replace(".", ",")}%). No Pix, o valor é ${o.amountLabel}.`) : "",
         c.installments > 1 ? h("p", { class: "pg-note" }, `Parcele em até ${c.installments}x na próxima tela.`) : "",
-        go, h("p", { class: "pg-note" }, c.provider === "infinitepay" ? "Pix ou cartão de crédito em até 12x, na página segura da InfinitePay. A confirmação chega por e-mail na hora." : "Crédito, débito, Apple Pay ou Google Pay, na página segura do Stripe."));
+        go, h("p", { class: "pg-note" }, ip ? "Na página segura da InfinitePay. A confirmação chega por e-mail na hora." : "Crédito, débito, Apple Pay ou Google Pay, na página segura do Stripe."));
     }
   }
-  app.replaceChildren(h("div", { class: "pg-card" }, head, seg, pane),
+  drawAmt();
+  app.replaceChildren(h("div", { class: "pg-card" }, head, optBox, seg, pane),
     h("div", { class: "pg-trust" }, h("span", { html: LOCK + "Pagamento protegido" }), h("span", {}, "·"), h("span", {}, "Dúvidas? ", h("a", { href: `https://wa.me/${WA}` }, "WhatsApp"))));
   draw();
 }

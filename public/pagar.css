@@ -32,3 +32,15 @@
 
 /* Regra editorial do site e do Studio: equilibrar as palavras entre as linhas (larguras parecidas, sem linha órfã curta). */
 h1,h2,h3,h4,h5,h6,p,li,dt,dd,small,figcaption,blockquote,label,legend,td,th,caption,.lead,.eyebrow,.btn,button{text-wrap:balance}
+
+/* Opções de valor (parcela × à vista) */
+.pg-opts{display:flex;flex-direction:column;gap:10px}
+.pg-opt{display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:start;padding:18px 18px 18px 16px;border:2px solid var(--line);border-radius:20px;background:var(--bg);cursor:pointer;text-align:left;transition:border-color .2s,background .2s}
+.pg-opt input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--accent)}
+.pg-opt-t{display:flex;flex-direction:column;gap:4px;min-width:0}
+.pg-opt-t b{font-size:1rem;text-wrap:balance}
+.pg-opt-t small{font-size:.875rem;line-height:1.45;color:var(--fg2);text-wrap:balance}
+.pg-opt-v{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pg-opt:has(input:checked){border-color:var(--accent);background:var(--surface)}
+.pg-opt:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:420px){.pg-opt{grid-template-columns:auto 1fr}.pg-opt-v{grid-column:2;font-size:1.125rem}}

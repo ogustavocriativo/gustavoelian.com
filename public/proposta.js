@@ -142,14 +142,30 @@ const CONVITE_IP = "https://infinitepay.onelink.me/IGWD/ogustavoelian";
 function infinitepay() {
   if (!D.quote.extras?.infinitepay) return null;
   const para = encodeURIComponent(D.quote.client?.company || D.quote.client?.name || "");
-  const card = (big, t, txt) => h("div", {}, h("strong", {}, big), h("p", {}, h("b", {}, t), " ", txt));
-  return h("section", { class: "blk", id: "pagamento-seguro" }, h("span", { class: "eyebrow" }, "Pagamento integrado"), h("h2", {}, "Seu site vende, cobra e confirma o pedido sozinho"),
-    h("p", { class: "lead" }, "O checkout da InfinitePay entra no site: o cliente paga com Pix ou cartão, o dinheiro cai na sua conta e o pedido aparece pago no painel, sem conferir comprovante."),
-    h("div", { class: "bonus", style: "grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))" },
-      card("Pix 0%", "Taxa zero.", "Com desconto automático no Pix, o cliente prefere e o dinheiro cai na hora."),
-      card("Até 12x", "Cartão parcelado.", "A taxa vai embutida no preço do site: você recebe o mesmo valor nos dois casos."),
-      card("InfiniteTap", "Celular vira maquininha.", "Uma conta só para o site e para as vendas presenciais."),
-      card("Automático", "Gestão integrada.", "Pagou, o pedido se confirma, você recebe a notificação e o cliente recebe o comprovante na hora, no e-mail.")),
+  const IMG = "/img/infinitepay/";
+  const card = (img, alt, big, t, txt) => h("article", { class: "ip-card" },
+    img.endsWith(".webp") ? h("img", { src: IMG + img, alt, width: 500, height: 500, loading: "lazy", decoding: "async" }) : h("span", { class: "ip-ico", "aria-hidden": "true" }, img),
+    h("div", {}, h("strong", {}, big), h("p", {}, h("b", {}, t), " ", txt)));
+  const step = (n, t, txt) => h("li", {}, h("span", { class: "n" }, n), h("div", {}, h("b", {}, t), h("p", {}, txt)));
+  return h("section", { class: "blk ip", id: "pagamento-seguro" },
+    h("div", { class: "ip-top" }, h("span", { class: "eyebrow" }, "Pagamento integrado"), h("span", { class: "ip-logo" }, h("img", { src: IMG + "logo.svg", alt: "InfinitePay", width: 939, height: 210 }))),
+    h("h2", {}, "Seu site vende, cobra e confirma o pedido sozinho"),
+    h("div", { class: "ip-hero" },
+      h("div", {},
+        h("p", { class: "lead" }, "O checkout da InfinitePay entra no site: o cliente paga com Pix ou cartão, o dinheiro cai na sua conta e o pedido aparece pago no painel, sem conferir comprovante."),
+        h("ol", { class: "ip-steps" },
+          step("1", "O cliente escolhe", "Monta o pedido no cardápio do site."),
+          step("2", "Paga no checkout", "Pix ou cartão, na página segura da InfinitePay."),
+          step("3", "Pedido confirmado", "Você recebe o aviso e o cliente, o comprovante no e-mail."))),
+      h("figure", { class: "ip-fig" }, h("img", { src: IMG + "aprovado.webp", alt: "Celular mostrando a tela “Pagamento aprovado”", width: 1000, height: 1001, loading: "lazy", decoding: "async" }))),
+    h("div", { class: "ip-grid" },
+      card("0%", "", "Pix 0%", "Taxa zero.", "Com desconto automático no Pix, o cliente prefere e o dinheiro cai na hora."),
+      card("12x", "", "Até 12x", "Cartão parcelado.", "A taxa vai embutida no preço do site: você recebe o mesmo valor nos dois casos."),
+      card("tap.webp", "Cartão aproximado de um celular com InfiniteTap", "InfiniteTap", "Celular vira maquininha.", "Uma conta só para o site e para as vendas presenciais."),
+      card("infinitetap.webp", "Celular com o símbolo de pagamento por aproximação", "Automático", "Gestão integrada.", "Pagou, o pedido se confirma, você recebe a notificação e o cliente recebe o comprovante na hora, no e-mail.")),
+    h("div", { class: "ip-price" },
+      h("div", {}, h("span", { class: "eyebrow" }, "Estratégia de preço"), h("p", {}, "Preço no site com a taxa do cartão embutida e desconto automático no Pix: você recebe o mesmo valor nos dois casos.")),
+      h("div", { class: "ip-ex" }, h("div", {}, h("small", {}, "No Pix"), h("strong", {}, "R$ 50,00")), h("div", {}, h("small", {}, "No cartão"), h("strong", {}, "R$ 52,19")), h("div", {}, h("small", {}, "Você recebe"), h("strong", {}, "R$ 50,00")))),
     h("div", { class: "ctas" },
       h("a", { class: "btn primary", href: `/pagamento-seguro?para=${para}`, target: "_blank" }, "Ver como funciona e as taxas"),
       h("a", { class: "btn ghost", href: CONVITE_IP, target: "_blank", rel: "noopener" }, "Abrir conta InfinitePay")));
