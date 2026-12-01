@@ -54,26 +54,26 @@ export interface Card { kicker: string; headline: string; sub?: string; cta: str
 
 export function cardSvg(c: Card) {
   const hasLogo = !!c.logo;
-  const textW = hasLogo ? 24 : 30; // caracteres por linha
+  const textW = hasLogo ? 20 : 26; // caracteres por linha
   const head = wrap(c.headline, textW, 3);
   const size = head.length > 2 ? 54 : 62;
   const kick = esc(String(c.kicker).slice(0, 34));
   const y0 = 190;
-  const lines = head.map((l, i) => `<text x="80" y="${y0 + 80 + i * (size + 10)}" font-family="LT Wave" font-weight="300" font-size="${size}" fill="#F1F1EC" letter-spacing="-1.5">${esc(l)}</text>`).join("");
+  const lines = head.map((l, i) => `<text x="150" y="${y0 + 80 + i * (size + 10)}" font-family="LT Wave" font-weight="300" font-size="${size}" fill="#F1F1EC" letter-spacing="-1.5">${esc(l)}</text>`).join("");
   const subY = y0 + 80 + (head.length - 1) * (size + 10) + 52;
-  const sub = c.sub ? wrap(c.sub, hasLogo ? 34 : 56, hasLogo ? 2 : 1).map((l, i) => `<text x="82" y="${subY + 20 + i * 36}" font-family="LT Wave" font-weight="300" font-size="28" fill="#B9BAB2">${esc(l)}</text>`).join("") : "";
+  const sub = c.sub ? wrap(c.sub, hasLogo ? 32 : 48, hasLogo ? 2 : 1).map((l, i) => `<text x="152" y="${subY + 20 + i * 36}" font-family="LT Wave" font-weight="300" font-size="28" fill="#B9BAB2">${esc(l)}</text>`).join("") : "";
   const plate = hasLogo
-    ? `<rect x="800" y="150" width="320" height="320" rx="40" fill="#FFFFFF"/>
-  <image href="${dataUri(c.logo as Uint8Array)}" x="830" y="180" width="260" height="260" preserveAspectRatio="xMidYMid meet"/>` : "";
-  const ctaX = 80, ctaW = 300;
+    ? `<rect x="760" y="165" width="290" height="290" rx="36" fill="#FFFFFF"/>
+  <image href="${dataUri(c.logo as Uint8Array)}" x="785" y="190" width="240" height="240" preserveAspectRatio="xMidYMid meet"/>` : "";
+  const ctaX = 150, ctaW = 300; // tudo dentro da área segura: o WhatsApp corta as laterais na miniatura
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <defs><radialGradient id="g" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#C5DD63" stop-opacity=".5"/><stop offset=".5" stop-color="#56631C" stop-opacity=".22"/><stop offset="1" stop-color="#0A0A0B" stop-opacity="0"/></radialGradient>
   <linearGradient id="b" x1="0" x2="1"><stop offset="0" stop-color="#9DB441"/><stop offset="1" stop-color="#D3EA77"/></linearGradient></defs>
   <rect width="1200" height="630" fill="#0A0A0B"/>
-  <circle cx="${hasLogo ? 960 : 990}" cy="${hasLogo ? 310 : 210}" r="420" fill="url(#g)"/>
+  <circle cx="${hasLogo ? 905 : 960}" cy="${hasLogo ? 310 : 210}" r="420" fill="url(#g)"/>
   ${plate}
-  <image href="${LOGO_LIGHT}" x="80" y="68" width="240" height="44"/>
-  <text x="80" y="${y0}" font-family="LT Wave" font-weight="500" font-size="34" fill="#D3EA77" letter-spacing="1">${kick}</text>
+  <image href="${LOGO_LIGHT}" x="150" y="68" width="240" height="44"/>
+  <text x="150" y="${y0}" font-family="LT Wave" font-weight="500" font-size="34" fill="#D3EA77" letter-spacing="1">${kick}</text>
   ${lines}${sub}
   <rect x="${ctaX}" y="500" width="${ctaW}" height="80" rx="40" fill="url(#b)"/>
   <text x="${ctaX + 130}" y="550" text-anchor="middle" font-family="LT Wave" font-weight="500" font-size="26" fill="#0A0A0B">${esc(c.cta)}</text>
@@ -88,4 +88,4 @@ export function renderCard(c: Card) {
 export const hash = (s: string) => { let x = 5381; for (const ch of s) x = ((x << 5) + x + ch.charCodeAt(0)) >>> 0; return x.toString(36); };
 
 /** Mude ao alterar o desenho do cartão: invalida as imagens já guardadas. */
-export const CARD_V = "4";
+export const CARD_V = "5";
