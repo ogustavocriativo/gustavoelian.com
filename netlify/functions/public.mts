@@ -58,7 +58,7 @@ async function demo(req: Request, action: string | undefined) {
   if (action === "comment") return json({ ok: true, demo: true, event: { type: "comment", at: new Date().toISOString() } });
   if (action === "approve") {
     const signer = { name: clip(body.name, 120), doc: formatDoc(clip(body.doc, 30)), email: clip(body.email, 160), address: clip(body.address, 200), addressParts: addrParts(body.addressParts) };
-    if (signer.name.length < 5 || !signer.doc || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(signer.email)) return fail("Preencha nome completo, CPF ou CNPJ e e-mail válidos");
+    if (signer.name.length < 5 || signer.name.trim().split(/\s+/).length < 2 || !signer.doc || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(signer.email)) return fail("Preencha nome completo, CPF ou CNPJ e e-mail válidos");
     if (signer.address.length < 10) return fail("Informe o endereço completo, com cidade");
     if (!body.accept) return fail("É preciso aceitar os termos");
     return json({ ok: true, demo: true, approvedAt: new Date().toISOString(), contractHash: await sha256(buildContract(q, settings, signer, sel)) });
@@ -173,7 +173,7 @@ export default async (req: Request, context: Context) => {
     const st = await getState(slug);
     if (st.approvedAt) return fail("Esta proposta já foi aprovada", 409);
     const signer = { name: clip(body.name, 120), doc: formatDoc(clip(body.doc, 30)), email: clip(body.email, 160), phone: clip(body.phone, 40), address: clip(body.address, 200), addressParts: addrParts(body.addressParts) };
-    if (signer.name.length < 5 || !signer.doc || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(signer.email)) return fail("Preencha nome completo, CPF ou CNPJ e e-mail válidos");
+    if (signer.name.length < 5 || signer.name.trim().split(/\s+/).length < 2 || !signer.doc || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(signer.email)) return fail("Preencha nome completo, CPF ou CNPJ e e-mail válidos");
     if (q.contract?.enabled !== false && signer.address.length < 10) return fail("Informe o endereço completo, com cidade");
     if (!body.accept) return fail("É preciso aceitar os termos");
     const googleMode = settings.signing === "google" && q.contract?.enabled !== false;

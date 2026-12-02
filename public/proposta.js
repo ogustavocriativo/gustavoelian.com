@@ -361,7 +361,7 @@ function approve() {
       await load(); toast("Proposta aprovada. Obrigado!"); location.hash = "#pagamento";
     } catch (x) { err.textContent = x.message; btn.disabled = false; btn.textContent = "Aprovar proposta"; }
   } },
-    h("div", { class: "grid2" }, inp("name", "Nome completo *", "text", { autocomplete: "name", value: D.quote.client.name || "" }), inp("doc", "CPF ou CNPJ *", "text", { inputmode: "numeric", autocomplete: "off", placeholder: "000.000.000-00", maxlength: "18", oninput: (e) => { e.target.value = maskDoc(e.target.value); } })),
+    h("div", { class: "grid2" }, inp("name", "Nome completo *", "text", { autocomplete: "name", value: /\s/.test((D.quote.client.name || "").trim()) ? D.quote.client.name : "", placeholder: "Nome e sobrenome, como no documento" }), inp("doc", "CPF ou CNPJ *", "text", { inputmode: "numeric", autocomplete: "off", placeholder: "000.000.000-00", maxlength: "18", oninput: (e) => { e.target.value = maskDoc(e.target.value); } })),
     h("div", { class: "grid2" }, inp("email", "E-mail *", "email", { autocomplete: "email" }), h("label", { class: "f", for: "phone" }, "WhatsApp", h("input", { id: "phone", name: "phone", type: "tel", autocomplete: "tel" }))),
     D.quote.contractEnabled ? addressFields() : null,
     // com assinatura pelo Google o cliente não vê esboço aqui: lê o contrato completo no e-mail do Google, antes de assinar
