@@ -1,5 +1,5 @@
 // Monta o texto do contrato a partir do modelo + proposta + seleção do cliente.
-import { brl, priceOf, entryOf, entryPctOf, type Quote } from "./core.mts";
+import { brl, priceOf, entryOf, entryPctOf, extrasOf, type Quote } from "./core.mts";
 
 export function paymentLabel(q: Quote, settings: any, sel: any) {
   const p = priceOf(q, sel || {});
@@ -31,7 +31,9 @@ export function buildContract(q: Quote, settings: any, signer: any, sel: any, ex
     emissor: settings.issuer.name,
     emissor_doc: settings.issuer.doc,
     // objeto: só os serviços e o que cada um entrega; os prazos ficam na cláusula 3
-    objeto: items.map((i: any, n: number) => `(${n + 1}) ${i.title}${(i.deliverables || []).length ? ` (${i.deliverables.join("; ")})` : ""}`).join("; "),
+    objeto: [...items.map((i: any, n: number) => `(${n + 1}) ${i.title}${(i.deliverables || []).length ? ` (${i.deliverables.join("; ")})` : ""}`),
+      // extras escolhidos no pagamento (domínio, hospedagem): entram no objeto com o valor, para o contrato bater com o total
+      ...extrasOf(q, sel || {}).list.map((x: any, n: number) => `(${items.length + n + 1}) ${x.title}, contratado junto por ${brl(Number(x.price || 0))}${/dom[ií]nio/i.test(x.title) ? ", registrado em nome do CONTRATANTE" : ""}`)].join("; "),
     prazos_itens: items.map((i: any, n: number) => `(${n + 1}) ${i.title}: ${String(i.deadline || "").trim() || "conforme a proposta"}`).join("; "),
     servicos: items.map((i: any, n: number) => `(${n + 1}) ${i.title}${i.deadline ? `, prazo de ${i.deadline}` : ""}`).join("; "),
     valor: brl(pay.total),
