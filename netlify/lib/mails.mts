@@ -42,6 +42,13 @@ export const mails = {
     button: { href: p.link, label: "Abrir a proposta" },
   }),
 
+  /** 3b. Ficha de cadastro: o cliente confirma os dados completos que vão no contrato. */
+  ficha: (p: { name: string; title: string; link: string; contractNumber?: string }): Mail => ({
+    subject: `Confirme seus dados para o contrato · ${p.title || "seu projeto"}`, title: "Ficha de cadastro", eyebrow: "Contrato",
+    html: `${hi(p.name)}<p>Para finalizar o contrato de <b>${proj(p.title)}</b>${num(p.contractNumber)}, preciso que você confirme seus dados completos: <b>nome como está no documento, CPF ou CNPJ, e-mail, WhatsApp e endereço</b>.</p><p>Leva menos de um minuto. Assim que você enviar, o contrato é gerado com esses dados e chega para você assinar eletronicamente, pelo Google.</p><p>O link é pessoal e só funciona uma vez.</p>${bye}`,
+    button: { href: p.link, label: "Preencher a ficha" },
+  }),
+
   /** 4. Contrato assinado pelas partes. */
   assinado: (p: { name: string; title: string; payLink: string; contractNumber?: string }): Mail => ({
     subject: `Contrato assinado · ${p.title || "seu projeto"}`, title: "Contrato assinado", eyebrow: "Contrato",
@@ -130,6 +137,7 @@ export function sampleMails(origin: string) {
     ["Proposta enviada", mails.proposta({ name: n, title: t, company: "Julia Barbosa Fotografia", link })],
     ["Código de confirmação", mails.codigo({ name: n, title: t, code: "482913" })],
     ["Proposta aprovada", mails.aprovada({ name: n, title: t, link, contractNumber: "GE-7KQM-3XPA" })],
+    ["Ficha de cadastro", mails.ficha({ name: n, title: t, link: `${origin}/ficha?p=julia-alves-barbosa&t=exemplo`, contractNumber: "GE-7KQM-3XPA" })],
     ["Contrato assinado", mails.assinado({ name: n, title: t, payLink: `${link}#pagamento`, contractNumber: "GE-7KQM-3XPA" })],
     ["Recibo", mails.recibo({ name: n, title: t, contractNumber: "GE-7KQM-3XPA", amount: 2160, date: "2026-11-27", method: "Pix", paid: 2160, total: 3600, id: "a1b2c3d4", panel })],
     ["Aditivo", mails.aditivo({ name: n, title: t, n: 1, channel: "WhatsApp", before: "à vista, 60% + 40%", after: "3 parcelas de R$ 1.200,00", code: "9f3c1a7e2b4d6f80", contractNumber: "GE-7KQM-3XPA", link })],

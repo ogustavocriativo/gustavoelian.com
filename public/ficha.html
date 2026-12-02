@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ficha de cadastro · Gustavo Elian</title>
+<style>
+@font-face{font-family:'LT Wave';src:url(/fonts/LTWave-Light.woff2) format('woff2');font-weight:300}
+@font-face{font-family:'LT Wave';src:url(/fonts/LTWave-Medium.woff2) format('woff2');font-weight:500}
+:root{--bg:#ECECEE;--card:#fff;--ink:#0E0E10;--soft:#55575E;--box:#F4F4F5;--line:#D9DADF;--ok:#1F7A4D;--err:#B3261E}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E0E10;--card:#1A1B1E;--ink:#F4F4F5;--soft:#A8AAB2;--box:#26272B;--line:#3A3B40;--ok:#5BD69A;--err:#FF8A80}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;padding:24px 16px;background:var(--bg);color:var(--ink);font-family:'LT Wave',system-ui,sans-serif}
+main{width:100%;max-width:520px;margin:0 auto;background:var(--card);border-radius:28px;padding:32px 24px}
+.logo{display:block;width:150px;height:auto;margin:0 0 24px}
+@media (prefers-color-scheme:dark){.logo{filter:invert(1)}}
+h1{margin:0 0 8px;font-size:28px;font-weight:500;line-height:1.15;text-wrap:balance}
+p{margin:0 0 20px;color:var(--soft);line-height:1.5;text-wrap:balance}
+form{display:grid;gap:16px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:480px){.g2{grid-template-columns:1fr}}
+label{display:grid;gap:6px;font-size:14px;color:var(--soft)}
+input{width:100%;min-height:52px;padding:0 16px;border:1px solid var(--line);border-radius:16px;background:var(--box);color:var(--ink);font:300 17px 'LT Wave',system-ui,sans-serif}
+input:focus-visible,button:focus-visible{outline:3px solid #6699FF;outline-offset:2px}
+small{color:var(--soft);min-height:1.2em}
+button{min-height:56px;border:0;border-radius:999px;background:var(--ink);color:var(--card);font:500 17px 'LT Wave',system-ui,sans-serif;cursor:pointer}
+button[disabled]{opacity:.6;cursor:default}
+.msg{min-height:1.4em;font-weight:500}.msg.err{color:var(--err)}.msg.ok{color:var(--ok)}
+.done{text-align:center;padding:24px 0}
+.by{margin-top:28px;text-align:center;font-size:12px;color:var(--soft)}.by img{display:block;margin:6px auto 0;width:110px}
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="/img/logo_gustavo.png" alt="@gustavoelian" width="150" height="28">
+  <div id="box"><p>Carregando…</p></div>
+  <div class="by">Desenvolvido por<a href="https://gustavoelian.com"><img class="logo" style="margin:6px auto 0;width:110px" src="/img/logo_gustavo.png" alt="@gustavoelian" width="110" height="21"></a></div>
+</main>
+<script>
+const qs = new URLSearchParams(location.search), slug = qs.get("p") || "", tok = qs.get("t") || "", box = document.getElementById("box");
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const maskDoc = (v) => { const d = String(v || "").replace(/\D/g, "").slice(0, 14);
+  if (d.length <= 11) return d.replace(/(\d{3})(\d)/, "$1.$2").replace(/(\d{3})(\d)/, "$1.$2").replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+  return d.replace(/^(\d{2})(\d)/, "$1.$2").replace(/^(\d{2})\.(\d{3})(\d)/, "$1.$2.$3").replace(/\.(\d{3})(\d)/, ".$1/$2").replace(/(\d{4})(\d{1,2})$/, "$1-$2"); };
+function fail(t) { box.innerHTML = `<h1>Link indisponível</h1><p>${esc(t)}</p>`; }
+async function init() {
+  if (!slug || !tok) return fail("Este link não é válido. Peça um novo ao Gustavo.");
+  const r = await fetch(`/api/p/${encodeURIComponent(slug)}/ficha?t=${encodeURIComponent(tok)}`).catch(() => null);
+  const d = r && (await r.json().catch(() => ({})));
+  if (!r || !r.ok) return fail((d && d.error) || "Não consegui abrir a ficha agora. Tente de novo em instantes.");
+  const a = d.addressParts || {};
+  box.innerHTML = `<h1>Ficha de cadastro</h1><p>Confirme seus dados completos. Eles vão no contrato${d.title ? " de <b>" + esc(d.title) + "</b>" : ""}, então escreva como está no seu documento.</p>
+  <form id="f" novalidate>
+    <label>Nome completo *<input name="name" autocomplete="name" required value="${esc(d.name)}" placeholder="Nome e sobrenome, como no documento"></label>
+    <div class="g2"><label>CPF ou CNPJ *<input name="doc" inputmode="numeric" maxlength="18" required value="${esc(d.doc)}" placeholder="000.000.000-00"></label>
+    <label>WhatsApp *<input name="phone" inputmode="tel" autocomplete="tel" required value="${esc(d.phone)}" placeholder="(00) 00000-0000"></label></div>
+    <label>E-mail *<input name="email" type="email" autocomplete="email" required value="${esc(d.email)}"></label>
+    <label>CEP *<input name="cep" inputmode="numeric" maxlength="9" autocomplete="postal-code" required value="${esc(a.cep || "")}" placeholder="00000-000"></label><small id="cepMsg">Digite o CEP para preencher o endereço.</small>
+    <label>Rua / avenida *<input name="rua" autocomplete="address-line1" required value="${esc(a.street || "")}"></label>
+    <div class="g2"><label>Número *<input name="numero" inputmode="numeric" required value="${esc(a.number || "")}"></label><label>Complemento<input name="complemento" autocomplete="address-line2" value="${esc(a.complement || "")}"></label></div>
+    <div class="g2"><label>Bairro *<input name="bairro" required value="${esc(a.neighborhood || "")}"></label><label>Cidade *<input name="cidade" autocomplete="address-level2" required value="${esc(a.city || "")}"></label></div>
+    <label>UF *<input name="uf" maxlength="2" autocomplete="address-level1" required style="text-transform:uppercase;max-width:120px" value="${esc(a.state || "")}"></label>
+    <p class="msg" id="msg" role="status"></p>
+    <button type="submit" id="go">Enviar ficha</button>
+  </form>`;
+  const f = document.getElementById("f"), $ = (n) => f.elements[n], msg = document.getElementById("msg"), cm = document.getElementById("cepMsg");
+  $("doc").addEventListener("input", (e) => { e.target.value = maskDoc(e.target.value); });
+  $("cep").addEventListener("input", async (e) => {
+    const x = e.target.value.replace(/\D/g, "").slice(0, 8); e.target.value = x.length > 5 ? x.slice(0, 5) + "-" + x.slice(5) : x;
+    if (x.length !== 8) return; cm.textContent = "Buscando o endereço…";
+    try { const j = await (await fetch(`https://viacep.com.br/ws/${x}/json/`)).json();
+      if (j.erro) { cm.textContent = "CEP não encontrado. Preencha o endereço abaixo."; return; }
+      $("rua").value = j.logradouro || ""; $("bairro").value = j.bairro || ""; $("cidade").value = j.localidade || ""; $("uf").value = j.uf || "";
+      cm.textContent = "Endereço encontrado. Confira e informe o número."; ($("rua").value ? $("numero") : $("rua")).focus();
+    } catch { cm.textContent = "Não consegui buscar o CEP agora. Preencha o endereço abaixo."; }
+  });
+  f.addEventListener("submit", async (e) => {
+    e.preventDefault(); msg.className = "msg"; msg.textContent = "";
+    const g = (k) => String($(k).value || "").trim();
+    if (g("name").split(/\s+/).length < 2) { msg.className = "msg err"; msg.textContent = "Escreva nome e sobrenome, como no documento."; return; }
+    const dd = g("doc").replace(/\D/g, ""); if (dd.length !== 11 && dd.length !== 14) { msg.className = "msg err"; msg.textContent = "Confira o CPF ou CNPJ."; return; }
+    if (!["email", "phone", "cep", "rua", "numero", "bairro", "cidade", "uf"].every((k) => g(k))) { msg.className = "msg err"; msg.textContent = "Preencha todos os campos marcados com *."; return; }
+    const parts = { cep: g("cep").replace(/\D/g, ""), street: g("rua"), number: g("numero"), complement: g("complemento"), neighborhood: g("bairro"), city: g("cidade"), state: g("uf").toUpperCase() };
+    const address = [`${parts.street}, ${parts.number}${parts.complement ? " - " + parts.complement : ""}`, parts.neighborhood, `${parts.city}/${parts.state}`, `CEP ${parts.cep.slice(0, 5)}-${parts.cep.slice(5)}`].join(", ");
+    const btn = document.getElementById("go"); btn.disabled = true; btn.textContent = "Enviando…";
+    const r = await fetch(`/api/p/${encodeURIComponent(slug)}/ficha`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ t: tok, name: g("name"), doc: g("doc"), email: g("email"), phone: g("phone"), address, addressParts: parts }) }).catch(() => null);
+    const j = r && (await r.json().catch(() => ({})));
+    if (!r || !r.ok) { btn.disabled = false; btn.textContent = "Enviar ficha"; msg.className = "msg err"; msg.textContent = (j && j.error) || "Não consegui enviar agora. Tente de novo."; return; }
+    box.innerHTML = `<div class="done"><h1>Ficha recebida</h1><p>Obrigado! Seu contrato está sendo gerado com esses dados. Em instantes você recebe, do Google, o e-mail para assinar eletronicamente.</p></div>`;
+  });
+}
+init();
+</script>
+</body>
+</html>

@@ -1,8 +1,8 @@
 // Studio: assinatura pelo Google
-//   POST /api/quotes/:slug/assinatura  { acao: "verificar" | "preparar" }
+//   POST /api/quotes/:slug/assinatura  { acao: "verificar" | "preparar" | "ficha" }
 import type { Config, Context } from "@netlify/functions";
 import { fail, getState, isAdmin, json } from "../lib/core.mts";
-import { checkGoogleSignatures, prepareGoogleSigning } from "../lib/signing.mts";
+import { checkGoogleSignatures, prepareGoogleSigning, sendFicha } from "../lib/signing.mts";
 
 export default async (req: Request, context: Context) => {
   if (!(await isAdmin(context))) return fail("Faça login", 401);
@@ -14,6 +14,10 @@ export default async (req: Request, context: Context) => {
   if (b.acao === "preparar") {
     await prepareGoogleSigning(slug, new URL(req.url).origin);
     return json({ ok: true, state: await getState(slug) });
+  }
+  if (b.acao === "ficha") {
+    const f = await sendFicha(slug, new URL(req.url).origin);
+    return f.ok ? json({ ok: true, to: f.to, state: await getState(slug) }) : fail(f.error || "Erro", 502);
   }
   const r = await checkGoogleSignatures(slug);
   if (r.error) return fail(r.error, 502);

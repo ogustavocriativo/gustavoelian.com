@@ -84,6 +84,33 @@ export default async (req: Request, context: Context) => {
   // configurações e estado em paralelo (cada leitura no R2 custa uma ida e volta)
   const [settings, state0] = await Promise.all([getSettings(), req.method === "GET" && !action ? getState(slug) : Promise.resolve(null)]);
 
+  // Ficha de cadastro: link pessoal (uso único) enviado por e-mail; ao enviar, o contrato é refeito com os dados completos
+  if (action === "ficha") {
+    const st: any = await getState(slug), f = st.ficha;
+    const same = (a: string, b: string) => !!a && !!b && a.length === b.length && Array.from(a).reduce((x, c, i) => x | (c.charCodeAt(0) ^ b.charCodeAt(i)), 0) === 0;
+    const body: any = req.method === "POST" ? await req.json().catch(() => ({})) : {};
+    const t = clip(req.method === "POST" ? body.t : new URL(req.url).searchParams.get("t"), 64);
+    if (!st.approvedAt || !f?.token || !same(String(f.token), t)) return fail("Este link não é mais válido. Peça um novo ao Gustavo.", 403);
+    if (req.method === "GET") {
+      const sg = st.signer || {};
+      return json({ title: q.title, name: /\s/.test(String(sg.name || "").trim()) ? sg.name : "", doc: sg.doc || "", email: sg.email || "", phone: sg.phone || "", addressParts: sg.addressParts || null }, 200, { "cache-control": "no-store" });
+    }
+    if (req.method !== "POST") return fail("Método não permitido", 405);
+    if (["assinado", "assinada"].includes(String(st.signing?.status))) return fail("O contrato já foi assinado", 409);
+    const signer = { ...(st.signer || {}), name: clip(body.name, 120), doc: formatDoc(clip(body.doc, 30)), email: clip(body.email, 160), phone: clip(body.phone, 40), address: clip(body.address, 200), addressParts: addrParts(body.addressParts), fichaAt: new Date().toISOString() };
+    if (signer.name.length < 5 || signer.name.trim().split(/\s+/).length < 2 || !signer.doc || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(signer.email)) return fail("Preencha nome completo, CPF ou CNPJ e e-mail válidos");
+    if (signer.address.length < 10) return fail("Informe o endereço completo, com cidade");
+    const sel = st.selection || { packageId: null, itemIds: (q.items || []).map((i: any) => i.id), method: "avista" };
+    const contract = buildContract(q, settings, signer, sel, { numero: st.contractNumber });
+    await patchState(slug, {
+      signer, contractText: contract, contractHash: await sha256(contract), signatureImage: null,
+      signing: { mode: "google", status: "preparando" }, ficha: { ...f, token: null, status: "preenchida", doneAt: new Date().toISOString() },
+    });
+    await addEvent(slug, { type: "ficha", name: signer.name });
+    if (googleReady()) context.waitUntil(prepareGoogleSigning(slug, new URL(req.url).origin).catch(() => {}));
+    return json({ ok: true });
+  }
+
   if (req.method === "GET" && !action) {
     let state: any = state0;
     if (!admin) {

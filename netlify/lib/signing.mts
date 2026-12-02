@@ -52,6 +52,38 @@ export async function prepareGoogleSigning(slug: string, origin: string) {
   if (to) await sendMail(to, mails.aprovada({ name: st.signer?.name || q.client?.name, title: q.title, link: `${origin}/${slug}`, contractNumber: st.contractNumber }));
 }
 
+/* Ficha de cadastro: gera o link pessoal (uso único) e envia o e-mail no padrão do sistema.
+   O contrato é refeito quando o cliente envia a ficha (netlify/functions/public.mts, ação "ficha"). */
+export async function sendFicha(slug: string, origin = SITE) {
+  const q: any = await getQuote(slug); if (!q) return { ok: false, error: "Proposta não encontrada" };
+  const st: any = await getState(slug);
+  if (!st.approvedAt) return { ok: false, error: "A proposta ainda não foi aprovada" };
+  const to = st.signer?.email || q.client?.email;
+  if (!to) return { ok: false, error: "Sem e-mail do cliente" };
+  const token = Array.from(crypto.getRandomValues(new Uint8Array(20)), (x) => x.toString(16).padStart(2, "0")).join("");
+  const link = `${origin}/ficha?p=${encodeURIComponent(slug)}&t=${token}`;
+  const r = await sendMail(to, mails.ficha({ name: st.signer?.name || q.client?.name, title: q.title, link, contractNumber: st.contractNumber }));
+  if (!r?.ok) return { ok: false, error: "Não consegui enviar o e-mail agora" };
+  await patchState(slug, { ficha: { token, status: "enviada", sentAt: new Date().toISOString(), to } });
+  await addEvent(slug, { type: "ficha-sent" });
+  return { ok: true, to };
+}
+
+/* Cron: envia as fichas marcadas como "enviar" (pedido feito fora do Studio). */
+export async function sendPendingFichas() {
+  const out: string[] = [];
+  const { blobs } = await store("state").list();
+  for (const b of blobs) {
+    const st: any = await store("state").get(b.key, { type: "json" }).catch(() => null);
+    if (st?.ficha?.status !== "enviar") continue;
+    await patchState(b.key, { ficha: { ...st.ficha, status: "enviando" } }); // evita envio duplicado
+    const r = await sendFicha(b.key).catch((x) => ({ ok: false, error: String(x) }));
+    if (!r.ok) await patchState(b.key, { ficha: { status: "erro", error: (r as any).error } });
+    out.push(`${b.key}:${r.ok ? "enviada" : "erro"}`);
+  }
+  return out;
+}
+
 /* Vigia (cron a cada 10 min): aprovações que ficaram em "preparando" porque a geração do PDF foi interrompida
    (ex.: limite de processamento do servidor). Tenta de novo até 2 vezes; depois marca erro e avisa por e-mail —
    nunca mais fica parado em silêncio. */
