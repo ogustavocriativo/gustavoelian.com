@@ -24,3 +24,7 @@ enabled = true
 
 [triggers]
 crons = ["*/10 * * * *"]
+
+# Com o plano Workers Paid ativo, liberar tempo de processamento para gerar PDFs (contratos, propostas, recibos):
+# [limits]
+# cpu_ms = 30000

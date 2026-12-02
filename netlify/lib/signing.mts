@@ -52,6 +52,34 @@ export async function prepareGoogleSigning(slug: string, origin: string) {
   if (to) await sendMail(to, mails.aprovada({ name: st.signer?.name || q.client?.name, title: q.title, link: `${origin}/${slug}`, contractNumber: st.contractNumber }));
 }
 
+/* Vigia (cron a cada 10 min): aprovações que ficaram em "preparando" porque a geração do PDF foi interrompida
+   (ex.: limite de processamento do servidor). Tenta de novo até 2 vezes; depois marca erro e avisa por e-mail —
+   nunca mais fica parado em silêncio. */
+export async function recoverStuckSigning() {
+  const out: string[] = [];
+  const { blobs } = await store("state").list();
+  for (const b of blobs) {
+    const st: any = await store("state").get(b.key, { type: "json" }).catch(() => null);
+    const sg = st?.signing;
+    if (!sg || sg.mode !== "google" || sg.status !== "preparando" || !st.approvedAt) continue;
+    if (Date.now() - Date.parse(st.approvedAt) < 3 * 60e3) continue; // dá tempo à primeira tentativa
+    const slug = b.key, tries = Number(sg.tries || 0);
+    if (tries < 2) {
+      await patchState(slug, { signing: { ...sg, tries: tries + 1, lastTryAt: new Date().toISOString() } }); // registra antes: se cair de novo, conta
+      out.push(`${slug}:tentativa ${tries + 1}`);
+      await prepareGoogleSigning(slug, SITE).catch(() => {});
+    } else {
+      const msg = "O PDF do contrato não pôde ser gerado (limite de processamento do servidor).";
+      await patchState(slug, { signing: { ...sg, status: "erro", error: msg } });
+      await addEvent(slug, { type: "signing-error", message: msg });
+      const q: any = await getQuote(slug);
+      await notifyOwner(`Aprovada, mas o contrato não foi gerado · ${q ? clientLabel(q, slug) : slug}`, [msg, "Abra o Studio e toque em \"Preparar contrato para assinatura\", ou me peça para gerar o PDF."], { href: `${SITE}/app/#/c/${slug}`, label: "Abrir no Studio" }).catch(() => {});
+      out.push(`${slug}:erro avisado`);
+    }
+  }
+  return out;
+}
+
 /* Procura os PDFs assinados pelo Google dos contratos que aguardam assinatura. */
 export async function checkGoogleSignatures(onlySlug?: string) {
   if (!googleReady()) return { checked: 0, signed: [] as string[], error: "Google não configurado" };
