@@ -208,8 +208,9 @@ export async function contractPdf(q: any, s: any, st: any, origin: string) {
   // número do contrato no topo, alinhado ao logo
   d.right(`Contrato nº ${num}`, A4[1] - 50, "med", 8.5, C.soft);
   d.label("Contrato de prestação de serviços", 6);
-  d.text(q.client?.name || q.client?.company || "", { font: "bold", size: 24, lh: 30 });
-  const sub = [q.client?.company && q.client.company !== q.client?.name ? q.client.company : "", q.title].filter(Boolean).join(" · ");
+  const who = st.signer?.name || q.client?.name || q.client?.company || "";
+  d.text(who, { font: "bold", size: 24, lh: 30 });
+  const sub = [q.client?.company && q.client.company !== who ? q.client.company : "", q.title].filter(Boolean).join(" · ");
   if (sub) d.text(sub, { font: "light", size: 13, color: C.soft, gap: 14 });
 
   d.y -= 6;
