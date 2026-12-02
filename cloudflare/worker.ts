@@ -31,6 +31,7 @@ import * as m_settings from "../netlify/functions/settings.mts";
 import * as m_emailimg from "../netlify/functions/email-img.mts";
 import * as m_signing from "../netlify/functions/signing-api.mts";
 import { checkGoogleSignatures, recoverStuckSigning, sendPendingFichas } from "../netlify/lib/signing.mts";
+import { runHealth } from "../netlify/lib/health.mts";
 import ogEdge from "../netlify/edge-functions/proposta-og.ts";
 const MODS: any[] = [m_auth,m_charges,m_client,m_clientlogo,m_delivery,m_files,m_google,m_history,m_inbox,m_infinitepay,m_manage,m_og,m_pay,m_pdf,m_portfolio,m_preview,m_previews,m_public,m_quotes,m_review,m_settings,m_emailimg,m_signing,m_emails,m_reviews,m_academic];
 
@@ -213,6 +214,7 @@ const handler = {
 // a cada 10 minutos: procura no Drive os contratos que o Google já devolveu assinados
 (handler as any).scheduled = async (_ev: any, env: any, ctx: ExecutionContext) => {
   RT.env = env; RT.ctx = ctx; SELF = { origin: "https://gustavoelian.com", env, ctx };
+  ctx.waitUntil(runHealth(netFetch).then((r) => console.log("vigia", JSON.stringify(r))).catch((x) => console.error("vigia", x)));
   ctx.waitUntil(sendPendingFichas().then((r) => r.length && console.log("fichas", JSON.stringify(r))).catch((x) => console.error("fichas", x)));
   ctx.waitUntil(recoverStuckSigning().then((r) => r.length && console.log("contratos parados", JSON.stringify(r))).catch((x) => console.error("contratos parados", x)));
   ctx.waitUntil(checkGoogleSignatures().then((r) => console.log("assinaturas", JSON.stringify(r))).catch((x) => console.error("assinaturas", x)));
