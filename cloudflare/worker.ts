@@ -221,7 +221,8 @@ const handler = {
   // pedidos de avaliação: uma vez por hora (o cron roda a cada 10 min)
   // lembretes de parcela por e-mail: uma vez por dia, às 9h de Brasília (12h UTC)
   const now = new Date();
-  if (now.getUTCHours() === 12 && now.getUTCMinutes() < 10) ctx.waitUntil(sendDueReminders().then((r) => console.log("lembretes", JSON.stringify(r))).catch((x) => console.error("lembretes", x)));
+  // e às 20h de Brasília (23h UTC) para as cobranças com lembrete na véspera
+  if ((now.getUTCHours() === 12 || now.getUTCHours() === 23) && now.getUTCMinutes() < 10) ctx.waitUntil(sendDueReminders().then((r) => console.log("lembretes", JSON.stringify(r))).catch((x) => console.error("lembretes", x)));
   if (new Date().getUTCMinutes() < 10) ctx.waitUntil(requestDueReviews().then((r) => console.log("avaliacoes", JSON.stringify(r))).catch((x) => console.error("avaliacoes", x)));
 };
 export default handler;

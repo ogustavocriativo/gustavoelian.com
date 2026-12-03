@@ -139,6 +139,7 @@ export default async (req: Request, context: Context) => {
         email: EMAIL_RE.test(str(b?.email, 160)) ? str(b?.email, 160).toLowerCase() : "",
         dueDate: DATE_RE.test(b?.dueDate || "") ? b.dueDate : "",
         reminders: b?.reminders !== false,
+        reminderMode: b?.reminderMode === "vespera" ? "vespera" : "padrao",
         status: "aberta", createdAt: new Date().toISOString(),
         // opções de valor que o cliente escolhe na página (ex.: parcela × à vista); a primeira vira o valor de referência
         ...(Array.isArray(b?.options) && b.options.length ? { options: b.options.slice(0, 4).map((o: any, i: number) => ({ id: `o${i + 1}`, label: str(o?.label, 80), note: str(o?.note, 200), amount: round2(Number(o?.amount)), ...(Number(o?.next?.amount) >= 1 ? { next: { amount: round2(Number(o.next.amount)), desc: str(o.next.desc, 160) } } : {}) })).filter((o: any) => o.label && o.amount >= 1) } : {}),
@@ -178,6 +179,7 @@ export default async (req: Request, context: Context) => {
       if (b.email !== undefined) { const e = str(b.email, 160).toLowerCase(); if (e && !EMAIL_RE.test(e)) return fail("E-mail inválido"); next.email = e; }
       if (b.dueDate !== undefined) { if (b.dueDate && !DATE_RE.test(b.dueDate)) return fail("Data inválida"); if (b.dueDate !== c.dueDate) next.reminderLog = {}; next.dueDate = b.dueDate || ""; }
       if (b.reminders !== undefined) next.reminders = !!b.reminders;
+      if (b.reminderMode !== undefined) { const m = b.reminderMode === "vespera" ? "vespera" : "padrao"; if (m !== c.reminderMode) next.reminderLog = {}; next.reminderMode = m; }
       if (b.phone !== undefined) next.phone = str(b.phone, 30).replace(/\D/g, "");
       await charges().setJSON(id, next);
       return json(next);

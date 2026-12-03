@@ -23,10 +23,20 @@ export const todayBR = () => new Date(Date.now() - 3 * 3600e3).toISOString().sli
 const addDays = (iso: string, d: number) => new Date(Date.parse(iso + "T12:00:00Z") + d * 864e5).toISOString().slice(0, 10);
 const dateLong = (iso: string) => new Date(iso + "T12:00:00Z").toLocaleDateString("pt-BR", { day: "numeric", month: "long", timeZone: "UTC" });
 
-/** Qual lembrete cabe hoje para esta cobrança (ou nenhum). */
-export function dueKind(c: any, today = todayBR()): ReminderKind | null {
+/** Hora atual em Brasília (0–23). */
+export const hourBR = () => new Date(Date.now() - 3 * 3600e3).getUTCHours();
+
+/** Qual lembrete cabe hoje para esta cobrança (ou nenhum).
+ *  Modo "vespera": um e-mail na véspera do vencimento, às 20h, e outro 3 dias depois se ainda estiver em aberto. */
+export function dueKind(c: any, today = todayBR(), hora = hourBR()): ReminderKind | null {
   if (!c || c.status !== "aberta" || !c.email || !/^\d{4}-\d{2}-\d{2}$/.test(c.dueDate || "") || c.reminders === false) return null;
   const sent = c.reminderLog || {};
+  if (c.reminderMode === "vespera") {
+    if (today >= addDays(c.dueDate, DAYS_AFTER)) return sent.atraso || hora < 9 ? null : "atraso";
+    if (today === addDays(c.dueDate, -1) && hora >= 20) return sent.antes ? null : "antes";
+    return null;
+  }
+  if (hora >= 20) return null; // o envio das 20h é só para as cobranças em modo véspera
   if (today >= addDays(c.dueDate, DAYS_AFTER)) return sent.atraso ? null : "atraso";
   if (today === c.dueDate) return sent.hoje ? null : "hoje";
   if (today >= addDays(c.dueDate, -DAYS_BEFORE) && today < c.dueDate) return sent.antes || sent.hoje ? null : "antes";
@@ -38,7 +48,7 @@ export function reminderMail(c: any, kind: ReminderKind, origin = "https://gusta
   const link = `${origin}/pagar/${c.id}`;
   const card = `${origin}/api/cobranca/${c.id}/card?t=${kind}&v=${encodeURIComponent((c.logoAt || c.updatedAt || c.createdAt || "").slice(0, 19))}`;
   const name = first(c.name);
-  const when = kind === "antes" ? `vence em ${dateLong(c.dueDate)}` : kind === "hoje" ? "vence hoje" : `venceu em ${dateLong(c.dueDate)}`;
+  const when = kind === "antes" ? (c.reminderMode === "vespera" ? `vence amanhã, ${dateLong(c.dueDate)}` : `vence em ${dateLong(c.dueDate)}`) : kind === "hoje" ? "vence hoje" : `venceu em ${dateLong(c.dueDate)}`;
   const opts: any[] = Array.isArray(c.options) && c.options.length ? c.options : [];
   const values = opts.length
     ? `<ul>${opts.map((o) => `<li><b>${esc(o.label)}:</b> ${brl(o.amount)}${o.note ? ` · ${esc(o.note)}` : ""}</li>`).join("")}</ul>`
@@ -54,7 +64,7 @@ export function reminderMail(c: any, kind: ReminderKind, origin = "https://gusta
   return {
     subject: TITLES[kind] + (c.desc ? ` · ${c.desc}` : ""),
     // o "Ei, ..." já está no cartão (e no assunto): o título do e-mail diz a data, sem repetir a frase
-    title: kind === "antes" ? `Vence em ${dateLong(c.dueDate)}` : kind === "hoje" ? "Vence hoje" : `Venceu em ${dateLong(c.dueDate)}`,
+    title: kind === "antes" ? (c.reminderMode === "vespera" ? `Vence amanhã, ${dateLong(c.dueDate)}` : `Vence em ${dateLong(c.dueDate)}`) : kind === "hoje" ? "Vence hoje" : `Venceu em ${dateLong(c.dueDate)}`,
     eyebrow: "Lembrete de pagamento",
     html,
     button: { href: link, label: "Pagar agora" },

@@ -1264,17 +1264,21 @@ function chargeSheet(c) {
   const email = inp(c?.email, { type: "email", placeholder: "cliente@email.com", autocomplete: "off" });
   const due = inp(c?.dueDate, { type: "date" });
   const rem = h("input", { type: "checkbox", role: "switch", checked: c ? c.reminders !== false : true });
-  const remHint = "Saem sozinhos às 9h: 3 dias antes, no dia e 3 dias depois do vencimento, se ainda estiver em aberto.";
+  // quando avisar: padrão (9h: 3 dias antes, no dia, 3 dias depois) ou véspera (20h do dia anterior + atraso)
+  const modo = h("select", { class: "in" }, h("option", { value: "padrao" }, "3 dias antes, no dia e no atraso (9h)"), h("option", { value: "vespera" }, "Na véspera, às 20h (e no atraso)"));
+  modo.value = c?.reminderMode === "vespera" ? "vespera" : "padrao";
+  const HINTS = { padrao: "Saem sozinhos às 9h: 3 dias antes, no dia e 3 dias depois do vencimento, se ainda estiver em aberto.", vespera: "Sai sozinho às 20h do dia anterior ao vencimento e, se ainda estiver em aberto, outro 3 dias depois (9h)." };
+  const remHint = HINTS[modo.value];
   if (c) {
     const link = `${location.origin}/pagar/${c.id}`;
-    const save = async () => api(`/api/charges/${c.id}`, { method: "PATCH", body: { email: email.value.trim(), dueDate: due.value, reminders: rem.checked } });
+    const save = async () => api(`/api/charges/${c.id}`, { method: "PATCH", body: { email: email.value.trim(), dueDate: due.value, reminders: rem.checked, reminderMode: modo.value } });
     const send = async (teste, btn) => {
       btn.disabled = true;
       try { await save(); const r = await api(`/api/charges/${c.id}/lembrete`, { method: "POST", body: { teste } }); toast(teste ? `Teste enviado para ${r.to}` : `Lembrete enviado para ${r.to}`); haptic(); }
       catch (x) { toast(x.message); } finally { btn.disabled = false; }
     };
     const log = c.reminderLog || {};
-    const sentTxt = Object.entries(log).map(([k, v]) => `${{ antes: "3 dias antes", hoje: "no dia", atraso: "atraso" }[k] || k}: ${dateBR(String(v))}`).join(" · ");
+    const sentTxt = Object.entries(log).map(([k, v]) => `${{ antes: c.reminderMode === "vespera" ? "véspera" : "3 dias antes", hoje: "no dia", atraso: "atraso" }[k] || k}: ${dateBR(String(v))}`).join(" · ");
     sheet(c.name, (close) => [
       h("p", { class: "muted" }, [c.desc, c.options?.length ? c.options.map((o) => `${o.label} ${brl(o.amount)}`).join(" · ") : brl(c.amount), c.status === "paga" ? `Paga em ${dateBR(c.paidAt)}` : "Em aberto"].filter(Boolean).join(" · ")),
       h("div", { class: "btns grid2" },
@@ -1284,7 +1288,8 @@ function chargeSheet(c) {
       f("E-mail do cliente", email),
       f("Vencimento", due),
       h("label", { class: "switch" }, "Lembretes automáticos por e-mail", rem),
-      h("small", { class: "faint", style: "display:block;margin:-4px 0 12px" }, sentTxt ? `Já enviados: ${sentTxt}` : remHint),
+      f("Quando avisar", modo),
+      (() => { const sm = h("small", { class: "faint", style: "display:block;margin:-4px 0 12px" }, sentTxt ? `Já enviados: ${sentTxt}` : remHint); modo.addEventListener("change", () => { if (!sentTxt) sm.textContent = HINTS[modo.value]; }); return sm; })(),
       c.status !== "paga" ? h("div", { class: "btns grid2" },
         (() => { const b = h("button", { class: "btn", type: "button", onclick: () => send(true, b) }, "Teste para mim"); return b; })(),
         (() => { const b = h("button", { class: "btn primary", type: "button", onclick: () => send(false, b) }, icon("send"), "Enviar lembrete agora"); return b; })()) : null,
@@ -1313,7 +1318,8 @@ function chargeSheet(c) {
     h("div", { class: "r2" }, f("Vencimento", due), h("div")),
     h("label", { class: "switch" }, "Repassar a taxa do cartão (4,39%)", fee),
     h("label", { class: "switch" }, "Lembretes automáticos por e-mail", rem),
-    h("small", { class: "faint", style: "display:block;margin:-4px 0 12px" }, remHint),
+    f("Quando avisar", modo),
+    (() => { const sm = h("small", { class: "faint", style: "display:block;margin:-4px 0 12px" }, remHint); modo.addEventListener("change", () => { sm.textContent = HINTS[modo.value]; }); return sm; })(),
     h("button", { class: "btn primary", type: "button", onclick: async () => {
       if (!name.value.trim()) { name.focus(); toast("Informe o cliente"); return; }
       const options = two.checked ? [
@@ -1322,7 +1328,7 @@ function chargeSheet(c) {
       const amount = options.length ? options[0].amount : parseMoney(value.value);
       if (!(amount >= 1)) { toast("Informe o valor"); return; }
       try {
-        const c2 = await api("/api/charges", { method: "POST", body: { name: name.value.trim(), phone: phone.value, email: email.value.trim(), desc: desc.value.trim(), amount, options, cardFeePct: fee.checked ? 4.39 : 0, dueDate: due.value, reminders: rem.checked, ogTitle: due.value ? "Oi, sua parcela está prestes a vencer" : "" } });
+        const c2 = await api("/api/charges", { method: "POST", body: { name: name.value.trim(), phone: phone.value, email: email.value.trim(), desc: desc.value.trim(), amount, options, cardFeePct: fee.checked ? 4.39 : 0, dueDate: due.value, reminders: rem.checked, reminderMode: modo.value, ogTitle: due.value ? "Oi, sua parcela está prestes a vencer" : "" } });
         close(); copy(`${location.origin}/pagar/${c2.id}`); renderFinance();
       } catch (x) { toast(x.message); }
     } }, icon("check"), "Criar e copiar link"),
