@@ -4,7 +4,8 @@
 // 2) o Google salva o PDF assinado na mesma pasta, com o nome do original + " - dd/mm/aaaa, hh:mm.pdf";
 // 3) a cada 10 minutos (ou pelo botão "Verificar agora" no Studio) o sistema procura esse PDF, anexa ao contrato
 //    e libera o pagamento da entrada.
-import { addEvent, getQuote, getSettings, getState, patchState, quotes, store, uid } from "./core.mts";
+import { addEvent, getQuote, getSettings, getState, patchState, quotes, sha256, store, uid } from "./core.mts";
+import { buildContract } from "./contract.mts";
 import { sendMail, callGoogle, contractPdfBase64, esc, firstName, googleReady } from "./google.mts";
 import { mails } from "./mails.mts";
 
@@ -32,9 +33,19 @@ const brl = (v: number) => "R$ " + Number(v || 0).toLocaleString("pt-BR", { mini
 /* Depois da aprovação: gera o PDF para assinatura, salva na pasta do cliente e avisa. */
 export async function prepareGoogleSigning(slug: string, origin: string) {
   const q: any = await getQuote(slug); if (!q) return;
-  const st: any = await getState(slug);
-  const pdfName = `${st.contractNumber ? st.contractNumber + " · " : ""}${clientLabel(q, slug)} · Contrato para assinatura.pdf`;
-  const pdf = await contractPdfBase64(q, st, origin);
+  let st: any = await getState(slug);
+  // pedido de refazer o texto (ex.: cláusula 14.1 atualizada) antes de gerar a nova versão; ainda sem assinatura do cliente
+  if (st.signing?.rebuild && st.signer) {
+    const contract = buildContract(q, await getSettings(), st.signer, st.selection || { itemIds: (q.items || []).map((i: any) => i.id), method: "avista" }, { numero: st.contractNumber });
+    await patchState(slug, { contractText: contract, contractHash: await sha256(contract) });
+    st = await getState(slug);
+  }
+  // Nova versão do PDF (ex.: refeito depois de ajustes) ganha "· v2" no nome, para o vigia não confundir com cópias antigas do Google
+  const version = st.signing?.pdfId ? Number(st.signing.version || 1) + 1 : 1;
+  const pdfName = `${st.contractNumber ? st.contractNumber + " · " : ""}${clientLabel(q, slug)} · Contrato para assinatura${version > 1 ? ` · v${version}` : ""}.pdf`;
+  // a assinatura do CONTRATADO é aposta pelo sistema (imagem + código de verificação); o Google assina só o CONTRATANTE
+  const issuerSignedAt = new Date().toISOString();
+  const pdf = await contractPdfBase64(q, { ...st, signing: { ...(st.signing || {}), mode: "google", issuerSignedAt } }, origin);
   const r = pdf ? await callGoogle("contract", { client: clientLabel(q, slug), pdf, pdfName, sendEmail: false, signer: st.signer || {}, link: `${origin}/${slug}` }, 45000) : { ok: false, error: "Não foi possível gerar o PDF" };
   if (!r?.ok) {
     await patchState(slug, { signing: { ...(st.signing || {}), mode: "google", status: "erro", error: String(r?.error || "erro").slice(0, 200) } });
@@ -42,14 +53,14 @@ export async function prepareGoogleSigning(slug: string, origin: string) {
     await notifyOwner(`Aprovada, mas o contrato não foi para o Drive · ${clientLabel(q, slug)}`, ["Abra o Studio e toque em \"Preparar contrato para assinatura\" para tentar de novo."], { href: `${SITE}/app/#/c/${slug}`, label: "Abrir no Studio" });
     return;
   }
-  await patchState(slug, { signing: { mode: "google", status: "aguardando", pdfName, pdfId: r.pdfId, pdfUrl: r.pdfUrl, folderUrl: r.folderUrl, preparedAt: new Date().toISOString() } });
+  await patchState(slug, { signing: { mode: "google", status: "aguardando", pdfName, pdfId: r.pdfId, pdfUrl: r.pdfUrl, folderUrl: r.folderUrl, preparedAt: new Date().toISOString(), issuerSignedAt, version } });
   await addEvent(slug, { type: "signing-ready" });
   await notifyOwner(`Proposta aprovada · ${clientLabel(q, slug)}${st.contractNumber ? " · " + st.contractNumber : ""}`, [
     `${st.signer?.name || q.client?.name || "O cliente"} aprovou "${q.title || "a proposta"}" · ${brl(st.total)}.`,
-    `Abra o PDF no Drive e toque em "Solicitar assinatura": seu campo e o do cliente (${st.signer?.email || "e-mail do cliente"}).`,
+    `Sua assinatura já está no contrato, aposta pelo sistema. Abra o PDF no Drive e toque em "Solicitar assinatura" só para o cliente (${st.signer?.email || "e-mail do cliente"}): não inclua o seu campo.`,
   ], { href: r.pdfUrl, label: "Abrir o contrato no Drive" });
   const to = st.signer?.email || q.client?.email;
-  if (to) await sendMail(to, mails.aprovada({ name: st.signer?.name || q.client?.name, title: q.title, link: `${origin}/${slug}`, contractNumber: st.contractNumber }));
+  if (to && version === 1) await sendMail(to, mails.aprovada({ name: st.signer?.name || q.client?.name, title: q.title, link: `${origin}/${slug}`, contractNumber: st.contractNumber }));
 }
 
 /* Ficha de cadastro: gera o link pessoal (uso único) e envia o e-mail no padrão do sistema.

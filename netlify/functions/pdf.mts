@@ -3,7 +3,7 @@ import type { Config, Context } from "@netlify/functions";
 import { PDFDocument, PDFName, PDFString, rgb, type PDFFont, type PDFPage } from "pdf-lib";
 import fontkit from "@pdf-lib/fontkit";
 import { LTWaveBold, LTWaveLight, LTWaveMedium, LTWaveRegular, pdf_logo_on_white } from "../lib/assets.mts";
-import { brl, fail, formatDoc, getQuote, getSettings, getState, isAdmin, priceOf, entryPctOf, quotes } from "../lib/core.mts";
+import { brl, fail, formatDoc, getQuote, getSettings, getState, isAdmin, priceOf, entryPctOf, quotes, sha256 } from "../lib/core.mts";
 import catalog from "../../public/data/projects.json" with { type: "json" };
 import { buildProposalPdf } from "../lib/proposal-pdf.mts";
 import { DATE_LINE } from "../lib/contract.mts";
@@ -247,16 +247,17 @@ export async function contractPdf(q: any, s: any, st: any, origin: string) {
     d.page.drawLine({ start: { x, y: sy - 66 }, end: { x: x + half, y: sy - 66 }, thickness: 0.6, color: C.ink });
     d.page.drawText(name, { x, y: sy - 90, size: 10, font: d.f.med, color: C.ink });
     d.page.drawText(role, { x, y: sy - 103, size: 8, font: d.f.reg, color: C.soft });
-    d.page.drawText(note, { x, y: sy - 115, size: 7.5, font: d.f.reg, color: C.soft });
+    note.split("\n").forEach((ln, i) => d.page.drawText(ln, { x, y: sy - 115 - i * 11, size: 7.5, font: d.f.reg, color: C.soft }));
   };
   const g = st.signing?.mode === "google"; // assinatura das partes pelo eSignature do Google: bloco em branco para os campos do Google
+  // CONTRATANTE: no modo Google a assinatura é feita pelo eSignature (campo em branco); CONTRATADO: assinatura do sistema, sempre já aposta
   sig(M, st.signer?.name || "", `CONTRATANTE · ${st.signer?.doc || ""}`, g ? "Assinatura eletrônica pelo Google" : `Assinado eletronicamente em ${fmtDateTime(st.approvedAt)}`);
-  // assinatura manuscrita do contratado, na mesma altura da do contratante
-  if (!g) {
-    await drawSignature(d, M + half + 24, sy - 66);
-  }
-  sig(M + half + 24, s.issuer.name, `CONTRATADO · ${s.issuer.doc}`, g ? "Assinatura eletrônica pelo Google" : `Ao emitir a proposta em ${fmtDate(String(q.createdAt || st.approvedAt).slice(0, 10))}`);
-  d.y = sy - 134;
+  await drawSignature(d, M + half + 24, sy - 66);
+  const when = g ? String(st.signing?.issuerSignedAt || st.approvedAt) : String(q.createdAt || st.approvedAt);
+  const raw = (await sha256(`${st.contractHash}|CONTRATADO|${s.issuer.doc}|${when}`)).slice(0, 12).toUpperCase();
+  const sigCode = `${raw.slice(0, 4)}-${raw.slice(4, 8)}-${raw.slice(8, 12)}`;
+  sig(M + half + 24, s.issuer.name, `CONTRATADO · ${s.issuer.doc}`, g ? `Assinado pelo sistema em ${fmtDateTime(when)}\nCódigo de verificação ${sigCode}` : `Ao emitir a proposta em ${fmtDate(String(q.createdAt || st.approvedAt).slice(0, 10))}`);
+  d.y = sy - 138;
 
   // cartão-resumo com os atalhos clicáveis, depois das assinaturas e antes do registro de aceite
   d.ensure(104 + 40); d.y -= 8;
@@ -284,7 +285,7 @@ export async function contractPdf(q: any, s: any, st: any, origin: string) {
     ["Nome", st.signer?.name], ["CPF/CNPJ", st.signer?.doc], ["E-mail", st.signer?.email], ["WhatsApp", st.signer?.phone || "—"],
     ["Endereço", st.signer?.address || "—"], [g ? "Aprovada em" : "Data e hora", fmtDateTime(st.approvedAt) + " (Brasília)"],
     ["Endereço IP", (st.signer?.ip || "—") + (st.signer?.city ? ` · ${st.signer.city}` : "")], ["Proposta", `${origin}/${q.slug}`],
-    g ? ["Assinatura das partes", "Serviço de assinatura eletrônica do Google, com trilha de auditoria anexa ao documento assinado"] : ["E-mail confirmado por código", st.signer?.emailVerifiedAt ? `Sim · ${fmtDateTime(st.signer.emailVerifiedAt)}` : "Não"],
+    g ? ["Assinatura das partes", `Contratado: assinatura do sistema, código ${sigCode}, sobre o código de integridade deste texto. Contratante: serviço de assinatura eletrônica do Google, com trilha de auditoria anexa.`] : ["E-mail confirmado por código", st.signer?.emailVerifiedAt ? `Sim · ${fmtDateTime(st.signer.emailVerifiedAt)}` : "Não"],
   ];
   for (let i = 0; i < rows.length; i += 2) {
     d.ensure(44); const y0 = d.y; let used = 1;

@@ -260,7 +260,7 @@ d) o CONTRATANTE recebe os materiais finalizados e pagos; materiais em andamento
 13.1. As partes definem como meios oficiais de comunicação os e-mails e os números de WhatsApp informados neste contrato e o painel de acompanhamento em gustavoelian.com/acompanhar, que é também a plataforma de apresentação e aprovação das entregas. As manifestações feitas nesses meios, dentro dos prazos deste contrato, valem como resposta formal e definitiva.
 
 14. CONSIDERAÇÕES FINAIS
-14.1. As partes reconhecem a validade da assinatura eletrônica deste contrato, feita pelo serviço de assinatura do Google, e cada uma recebe uma cópia do documento assinado.
+14.1. As partes reconhecem a validade da assinatura eletrônica deste contrato: a do CONTRATADO é aposta pelo sistema, com código de verificação próprio, e a do CONTRATANTE é feita pelo serviço de assinatura do Google. Cada parte recebe uma cópia do documento assinado.
 
 15. FORO
 15.1. As partes elegem o foro da Comarca de {{cidade}}, Estado de Minas Gerais, como o único competente para dirimir quaisquer questões, controvérsias ou demandas decorrentes deste contrato, renunciando expressamente a qualquer outro.
