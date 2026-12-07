@@ -166,11 +166,20 @@
         h("p", { class: "eyebrow" }, "Antes de rolar"),
         h("h2", { id: "need-h" }, "O que você está buscando?"),
         h("p", { class: "muted" }, "Toque numa opção e eu mostro os projetos que respondem a isso."),
-        h("div", { class: "need-g" }, ...NEEDS.map((n) => h("button", { type: "button", class: "need-o", onclick: () => { setNeed(n.id); close(); document.getElementById("works").scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "start" }); } },
+        h("div", { class: "need-g" }, ...NEEDS.map((n) => h("button", { type: "button", class: "need-o", onclick: () => { setNeed(n.id); window.dispatchEvent(new CustomEvent("ge:need", { detail: { id: n.id } })); close(); document.getElementById("works").scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "start" }); } },
           h("span", { class: "need-ic", html: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${n.ic}</svg>` }), h("span", {}, n.label))))));
     document.body.append(dlg);
     const open = () => { prev.el = document.activeElement; dlg.hidden = false; document.body.classList.add("need-on"); document.documentElement.classList.add("need-lock"); requestAnimationFrame(() => dlg.classList.add("show")); document.addEventListener("keydown", esc); setTimeout(() => dlg.querySelector(".need-card")?.focus({ preventScroll: true }), 300); };
     document.getElementById("needAgain")?.addEventListener("click", open);
+    // link de anúncio ou de página de serviço: gustavoelian.com/?busca=site já abre os projetos filtrados, sem o pop-up
+    const ALIAS = { marca: "criar-marca", "criar-marca": "criar-marca", site: "site", sistema: "sistema", reposicionar: "reposicionar", rebranding: "reposicionar", tudo: "tudo" };
+    const busca = ALIAS[(new URLSearchParams(location.search).get("busca") || "").toLowerCase()];
+    if (busca) {
+      setNeed(busca);
+      try { sessionStorage.setItem("ge_need", "1"); } catch {}
+      requestAnimationFrame(() => document.getElementById("projetos")?.scrollIntoView({ behavior: "auto", block: "start" }));
+      return;
+    }
     if (seen || !("IntersectionObserver" in window)) return;
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); open(); } }, { threshold: 0.12 });
     io.observe(sec);

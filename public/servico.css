@@ -1,0 +1,72 @@
+/* Páginas de serviço dos anúncios (/site, /sistema, /marca, /reposicionar). Usa as variáveis de site.css e site-dark.css. */
+.lp .top-act{display:flex;align-items:center;gap:10px}
+
+.lp-hero{padding-block:clamp(40px,8vw,112px) clamp(32px,5vw,64px)}
+.lp-hero .wrap{display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+.lp-hero h1{font-size:var(--t-3xl);max-width:13em}
+.lp-hero .lead{font-size:var(--t-lg);font-weight:300;line-height:1.45;color:var(--ink-2);max-width:34em}
+.lp-hero .ctas{margin-top:6px}
+.lp-risk{display:flex;align-items:center;gap:8px;font-size:var(--t-sm);color:var(--ink-2)}
+.lp-risk svg{width:18px;height:18px;flex:none;color:var(--accent-ink)}
+
+.lp-marcas{border-block:1px solid var(--line)}
+.lp-marcas .wrap{display:flex;align-items:center;gap:clamp(14px,3vw,40px);min-height:72px;flex-wrap:wrap;padding-block:14px}
+.lp-marcas small{font-size:var(--t-xs);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.lp-marcas ul{display:flex;flex-wrap:wrap;gap:8px 26px;list-style:none;margin:0;padding:0}
+.lp-marcas li{font-family:var(--font-display);font-weight:300;font-size:var(--t-lg);letter-spacing:-.02em;color:var(--ink-2)}
+
+.lp .sec-head{display:flex;flex-direction:column;gap:12px;margin-bottom:clamp(24px,4vw,44px)}
+.lp-cases{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+.lp-case{display:flex;flex-direction:column;border-radius:var(--r-lg);overflow:hidden;background:var(--card);text-decoration:none;color:inherit;transition:transform .3s var(--ease)}
+.lp-case:hover{transform:translateY(-3px)}
+.lp-case-img{display:block;aspect-ratio:4/3;overflow:hidden;background:var(--card-2)}
+.lp-case-img img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.lp-case:hover .lp-case-img img{transform:scale(1.04)}
+.lp-case-txt{display:flex;flex-direction:column;gap:8px;padding:20px 22px 22px}
+.lp-case-txt small{font-size:var(--t-xs);color:var(--ink-3);letter-spacing:.04em}
+.lp-case-txt b{font-family:var(--font-display);font-weight:300;font-size:var(--t-xl);letter-spacing:-.03em;line-height:1.05}
+.lp-case-txt span{color:var(--ink-2);font-size:var(--t-sm);line-height:1.5}
+.lp-case-txt em{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-style:normal;font-size:var(--t-sm);font-weight:500;color:var(--accent-ink)}
+.lp-case-txt em svg{width:16px;height:16px}
+.lp-mais{margin-top:22px}
+.lp-mais a{display:inline-flex;align-items:center;gap:8px;color:var(--ink-2);font-size:var(--t-sm)}
+.lp-mais svg{width:16px;height:16px}
+@media (max-width:900px){.lp-cases{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.lp-cases{grid-template-columns:1fr}}
+
+.lp-quote-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--gap)}
+.lp-quote{display:flex;flex-direction:column;gap:18px;padding:clamp(22px,3vw,36px);border-radius:var(--r-lg);background:var(--card)}
+.lp-quote .big{font-family:var(--font-display);font-weight:300;font-size:clamp(1.25rem,2.4vw,1.75rem);line-height:1.2;letter-spacing:-.02em}
+.lp-quote .stars{margin:0;letter-spacing:3px;color:#E5A50A}
+.lp-quote .who{display:flex;flex-direction:column;gap:2px;font-size:var(--t-sm)}
+.lp-quote .who span{color:var(--ink-2)}
+
+.lp-split{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,5vw,72px);align-items:start}
+.lp-split .sec-head{margin-bottom:0}
+@media (max-width:860px){.lp-split{grid-template-columns:1fr}}
+.lp-inclui{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.lp-inclui li{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-top:1px solid var(--line);font-size:var(--t-md)}
+.lp-inclui li:last-child{border-bottom:1px solid var(--line)}
+.lp-inclui svg{width:20px;height:20px;flex:none;margin-top:2px;color:var(--accent-ink)}
+
+.lp-etapas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap)}
+.lp-etapas li{display:flex;flex-direction:column;gap:10px;padding:24px;border-radius:var(--r-lg);background:var(--card)}
+.lp-etapas b{font-size:var(--t-xs);font-weight:500;color:var(--accent-ink);letter-spacing:.1em}
+.lp-etapas h3{font-size:var(--t-xl)}
+.lp-etapas p{color:var(--ink-2);font-size:var(--t-sm)}
+@media (max-width:900px){.lp-etapas{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.lp-etapas{grid-template-columns:1fr}}
+
+.lp-preco-card{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:clamp(28px,5vw,56px);border-radius:var(--r-lg);background:var(--card)}
+.lp-preco-card h2{font-size:var(--t-2xl)}
+.lp-preco-card h2 b{font-weight:400;color:var(--accent-ink)}
+.lp-preco-card p{color:var(--ink-2);max-width:36em}
+
+.lp-faq details{border-top:1px solid var(--line);padding:18px 0}
+.lp-faq details:last-child{border-bottom:1px solid var(--line)}
+.lp-faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font-size:var(--t-lg);font-weight:300;letter-spacing:-.01em}
+.lp-faq summary::-webkit-details-marker{display:none}
+.lp-faq summary::after{content:"+";color:var(--ink-3);font-weight:300;transition:transform .2s var(--ease)}
+.lp-faq details[open] summary::after{transform:rotate(45deg)}
+.lp-faq p{margin-top:10px;color:var(--ink-2);max-width:40em}
+.foot a{color:inherit}

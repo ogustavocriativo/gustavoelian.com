@@ -69,3 +69,10 @@ Crie um arquivo `.env` com `ADMIN_PASSWORD` e `SESSION_SECRET`.
 - **Assinatura**: quando o Apps Script está ligado, o cliente confirma o e-mail com um código de 6 dígitos antes de assinar (entra no registro de auditoria).
 - **Prévias** (`#/previas` no Studio): sobe um .zip do projeto, gera o link `/v/<código>/` e o cliente vê e aprova ou pede ajustes por uma barra no rodapé. Sem deploy. Limites: 4,4 MB por arquivo, 80 MB por pacote. Cada envio vira uma nova versão.
 - **Apps Script**: reimplante uma nova versão (Implantar > Gerenciar implantações > Editar > Nova versão) para ativar as ações `amendment` e `file`.
+
+## Campanha de tráfego (dez/2026)
+
+- **Páginas de serviço para anúncios:** `/site`, `/sistema`, `/marca`, `/reposicionar`. São geradas por `node tools/paginas-servico.mjs`; textos, cases e o preço "a partir de" ficam nesse arquivo (preço vazio = bloco escondido).
+- **Rastreamento:** `public/rastreio.js`, carregado em todas as páginas públicas. Preencha os IDs no topo do arquivo (pixel do Meta, GA4, Google Ads e o rótulo da conversão). Eventos: PageView, ViewContent (cases e páginas de serviço), Lead (seletor "O que você está buscando?") e Contact (qualquer botão de WhatsApp). Quem chega por anúncio leva um código de origem no fim da mensagem do WhatsApp, ex.: `(ref: g-site)`.
+- **Link filtrado:** `gustavoelian.com/?busca=site` (ou `sistema`, `marca`, `reposicionar`) abre os projetos já filtrados, sem o pop-up.
+- **Privacidade:** `/privacidade`, com botão para recusar a medição. O aviso de cookies só aparece quando algum ID estiver preenchido.
