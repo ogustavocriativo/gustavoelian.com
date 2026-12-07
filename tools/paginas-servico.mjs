@@ -23,7 +23,7 @@ const PAGINAS = [
       ["driftkids", "App web: o cliente lê o QR, paga no Pix e acompanha tudo pelo celular."],
     ],
     msg: "Olá, Gustavo! Vim pelo seu site e preciso de um site.",
-    preco: "",
+    preco: "R$ 1.200",
   },
   {
     slug: "sistema",
@@ -39,7 +39,7 @@ const PAGINAS = [
       ["focados", "App de desafios com ranking ao vivo e painel de TV para o escritório."],
     ],
     msg: "Olá, Gustavo! Vim pelo seu site e preciso de um sistema.",
-    preco: "",
+    preco: "R$ 3.000",
   },
   {
     slug: "marca",
@@ -55,7 +55,7 @@ const PAGINAS = [
       ["driftkids", "Marca criada junto com o app, pronta para totem, triciclo e redes."],
     ],
     msg: "Olá, Gustavo! Vim pelo seu site e preciso criar minha marca.",
-    preco: "",
+    preco: "R$ 1.500",
   },
   {
     slug: "reposicionar",
@@ -71,7 +71,7 @@ const PAGINAS = [
       ["universo-demian", "Rebranding do instituto e um ecossistema digital com a mesma linguagem."],
     ],
     msg: "Olá, Gustavo! Vim pelo seu site e quero reposicionar minha marca.",
-    preco: "",
+    preco: "R$ 1.500",
   },
 ];
 
@@ -263,3 +263,13 @@ for (const c of PAGINAS) {
   writeFileSync(new URL(`${c.slug}.html`, ROOT), page(c));
   console.log(`public/${c.slug}.html`);
 }
+
+// mapa do site para o Google: home, páginas de serviço, cases com página própria
+const hoje = new Date().toISOString().slice(0, 10);
+const urls = ["", ...PAGINAS.map((c) => c.slug), "academico", ...projects.filter((p) => p.case && !p.draft).map((p) => `projetos/${p.id}`)];
+writeFileSync(new URL("sitemap.xml", ROOT), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map((u) => `  <url><loc>https://gustavoelian.com/${u}</loc><lastmod>${hoje}</lastmod></url>`).join("\n")}
+</urlset>
+`);
+console.log(`public/sitemap.xml (${urls.length} endereços)`);

@@ -1,6 +1,5 @@
 # Cabeçalhos dos arquivos estáticos (as respostas do Worker recebem os mesmos em worker.ts)
 /*
-  X-Robots-Tag: noindex, nofollow
   Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
@@ -9,6 +8,29 @@
 
 /app/*
   Cache-Control: no-cache
+  X-Robots-Tag: noindex, nofollow
+
+# fora do Google: propostas, cobranças, painel do cliente e arquivos internos
+/proposta.html
+  X-Robots-Tag: noindex, nofollow
+/pagar.html
+  X-Robots-Tag: noindex, nofollow
+/pagamento-seguro.html
+  X-Robots-Tag: noindex, nofollow
+/acompanhar*
+  X-Robots-Tag: noindex, nofollow
+/certificado*
+  X-Robots-Tag: noindex, nofollow
+/ficha*
+  X-Robots-Tag: noindex, nofollow
+/copiar*
+  X-Robots-Tag: noindex, nofollow
+/_pdf/*
+  X-Robots-Tag: noindex, nofollow
+/demos/*
+  X-Robots-Tag: noindex, nofollow
+/docs/*
+  X-Robots-Tag: noindex, nofollow
 
 /fonts/*
   Access-Control-Allow-Origin: *

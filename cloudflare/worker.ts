@@ -87,7 +87,6 @@ const withHeaders = (res: Response, extra: Record<string, string>, cookies: stri
 };
 // cabeçalhos de segurança em toda resposta (os arquivos estáticos recebem os mesmos via public/_headers)
 const BASE_HEADERS = {
-  "x-robots-tag": "noindex, nofollow", // pré-lançamento, igual ao netlify.toml
   "strict-transport-security": "max-age=31536000",
   "x-content-type-options": "nosniff",
   "referrer-policy": "strict-origin-when-cross-origin",
@@ -127,8 +126,19 @@ globalThis.fetch = (async (input: any, init?: any) => {
   return netFetch(input, init);
 }) as any;
 
+// Indexação no Google: só as páginas públicas do portfólio. Studio, API, propostas, prévias, cobranças e o resto ficam fora.
+const INDEX_OK = /^\/(index\.html)?$|^\/(projetos\/[^/]+|academico|site|sistema|marca|reposicionar|privacidade)\/?$|^\/(robots\.txt|sitemap\.xml)$|^\/(img|video|fonts|data)\/|\.(css|js|webp|avif|jpe?g|png|gif|svg|mp4|woff2?|ico)$/i;
 const handler = {
   async fetch(req: Request, env: any, ctx: ExecutionContext): Promise<Response> {
+    const res = await route(req, env, ctx);
+    if (INDEX_OK.test(new URL(req.url).pathname) || res.headers.has("x-robots-tag")) return res;
+    const r = new Response(res.body, res);
+    r.headers.set("x-robots-tag", "noindex, nofollow");
+    return r;
+  },
+};
+async function route(req: Request, env: any, ctx: ExecutionContext): Promise<Response> {
+  {
     RT.env = env; RT.ctx = ctx; SELF = { origin: new URL(req.url).origin, env, ctx };
     const url = new URL(req.url);
     const path = url.pathname;
@@ -209,8 +219,8 @@ const handler = {
     const page = () => asset(env, url.origin, "/proposta", req);
     const og = await (ogEdge as any)(req, { next: page });
     return withHeaders(og || (await page()), extra);
-  },
-};
+  }
+}
 // a cada 10 minutos: procura no Drive os contratos que o Google já devolveu assinados
 (handler as any).scheduled = async (_ev: any, env: any, ctx: ExecutionContext) => {
   RT.env = env; RT.ctx = ctx; SELF = { origin: "https://gustavoelian.com", env, ctx };

@@ -40,10 +40,3 @@
   for = "/proposta.html"
   [headers.values]
     X-Robots-Tag = "noindex"
-
-# Pré-lançamento: site no ar, mas fora dos buscadores até a revisão final.
-# Para liberar a indexação, apague este bloco e o public/robots.txt.
-[[headers]]
-  for = "/*"
-  [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
