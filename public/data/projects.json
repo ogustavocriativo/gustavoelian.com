@@ -4787,7 +4787,7 @@
    ],
    "summary": "Marca, sistema de rótulos com uma lenda por sabor, ilustrações do território e a loja fazendaencantada.store, com pedido pelo WhatsApp e painel interno de pedidos, estoque e financeiro.",
    "url": "https://fazendaencantada.store",
-   "cover": "video/fazenda/capa.jpg",
+   "cover": "img/cases/fazencantada/capa-final.jpg",
    "case": true,
    "year": "2026",
    "theme": {
@@ -5343,8 +5343,7 @@
     }
    ],
    "coverStyle": "photo",
-   "coverPoster": "video/fazenda/capa.jpg",
-   "coverVideo": "video/fazenda/capa.mp4"
+   "coverPoster": "img/cases/fazencantada/capa-final.jpg"
   },
   {
    "id": "fernandes-adv",
