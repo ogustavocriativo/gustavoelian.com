@@ -10,7 +10,7 @@
 */
 (() => {
   const CFG = {
-    metaPixel: "",        // ID do pixel do Meta, ex.: "123456789012345"
+    metaPixel: "1201407578886912", // pixel "Gustavo Elian · Site" (Gerenciador de Eventos, conta 968319815771060)
     ga4: "",              // ID do Google Analytics 4, ex.: "G-ABC123XYZ" (opcional)
     googleAds: "",        // ID da conta do Google Ads, ex.: "AW-123456789"
     googleAdsContato: "", // rótulo da conversão "Contato no WhatsApp", ex.: "AbCdEfGhIjK"
