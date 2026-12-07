@@ -12,8 +12,8 @@
   const CFG = {
     metaPixel: "1201407578886912", // pixel "Gustavo Elian · Site" (Gerenciador de Eventos, conta 968319815771060)
     ga4: "",              // ID do Google Analytics 4, ex.: "G-ABC123XYZ" (opcional)
-    googleAds: "",        // ID da conta do Google Ads, ex.: "AW-123456789"
-    googleAdsContato: "", // rótulo da conversão "Contato no WhatsApp", ex.: "AbCdEfGhIjK"
+    googleAds: "AW-18621062971", // ID da conta do Google Ads, ex.: "AW-123456789"
+    googleAdsContato: "RQejCJvPrccdELu-m69F", // rótulo da conversão "Contato no WhatsApp", ex.: "AbCdEfGhIjK"
   };
   const ON = !!(CFG.metaPixel || CFG.ga4 || CFG.googleAds);
   const ls = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
