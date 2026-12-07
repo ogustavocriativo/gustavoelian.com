@@ -127,7 +127,7 @@ globalThis.fetch = (async (input: any, init?: any) => {
 }) as any;
 
 // Indexação no Google: só as páginas públicas do portfólio. Studio, API, propostas, prévias, cobranças e o resto ficam fora.
-const INDEX_OK = /^\/(index\.html)?$|^\/(projetos\/[^/]+|academico|site|sistema|marca|reposicionar|privacidade)\/?$|^\/(robots\.txt|sitemap\.xml)$|^\/(img|video|fonts|data)\/|\.(css|js|webp|avif|jpe?g|png|gif|svg|mp4|woff2?|ico)$/i;
+const INDEX_OK = /^\/(index\.html)?$|^\/(projetos\/[^/]+|academico|site|sistema|marca|reposicionar|pacote|privacidade)\/?$|^\/(robots\.txt|sitemap\.xml)$|^\/(img|video|fonts|data)\/|\.(css|js|webp|avif|jpe?g|png|gif|svg|mp4|woff2?|ico)$/i;
 const handler = {
   async fetch(req: Request, env: any, ctx: ExecutionContext): Promise<Response> {
     const res = await route(req, env, ctx);

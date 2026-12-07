@@ -10,6 +10,23 @@ const WA = "5538984120719";
 
 const PAGINAS = [
   {
+    slug: "pacote",
+    need: "criar-marca",
+    eyebrow: "Pacote marca + site",
+    titulo: "Comece 2027 com marca e site prontos.",
+    lead: "Identidade visual completa e site profissional num projeto só, com a mesma linguagem do logo ao botão de WhatsApp. De R$ 2.700 por R$ 2.200 para quem fechar até 05/01.",
+    descricao: "Pacote identidade visual + site: logo, manual de marca e site ligado ao WhatsApp por R$ 2.200 (de R$ 2.700). Condição até 05/01/2027. Proposta em até 24h.",
+    inclui: ["Logo com versões para cada uso, cores e tipografia", "Manual de marca para usar certo em tudo", "Site feito primeiro para o celular, com a nova marca", "Domínio, hospedagem e configuração para aparecer no Google", "Botão de WhatsApp, formulário e medição de visitas", "Kit de lançamento: cartão digital, capa e post para as redes"],
+    cases: [
+      ["fazenda-encantada-loja", "Marca, rótulos e loja online com pedido pelo WhatsApp, tudo na mesma linguagem."],
+      ["driftkids", "Marca criada junto com o app: do totem ao triciclo, do QR ao Pix."],
+      ["universo-demian", "Rebranding do instituto e um ecossistema de sites com o mesmo caminho até a consulta."],
+    ],
+    msg: "Olá, Gustavo! Vim pelo anúncio e quero o pacote marca + site.",
+    preco: "R$ 2.200",
+    oferta: { de: "R$ 2.700", prazo: "05/01/2027" },
+  },
+  {
     slug: "site",
     need: "site",
     eyebrow: "Sites e landing pages",
@@ -114,8 +131,10 @@ function page(c) {
   <div class="wrap">
     <div class="lp-preco-card">
       <span class="eyebrow">Investimento</span>
-      <h2 id="preco-h">Projetos a partir de <b>${esc(c.preco)}</b></h2>
-      <p>O valor final depende do escopo e vem detalhado na proposta. Pix ou cartão, direto pela página da proposta.</p>
+${c.oferta ? `      <h2 id="preco-h">Marca + site por <b>${esc(c.preco)}</b></h2>
+      <p class="lp-de">Separados, sairiam por <s>${esc(c.oferta.de)}</s>. Condição para contratos fechados até ${esc(c.oferta.prazo)}.</p>
+      <p>Pix ou cartão, direto pela página da proposta. Projetos com escopo maior recebem orçamento próprio.</p>` : `      <h2 id="preco-h">Projetos a partir de <b>${esc(c.preco)}</b></h2>
+      <p>O valor final depende do escopo e vem detalhado na proposta. Pix ou cartão, direto pela página da proposta.</p>`}
       <a class="btn dark" href="${wa(c.msg)}" target="_blank" rel="noopener" data-wa="${c.slug}-preco">${icWa} Receber proposta em 24h</a>
     </div>
   </div>
@@ -170,7 +189,8 @@ function page(c) {
 <main id="main">
 <section class="lp-hero" aria-labelledby="h1">
   <div class="wrap">
-    <span class="eyebrow">${esc(c.eyebrow)}</span>
+    <span class="eyebrow">${esc(c.eyebrow)}</span>${c.oferta ? `
+    <p class="lp-selo">${icOk} ${esc(c.preco)} até ${esc(c.oferta.prazo.slice(0, 5))} · economia de R$ 500</p>` : ""}
     <h1 id="h1">${esc(c.titulo)}</h1>
     <p class="lead">${esc(c.lead)}</p>
     <div class="ctas">

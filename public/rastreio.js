@@ -4,7 +4,7 @@
 
    Eventos enviados:
    - PageView / page_view ......... toda página
-   - ViewContent / view_item ...... página de case (/projetos/<id>) e páginas de serviço (/site, /sistema, /marca, /reposicionar)
+   - ViewContent / view_item ...... página de case (/projetos/<id>) e páginas de serviço (/site, /sistema, /marca, /reposicionar, /pacote)
    - Lead / generate_lead ......... escolheu uma opção em "O que você está buscando?"
    - Contact / conversão .......... tocou em qualquer botão de WhatsApp (conversão principal dos anúncios)
 */
@@ -60,7 +60,7 @@
 
   /* 4. Eventos */
   const path = location.pathname.replace(/\/+$/, "") || "/";
-  const SERVICOS = ["/site", "/sistema", "/marca", "/reposicionar"];
+  const SERVICOS = ["/site", "/sistema", "/marca", "/reposicionar", "/pacote"];
   if (path.startsWith("/projetos/")) {
     const id = path.split("/")[2] || "";
     meta("ViewContent", { content_name: id, content_category: "case" });

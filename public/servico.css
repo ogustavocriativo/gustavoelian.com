@@ -70,3 +70,8 @@
 .lp-faq details[open] summary::after{transform:rotate(45deg)}
 .lp-faq p{margin-top:10px;color:var(--ink-2);max-width:40em}
 .foot a{color:inherit}
+/* oferta do pacote marca + site */
+.lp-selo{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--card);font-size:var(--t-sm);color:var(--ink)}
+.lp-selo svg{width:16px;height:16px;color:var(--accent-ink)}
+.lp-de{font-size:var(--t-lg);font-weight:300;color:var(--ink-2)}
+.lp-de s{text-decoration-thickness:1.5px}
