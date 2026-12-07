@@ -14,8 +14,8 @@ const PAGINAS = [
     need: "site",
     eyebrow: "Sites e landing pages",
     titulo: "Um site que apresenta, convence e leva o cliente até você.",
-    lead: "Site rápido, feito primeiro para o celular e ligado ao seu WhatsApp. Você conta o que precisa e recebe a proposta com escopo, prazo e valor em até 24 h.",
-    descricao: "Criação de sites e landing pages para empresas: rápidos, feitos para o celular e ligados ao WhatsApp. Proposta em até 24 h.",
+    lead: "Site rápido, feito primeiro para o celular e ligado ao seu WhatsApp. Você conta o que precisa e recebe a proposta com escopo, prazo e valor em até 24h.",
+    descricao: "Criação de sites e landing pages para empresas: rápidos, feitos para o celular e ligados ao WhatsApp. Proposta em até 24h.",
     inclui: ["Estrutura e textos pensados para levar ao contato", "Layout feito primeiro para o celular", "Domínio, hospedagem e configuração para aparecer no Google", "Botão de WhatsApp, formulário e medição de visitas", "Entrega com orientação para usar tudo"],
     cases: [
       ["universo-demian", "Site do instituto e dos médicos, todos com o mesmo caminho até a consulta."],
@@ -31,7 +31,7 @@ const PAGINAS = [
     eyebrow: "Sistemas e produtos digitais",
     titulo: "Tire sua rotina da planilha.",
     lead: "Sistema web feito para o seu processo: cadastro, painel, agenda, documentos e pagamentos. Funciona no navegador e no celular, sem instalar nada.",
-    descricao: "Desenvolvimento de sistemas web sob medida: painéis, cadastros, agenda e pagamentos, no navegador e no celular. Proposta em até 24 h.",
+    descricao: "Desenvolvimento de sistemas web sob medida: painéis, cadastros, agenda e pagamentos, no navegador e no celular. Proposta em até 24h.",
     inclui: ["Desenho do fluxo junto com você, antes de programar", "Painel com acesso protegido por senha", "Funciona no computador e no celular", "Integração com WhatsApp, Pix e planilhas quando fizer sentido", "Acompanhamento online de cada etapa do projeto"],
     cases: [
       ["fernandes-adv", "Clientes, processos, audiências, prazos e documentos num só painel."],
@@ -47,7 +47,7 @@ const PAGINAS = [
     eyebrow: "Identidade visual",
     titulo: "Sua marca profissional desde o primeiro dia.",
     lead: "Naming, logo, cores, tipografia e manual de uso, com as aplicações reais do seu negócio: do cartão à fachada, da embalagem ao post.",
-    descricao: "Criação de identidade visual: naming, logo, manual de marca e aplicações reais. Mais de 10 anos criando marcas. Proposta em até 24 h.",
+    descricao: "Criação de identidade visual: naming, logo, manual de marca e aplicações reais. Mais de 10 anos criando marcas. Proposta em até 24h.",
     inclui: ["Pesquisa do seu público, mercado e concorrência", "Logo com versões para cada uso", "Cores, tipografia e elementos visuais", "Manual de marca para usar certo em tudo", "Aplicações reais: cartão, fachada, embalagem e redes"],
     cases: [
       ["fazenda-encantada-loja", "Marca, rótulos com uma lenda por sabor e ilustrações do território."],
@@ -63,7 +63,7 @@ const PAGINAS = [
     eyebrow: "Rebranding",
     titulo: "Seu negócio cresceu. Sua marca precisa mostrar isso.",
     lead: "Rebranding com estratégia: nova marca, novas peças e um plano de transição para não perder quem já te conhece.",
-    descricao: "Rebranding e reposicionamento de marca para empresas que cresceram: estratégia, nova identidade e plano de transição. Proposta em até 24 h.",
+    descricao: "Rebranding e reposicionamento de marca para empresas que cresceram: estratégia, nova identidade e plano de transição. Proposta em até 24h.",
     inclui: ["Diagnóstico do que a marca atual comunica", "Novo posicionamento e linha criativa", "Nova identidade com manual de marca", "Plano de transição para clientes e equipe", "Peças de lançamento: fachada, redes e campanhas"],
     cases: [
       ["ibi-shopping", "O Shopping Ibituruna virou IBI Shopping, com linha criativa e calendário de campanhas."],
@@ -84,7 +84,7 @@ const FAQ = [
 const MARCAS = ["Afya", "IBI Shopping", "Grupo Fort", "Instituto Demian", "Guaicuí Turismo", "Fazenda Encantada"];
 const ETAPAS = [
   ["Conversa", "Você conta o que precisa pelo WhatsApp. Eu faço as perguntas certas."],
-  ["Proposta em 24 h", "Escopo, prazo e investimento numa página só, para aprovar online."],
+  ["Proposta em 24h", "Escopo, prazo e investimento numa página só, para aprovar online."],
   ["Criação", "Design e desenvolvimento com rodadas de ajuste combinadas."],
   ["Entrega", "Arquivos, manual ou site no ar, com orientação para usar tudo."],
 ];
@@ -116,7 +116,7 @@ function page(c) {
       <span class="eyebrow">Investimento</span>
       <h2 id="preco-h">Projetos a partir de <b>${esc(c.preco)}</b></h2>
       <p>O valor final depende do escopo e vem detalhado na proposta. Pix ou cartão, direto pela página da proposta.</p>
-      <a class="btn dark" href="${wa(c.msg)}" target="_blank" rel="noopener" data-wa="${c.slug}-preco">${icWa} Receber proposta em 24 h</a>
+      <a class="btn dark" href="${wa(c.msg)}" target="_blank" rel="noopener" data-wa="${c.slug}-preco">${icWa} Receber proposta em 24h</a>
     </div>
   </div>
 </section>` : "";
@@ -174,7 +174,7 @@ function page(c) {
     <h1 id="h1">${esc(c.titulo)}</h1>
     <p class="lead">${esc(c.lead)}</p>
     <div class="ctas">
-      <a class="btn dark" href="${wa(c.msg)}" target="_blank" rel="noopener" data-wa="${c.slug}-hero">${icWa} Receber proposta em 24 h</a>
+      <a class="btn dark" href="${wa(c.msg)}" target="_blank" rel="noopener" data-wa="${c.slug}-hero">${icWa} Receber proposta em 24h</a>
       <a class="btn" href="#cases">Ver projetos parecidos</a>
     </div>
     <p class="lp-risk">${icOk} Sem compromisso: se a proposta não fizer sentido para você, tudo bem.</p>
@@ -230,7 +230,7 @@ ${preco}
       <div>
         <span class="eyebrow">Contato</span>
         <h2 id="cta-h" style="margin-top:14px">Me conte o que você precisa.</h2>
-        <p class="lead">Em até 24 h você recebe a proposta com escopo, prazo e investimento. Sem compromisso.</p>
+        <p class="lead">Em até 24h você recebe a proposta com escopo, prazo e investimento. Sem compromisso.</p>
         <a class="btn dark" href="${wa(c.msg)}" target="_blank" rel="noopener" data-wa="${c.slug}-final">${icWa} Falar no WhatsApp</a>
       </div>
       <div class="channels">
