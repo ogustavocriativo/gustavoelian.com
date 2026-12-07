@@ -10,6 +10,32 @@ const WA = "5538984120719";
 
 const PAGINAS = [
   {
+    slug: "advogados",
+    need: "sistema",
+    eyebrow: "Sistema jurídico com IA",
+    titulo: "Todas as IAs do escritório dentro do seu sistema.",
+    lead: "Pesquisa de jurisprudência, minutas no papel timbrado, intimações do PJe toda manhã e um assistente que conhece a sua carteira. Com a sua marca, sem precisar de outra IA por fora.",
+    descricao: "Sistema jurídico com IA para escritórios de advocacia: pesquisa de jurisprudência, minutas no timbrado, intimações do Comunica PJe e assistente integrado. Agende uma demonstração.",
+    inclui: ["Pesquisa de leis, súmulas e OJs na fonte oficial, ligada ao processo", "Minutas de peças com a IA, no papel timbrado, em Word e PDF", "Consulta diária das intimações no Comunica PJe pelas OABs do escritório", "Prazos e audiências em agenda, com o fuso de cada tribunal", "Assistente que responde sobre a carteira: o que vence, o que mudou, o próximo passo", "Acesso da equipe por login, no computador e no celular", "Importação das suas planilhas atuais de prazos e audiências"],
+    galeria: [
+      ["painel", "Painel do dia: intimações novas, prazos e audiências, com atalhos para a IA."],
+      ["intimacoes", "Caixa de intimações do Comunica PJe, consultada toda manhã."],
+      ["pesquisa", "Pesquisa jurídica com resposta fundamentada e pronta para a peça."],
+      ["peca", "Minuta no papel timbrado, com edição e conversa sobre a peça."],
+    ],
+    cases: [],
+    faq: [
+      ["Preciso pagar outra IA?", "Não. A IA roda dentro do sistema, na conta do próprio escritório na API do Claude. Você paga só o que usar, direto para a Anthropic, sem assinatura de outras ferramentas."],
+      ["Os dados dos clientes ficam seguros?", "O acesso é por login, com permissões por pessoa. Pelas regras comerciais da Anthropic, o conteúdo enviado pela API não é usado para treinar os modelos."],
+      ["Funciona para qual área e tribunal?", "A consulta de intimações usa o Comunica PJe pelas OABs do escritório. Os modelos de peça e a base jurídica são ajustados à área de atuação na implantação."],
+      ["Como funciona a demonstração?", "Uma conversa online de 30 minutos: eu mostro o sistema funcionando com dados fictícios e entendo a rotina do seu escritório. Depois você recebe a proposta."],
+    ],
+    msg: "Olá, Gustavo! Vim pelo anúncio e quero agendar uma demonstração do sistema jurídico com IA.",
+    cta: "Agendar demonstração",
+    risk: "Demonstração online, sem custo e sem compromisso.",
+    preco: "",
+  },
+  {
     slug: "pacote",
     need: "criar-marca",
     eyebrow: "Pacote marca + site",
@@ -116,7 +142,7 @@ const v = Date.now();
 
 function page(c) {
   const url = `https://gustavoelian.com/${c.slug}`;
-  const cases = c.cases.map(([id, linha]) => {
+  const cases = c.galeria ? c.galeria.map(([img, linha]) => `      <figure class="lp-shot"><img src="/img/advogados/${img}.webp" alt="${esc(linha)}" loading="lazy" decoding="async"><figcaption>${esc(linha)}</figcaption></figure>`).join("\n") : c.cases.map(([id, linha]) => {
     const p = byId[id];
     if (!p) throw new Error(`case não encontrado: ${id}`);
     const href = p.case ? `/projetos/${p.id}` : p.url;
@@ -162,7 +188,7 @@ ${c.oferta ? `      <h2 id="preco-h">Marca + site por <b>${esc(c.preco)}</b></h2
 <meta property="og:description" content="${esc(c.descricao)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="https://gustavoelian.com${thumb(byId[c.cases[0][0]]).replace(/^\/\//, "/")}">
+<meta property="og:image" content="https://gustavoelian.com${c.galeria ? `/img/advogados/${c.galeria[0][0]}.webp` : thumb(byId[c.cases[0][0]])}">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -194,10 +220,10 @@ ${c.oferta ? `      <h2 id="preco-h">Marca + site por <b>${esc(c.preco)}</b></h2
     <h1 id="h1">${esc(c.titulo)}</h1>
     <p class="lead">${esc(c.lead)}</p>
     <div class="ctas">
-      <a class="btn dark" href="${wa(c.msg)}" target="_blank" rel="noopener" data-wa="${c.slug}-hero">${icWa} Receber proposta em 24h</a>
-      <a class="btn" href="#cases">Ver projetos parecidos</a>
+      <a class="btn dark" href="${wa(c.msg)}" target="_blank" rel="noopener" data-wa="${c.slug}-hero">${icWa} ${esc(c.cta || "Receber proposta em 24h")}</a>
+      <a class="btn" href="#cases">${c.galeria ? "Ver o sistema" : "Ver projetos parecidos"}</a>
     </div>
-    <p class="lp-risk">${icOk} Sem compromisso: se a proposta não fizer sentido para você, tudo bem.</p>
+    <p class="lp-risk">${icOk} ${esc(c.risk || "Sem compromisso: se a proposta não fizer sentido para você, tudo bem.")}</p>
   </div>
 </section>
 
@@ -207,11 +233,11 @@ ${c.oferta ? `      <h2 id="preco-h">Marca + site por <b>${esc(c.preco)}</b></h2
 
 <section class="sec" id="cases" aria-labelledby="cases-h">
   <div class="wrap">
-    <div class="sec-head"><span class="eyebrow">Projetos</span><h2 id="cases-h">Trabalhos parecidos com o que você precisa</h2></div>
-    <div class="lp-cases">
+    <div class="sec-head"><span class="eyebrow">${c.galeria ? "O sistema" : "Projetos"}</span><h2 id="cases-h">${c.galeria ? "Veja como fica a rotina do escritório" : "Trabalhos parecidos com o que você precisa"}</h2></div>
+    <div class="${c.galeria ? "lp-shots" : "lp-cases"}">
 ${cases}
     </div>
-    <p class="lp-mais"><a href="/?busca=${c.need}">Ver todos os projetos ${icSeta}</a></p>
+    ${c.galeria ? `<p class="lp-nota">Telas com escritório e dados fictícios. A estrutura é a de um sistema em uso por um escritório de advocacia.</p>` : `<p class="lp-mais"><a href="/?busca=${c.need}">Ver todos os projetos ${icSeta}</a></p>`}
   </div>
 </section>
 
@@ -239,7 +265,7 @@ ${preco}
 <section class="sec" aria-labelledby="faq-h">
   <div class="wrap lp-split">
     <div class="sec-head"><span class="eyebrow">Dúvidas</span><h2 id="faq-h">Perguntas frequentes</h2></div>
-    <div class="lp-faq">${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div>
+    <div class="lp-faq">${(c.faq || FAQ).map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div>
   </div>
 </section>
 
@@ -249,9 +275,9 @@ ${preco}
       <div class="glow" aria-hidden="true"></div>
       <div>
         <span class="eyebrow">Contato</span>
-        <h2 id="cta-h" style="margin-top:14px">Me conte o que você precisa.</h2>
-        <p class="lead">Em até 24h você recebe a proposta com escopo, prazo e investimento. Sem compromisso.</p>
-        <a class="btn dark" href="${wa(c.msg)}" target="_blank" rel="noopener" data-wa="${c.slug}-final">${icWa} Falar no WhatsApp</a>
+        <h2 id="cta-h" style="margin-top:14px">${c.galeria ? "Veja o sistema funcionando." : "Me conte o que você precisa."}</h2>
+        <p class="lead">${c.galeria ? "Em 30 minutos online, com dados fictícios. Depois você recebe a proposta para o seu escritório." : "Em até 24h você recebe a proposta com escopo, prazo e investimento. Sem compromisso."}</p>
+        <a class="btn dark" href="${wa(c.msg)}" target="_blank" rel="noopener" data-wa="${c.slug}-final">${icWa} ${c.galeria ? "Agendar demonstração" : "Falar no WhatsApp"}</a>
       </div>
       <div class="channels">
         <a class="ch" href="mailto:contato@gustavoelian.com"><small>E-mail</small><span>contato@gustavoelian.com</span></a>
@@ -265,8 +291,8 @@ ${preco}
 <footer class="foot"><div class="wrap"><span>© 2026 Gustavo Elian · gustavoelian.com · <a href="/privacidade">Privacidade</a></span><i class="olab" role="img" aria-label="ol@b criativo"></i></div></footer>
 
 <nav class="dock" id="dock" aria-label="Atalhos">
-  <a href="#cases"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Projetos</a>
-  <a class="wa" href="${wa(c.msg)}" target="_blank" rel="noopener" data-wa="${c.slug}-dock">${icWa}Receber proposta</a>
+  <a href="#cases"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>${c.galeria ? "O sistema" : "Projetos"}</a>
+  <a class="wa" href="${wa(c.msg)}" target="_blank" rel="noopener" data-wa="${c.slug}-dock">${icWa}${c.galeria ? "Agendar demonstração" : "Receber proposta"}</a>
 </nav>
 
 <script src="/servico.js?v=${v}" defer></script>

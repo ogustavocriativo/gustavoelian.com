@@ -60,7 +60,7 @@
 
   /* 4. Eventos */
   const path = location.pathname.replace(/\/+$/, "") || "/";
-  const SERVICOS = ["/site", "/sistema", "/marca", "/reposicionar", "/pacote"];
+  const SERVICOS = ["/site", "/sistema", "/marca", "/reposicionar", "/pacote", "/advogados"];
   if (path.startsWith("/projetos/")) {
     const id = path.split("/")[2] || "";
     meta("ViewContent", { content_name: id, content_category: "case" });
