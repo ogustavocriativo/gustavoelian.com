@@ -1,3 +1,1 @@
-{ "name": "gustavoelian-cloudflare", "private": true, "type": "module",
-  "devDependencies": { "wrangler": "4.40.0" },
-  "dependencies": { "@resvg/resvg-wasm": "2.6.2" } }
+{"name":"gustavoelian-cloudflare","private":true,"type":"module","devDependencies":{"wrangler":"4.40.0"},"dependencies":{"@pdf-lib/fontkit":"1.1.1","@resvg/resvg-wasm":"2.6.2","pdf-lib":"1.17.1","qrcode":"1.5.4"}}

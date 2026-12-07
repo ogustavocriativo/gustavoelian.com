@@ -18,6 +18,10 @@ bucket_name = "gustavoelian-dados"
 "@netlify/blobs" = "./blobs.ts"
 "@resvg/resvg-js" = "./resvg.ts"
 "node:fs" = "./fs-stub.ts"
+# bibliotecas usadas pelo código de ../netlify: resolvidas aqui, para a build do Cloudflare (pasta raiz /cloudflare) não depender do npm da raiz
+"pdf-lib" = "./node_modules/pdf-lib"
+"@pdf-lib/fontkit" = "./node_modules/@pdf-lib/fontkit"
+"qrcode" = "./node_modules/qrcode"
 
 [observability]
 enabled = true
