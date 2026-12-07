@@ -578,7 +578,8 @@ async function renderProposalDetail(slug) {
       h("div", { class: "tile glass", style: "min-height:auto" }, h("span", { class: "k" }, icon("box"), "Escolha"), h("span", { class: "v", style: "font-size:var(--t-md)" }, s.selection ? (s.selection.packageId ? q.packages.find((p) => p.id === s.selection.packageId)?.name || "Pacote" : "Avulsos") : "—"), h("span", { class: "s" }, s.selection ? (s.selection.method === "cartao" ? "no cartão" : "à vista") : "sem seleção"))));
   const actions = h("div", { class: "btns grid2", style: "margin-top:12px" },
     h("a", { class: "btn primary", href: `#/q/${slug}` }, icon("pen"), "Editar"),
-    h("button", { class: "btn", type: "button", onclick: () => shareQuote(full) }, icon("send"), "Enviar"),
+    h("button", { class: "btn", type: "button", onclick: () => sendQuoteWa(async () => full) }, icon("wa"), "WhatsApp"),
+    h("button", { class: "btn", type: "button", onclick: () => shareQuote(full) }, icon("send"), "Outras formas"),
     h("a", { class: "btn", href: `/${slug}`, target: "_blank", rel: "noopener" }, icon("eye"), "Ver página"),
     h("button", { class: "btn", type: "button", onclick: () => quoteCoverSheet(q) }, icon("send"), "Capa do link"),
     h("a", { class: "btn", href: `/api/pdf/${slug}/orcamento?download`, target: "_blank" }, icon("pdf"), "PDF"));
@@ -793,6 +794,7 @@ async function renderEditor(slug) {
   const bar = h("div", { class: "bar glass" }, saveBtn,
     h("button", { class: "btn", type: "button", onclick: async () => { const r = await ensureSaved(); if (r) window.open(`/${r.slug}`, "_blank"); } }, icon("eye"), "Ver"),
     h("button", { class: "btn", type: "button", onclick: async () => { const r = await ensureSaved(); if (r) window.open(`/api/pdf/${r.slug}/orcamento?download`, "_blank"); } }, icon("pdf"), "PDF"),
+    h("button", { class: "btn", type: "button", onclick: () => sendQuoteWa(async () => { const r = await ensureSaved(); return r ? { ...r } : null; }) }, icon("wa"), "WhatsApp"),
     h("button", { class: "btn", type: "button", onclick: async () => { const r = await ensureSaved(); if (r) shareQuote({ ...r }); } }, icon("send"), "Enviar"));
 
   drawItems(); drawPackages(); drawBonus(); drawProjects(pfront); drawFiles(); drawLink();
@@ -809,13 +811,29 @@ function warmPreview(slug) {
   fetch(`/${slug}`, { cache: "no-store" }).catch(() => {});
 }
 async function copy(text) { try { await navigator.clipboard.writeText(text); toast("Link copiado"); haptic(); } catch { prompt("Copie o link:", text); } }
-function shareQuote(q) {
-  warmPreview(q.slug);
+// link do WhatsApp com o número do cliente e a mensagem da proposta já escritos
+function quoteWa(q) {
   const url = `${location.origin}/${q.slug}`;
   const first = String(q.client?.name || "").split(" ")[0];
   const text = `Olá, ${first}! Preparei sua proposta. Por aqui você vê os detalhes, escolhe a condição e aprova:`;
   const phone = (q.client?.phone || "").replace(/\D/g, "");
-  const wa = `https://wa.me/${phone ? (phone.length <= 11 ? "55" + phone : phone) : ""}?text=${encodeURIComponent(text + " " + url)}`;
+  return { url, text, phone, wa: `https://wa.me/${phone ? (phone.length <= 11 ? "55" + phone : phone) : ""}?text=${encodeURIComponent(text + " " + url)}` };
+}
+// envio em 1 clique: abre a conversa do cliente com a mensagem e o link da proposta prontos.
+// A janela abre antes de salvar (senão o navegador bloqueia) e recebe o endereço quando a proposta estiver salva.
+async function sendQuoteWa(getQuote) {
+  const w = window.open("", "_blank");
+  const q = await getQuote();
+  if (!q) { w?.close(); return; }
+  const { wa, phone } = quoteWa(q);
+  if (!q.published || !phone) { w?.close(); shareQuote(q); if (!phone) toast("Cadastre o WhatsApp do cliente para enviar em 1 clique"); return; }
+  warmPreview(q.slug);
+  if (w) w.location.href = wa; else location.href = wa;
+  haptic();
+}
+function shareQuote(q) {
+  warmPreview(q.slug);
+  const { url, text, wa } = quoteWa(q);
   sheet("Enviar para o cliente", (close) => [
     !q.published ? h("p", { class: "pill warn" }, "O link está desativado. Ative em Link do cliente.") : null,
     h("div", { class: "linkbox" }, h("code", {}, url), h("button", { class: "ibtn", type: "button", "aria-label": "Copiar link", onclick: () => copy(url) }, icon("copy"))),
