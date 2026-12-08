@@ -14,17 +14,15 @@ button{font:inherit;color:inherit}
 .wrap{max-width:960px;margin-inline:auto;padding-inline:var(--pad)}
 [hidden]{display:none!important}
 
-/* logotipo do app: LT Wave + um gesto na cor da vaga */
-.wm{font-weight:500;font-size:1.5rem;letter-spacing:-.03em;color:var(--ink);text-decoration:none}
-.wm i{font-style:normal;color:var(--sub-accent-ink)}
-/* ícone: orbe de brilhos sobre a Noite (sem texto, sem @) */
-.orb{flex:none;width:44px;height:44px;border-radius:12px;background:var(--ge-night-950);position:relative;overflow:hidden}
-.orb::before,.orb::after{content:"";position:absolute;border-radius:50%;filter:blur(7px)}
-.orb::before{width:26px;height:26px;left:6px;top:4px;background:var(--sub-glow)}
-.orb::after{width:18px;height:18px;right:4px;bottom:4px;background:var(--glow-2);opacity:.8}
+/* logotipo do app: vetor (symbol #ai-logo), letras na tinta, acento na cor da vaga */
+.wm{display:block;height:28px;width:auto;aspect-ratio:4940/1498;color:var(--ink);--acento:var(--sub-accent-ink)}
+.wm-a{display:block;line-height:0;border-radius:var(--r-sm)}
+/* ícone do app: arquivo fixo (fundo Noite), igual nos dois temas */
+.app-ic{flex:none;display:block;width:44px;height:44px}
+html.dark .app-ic{border-radius:22.7%;box-shadow:0 0 0 1px var(--line)}
 /* endosso: "por" + assinatura, no máximo metade da altura do logotipo do app */
 .endorse{display:inline-flex;align-items:center;gap:8px;font-size:var(--t-xs);color:var(--ink-3);text-decoration:none}
-.endorse .logo{display:block;width:84px;aspect-ratio:902/166;background:currentColor;
+.endorse .logo{display:block;width:96px;aspect-ratio:902/166;background:currentColor;
   -webkit-mask:url(https://gustavoelian.com/img/logo_gustavo.png) center/contain no-repeat;mask:url(https://gustavoelian.com/img/logo_gustavo.png) center/contain no-repeat}
 
 /* botões: preto = principal da tela; vaga = ação do app; cinza = secundário */
@@ -39,7 +37,7 @@ button{font:inherit;color:inherit}
 .entry{min-height:100dvh;display:grid;place-items:center;padding:var(--s-6) var(--pad)}
 .entry .box{width:min(400px,100%);display:flex;flex-direction:column;gap:var(--s-5)}
 .entry .brand{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s-2)}
-.entry .brand .wm{font-size:2.5rem}
+.entry .brand .wm{height:56px}
 .entry p{color:var(--ink-2);font-size:var(--t-lg);font-weight:300;line-height:1.4}
 .field{display:flex;flex-direction:column;gap:6px;font-size:var(--t-sm)}
 .field input{min-height:52px;padding:12px 16px;border:0;border-radius:var(--r-sm);background:var(--card);color:var(--ink);font:inherit}
@@ -56,7 +54,6 @@ main{padding-block:var(--s-7) var(--s-9)}
 .eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--sub-accent)}
 .head h1{font-size:var(--t-2xl)}
 .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);margin-bottom:var(--s-5)}
-@media (max-width:640px){.kpi{padding:var(--s-4);border-radius:var(--r-md)}.kpi b{font-size:1.75rem}.kpi small{letter-spacing:.06em}}
 .kpi{background:var(--card);border-radius:var(--r-lg);padding:var(--s-5)}
 .kpi small{display:block;font-size:var(--t-xs);font-weight:500;letter-spacing:var(--track-eyebrow);text-transform:uppercase;color:var(--ink-3);margin-bottom:var(--s-2)}
 .kpi b{font-size:2.5rem;font-weight:300;letter-spacing:-.04em;line-height:1}
@@ -67,5 +64,8 @@ main{padding-block:var(--s-7) var(--s-9)}
 .actions{display:flex;flex-wrap:wrap;gap:var(--s-3);margin-top:var(--s-5)}
 footer{padding-block:var(--s-6);border-top:1px solid var(--line)}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:var(--s-4);flex-wrap:wrap;font-size:var(--t-xs);color:var(--ink-3)}
+
+/* celular: três indicadores lado a lado sem cortar o rótulo */
+@media (max-width:640px){.kpis{gap:8px}.kpi{padding:var(--s-4) var(--s-3);border-radius:var(--r-md);min-width:0}.kpi b{font-size:1.75rem}.kpi small{font-size:.625rem;letter-spacing:.04em}}
 
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}

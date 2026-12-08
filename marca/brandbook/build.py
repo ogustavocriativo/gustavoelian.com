@@ -147,7 +147,7 @@ paginas.append(f'''<section class="pagina espec">{cab("01", "1.07")}
 
 normativo("01", "1.08", "Símbolo", "O @ sozinho, onde o nome não cabe.",
   '''<p>O símbolo é o @ da assinatura, sem redesenho. Ele aparece em favicon, foto de perfil, ícone de atalho e selo de documento.</p>
-  <p>É <b>exclusivo da marca-mãe</b>: apps com marca própria nunca usam o @ no nome, no logotipo ou no ícone. A única exceção histórica é a marca-irmã ol@b criativo, que tem identidade própria.</p>''',
+  <p>É <b>exclusivo da marca-mãe</b>: apps com marca própria nunca usam o @ no nome, no logotipo ou no ícone. As exceções aprovadas são a marca-irmã ol@b criativo e a <b>artig.ia</b>, cujo logotipo usa o próprio @ da assinatura, sem redesenho.</p>''',
   f'''<div class="simb">
      <div class="sb big" style="background:#0A0A0B;color:#F1F1EC">{AT()}</div>
      <div class="sb-col"><div class="sb av" style="background:#E6F0FC;color:#0E0E10">{AT()}</div><small>Avatar · círculo</small>
@@ -363,17 +363,24 @@ normativo("03", "3.08", "Arquitetura de marcas", "Quatro níveis, uma família."
      <div class="nv"><span>2</span><div><b>Apps com marca · endossada</b><small>artig.ia e novos apps</small></div><em>nome e cor próprios<br>+ "por @gustavoelian"</em></div>
      <div class="nv off"><span>3</span><div><b>Marcas-irmãs · independentes</b><small>ol@b criativo</small></div><em>fora deste manual</em></div></div>''')
 
-def appcard(nome, cor, corn, gl, kpi, n, btn, end):
-    return f'''<div class="ap"><div class="ap-s"><div class="ap-t"><b class="wm">{nome}</b><i class="orb" style="--g:{gl}"></i></div>
+def ai_svg(nome, style=""):
+    """Vetor final da artig.ia (marca/artigia/assets), exceção aprovada do @."""
+    s = (AQUI.parent / "artigia" / "assets" / nome).read_text()
+    s = re.sub(r'\swidth="[\d.]+"\s+height="[\d.]+"', "", s, count=1)
+    return s.replace("<svg ", f'<svg style="display:block;{style}" aria-hidden="true" ', 1)
+
+def appcard(nome, cor, corn, gl, kpi, n, btn, end, icone=None):
+    ic = icone or f'<i class="orb" style="--g:{gl}"></i>'
+    return f'''<div class="ap"><div class="ap-s"><div class="ap-t"><b class="wm">{nome}</b>{ic}</div>
       <span class="pill" style="color:{cor};background:{cor}1F">{kpi}</span><strong>{n}</strong><span class="btn-a" style="background:{cor};color:{corn}">{btn}</span><div class="ap-e">{end}</div></div></div>'''
 normativo("03", "3.09", "Apps próprios", "Muda o nome e uma cor. O resto é herdado.",
   '''<p>O app de nível 2 troca só a <b>vaga da sub-marca</b>: quatro variáveis de cor (--sub-*), definidas para Dia e Noite. Fonte, escala, grade, raios, neutros, componentes e movimento vêm da marca-mãe.</p>
-  <p>A cor do app passa em <b>4,5 : 1</b> nos dois temas e fica a <b>30° ou mais</b> do azul oficial e do lima. O @ não entra no nome nem no ícone; o endosso "por @gustavoelian" é obrigatório na entrada, no rodapé, no título e nos e-mails.</p>''',
+  <p>A cor do app passa em <b>4,5 : 1</b> nos dois temas e fica a <b>30° ou mais</b> do azul oficial e do lima. O @ não entra no nome nem no ícone (exceção aprovada: <b>artig.ia</b>, que usa o próprio @ da assinatura, sem redesenho); o endosso "por @gustavoelian" é obrigatório na entrada, no rodapé, no título e nos e-mails.</p>''',
   '<div class="aps">' +
   appcard("Studio", "#2F5FD0", "#FFFFFF", "#9DB8FF", "3 propostas abertas", "R$ 12.480", "Novo orçamento", "Studio · Gustavo Elian") +
-  appcard('artig<span style="color:#A8461F">.</span>ia', "#A8461F", "#FFFFFF", "#F0A07E", "2 rascunhos", "148", "Novo artigo", "por " + LOGO("", "height:14px;vertical-align:-2px")) +
+  appcard(ai_svg("artigia-logotipo.svg", "height:40px;width:auto;aspect-ratio:4940/1498;color:var(--ink);--acento:#A8461F"), "#A8461F", "#FFFFFF", "#F0A07E", "2 rascunhos", "148", "Novo artigo", "por " + LOGO("", "height:14px;vertical-align:-2px"), ai_svg("artigia-icone.svg", "width:56px;height:56px")) +
   '</div><p class="cap">Nível 1 usa a cor oficial · nível 2 usa a vaga (terracota sugerida para o artig.ia, 5,9 : 1)</p>',
-  spec("Vaga", "--sub-accent · --sub-accent-ink · --sub-on-accent · --sub-glow") + spec("Ícone", "orbe de brilhos sobre a Noite, sem texto"))
+  spec("Vaga", "--sub-accent · --sub-accent-ink · --sub-on-accent · --sub-glow") + spec("Ícone", "orbe de brilhos sobre a Noite · artig.ia: símbolo I@"))
 
 normativo("03", "3.10", "Kit e verificação", "Começa certo e não sai do trilho.",
   '''<p>Todo app novo copia o <b>kit</b> (/marca/kit/): entrada com endosso, topo, indicadores, lista e rodapé já ligados aos tokens. O app edita só <b>sub-marca.css</b>.</p>

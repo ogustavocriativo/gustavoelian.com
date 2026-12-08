@@ -1,0 +1,122 @@
+{
+  "marca": "artig.ia",
+  "versao": "1.0",
+  "data": "dezembro de 2026",
+  "posicionamento": "Sistema de desenvolvimento de artigos acadêmicos de Gustavo Elian: ideias, sessões de busca de literatura e rascunhos em português, nas normas ABNT ou da revista, que aprendem a cada artigo.",
+  "promessa": "Do fichamento ao rascunho, sem inventar fonte.",
+  "arquitetura": {
+    "nivel": 2,
+    "tipo": "app com marca própria, endossado",
+    "titulo": "artig.ia · por Gustavo Elian",
+    "endosso": "por @gustavoelian",
+    "excecao_arroba": "Único app autorizado a usar o @: o 'a' de IA é o @ da assinatura @gustavoelian, sem redesenho."
+  },
+  "logotipo": {
+    "arquivo": "artigia-logotipo.svg",
+    "origem": "assets/original/VETOR-FINAL.svg (vetor final aprovado)",
+    "leitura": "artig.ia",
+    "desenho": "artig.I@",
+    "camadas": {
+      "letras": "neutras (Tinta ou Osso)",
+      "acento": "ponto e @ (Terracota no Dia, Terracota clara no Noite)"
+    },
+    "proporcao": "4940 : 1498 (3,3 : 1)",
+    "X": "altura de x (881 de 1498 unidades)",
+    "reserva": "1 X",
+    "minimo": {
+      "digital": "80 px de largura",
+      "impresso": "20 mm de largura"
+    }
+  },
+  "icone": {
+    "arquivo": "artigia-icone.svg",
+    "forma": "quadrado de cantos 22,7%",
+    "fundo": "Noite",
+    "simbolo": "I em Osso, @ em Terracota clara, 56% da largura",
+    "minimo": "16 px"
+  },
+  "cores": {
+    "especificacao": "Somente RGB (tela e código) e Pantone (impressão, Formula Guide coated). Sem HEX e sem CMYK.",
+    "pantone_nota": "Referências Pantone aproximadas por conversão; validar no Formula Guide (coated) antes de imprimir.",
+    "proprias": [
+      {
+        "nome": "Terracota",
+        "rgb": [
+          168,
+          70,
+          31
+        ],
+        "pantone": "1675 C",
+        "token": "--sub-accent-ink (Dia) · --sub-accent (Dia)",
+        "papel": "ação, link e acento do logotipo (ponto e @) no Dia (10%)"
+      },
+      {
+        "nome": "Terracota clara",
+        "rgb": [
+          240,
+          160,
+          126
+        ],
+        "pantone": "1555 C",
+        "token": "--sub-accent-ink (Noite) · --sub-glow (Dia)",
+        "papel": "ação e acento do logotipo no Noite; brilho no Dia"
+      }
+    ],
+    "herdadas": [
+      "Branco",
+      "Cinza cartão",
+      "Tinta",
+      "Grafite",
+      "Noite",
+      "Grafite Noite",
+      "Osso"
+    ],
+    "contraste": {
+      "Terracota sobre Branco": 5.9,
+      "Terracota sobre Cinza cartão": 5.37,
+      "Branco sobre Terracota": 5.9,
+      "Terracota clara sobre Noite": 9.46,
+      "Terracota clara sobre Grafite Noite": 8.79,
+      "Noite sobre Terracota clara": 9.46,
+      "Terracota sobre Noite": 3.36,
+      "Terracota clara sobre Branco": 2.09
+    }
+  },
+  "tipografia": {
+    "familia": "LT Wave",
+    "pesos": [
+      "300",
+      "400",
+      "500",
+      "700"
+    ],
+    "regra": "Família única, herdada da marca-mãe. O logotipo usa o peso 500."
+  },
+  "vocabulario": {
+    "dizemos": [
+      "rascunho",
+      "sessão de busca",
+      "biblioteca",
+      "fichamento",
+      "corpus",
+      "fontes primárias",
+      "revista-alvo",
+      "parecer",
+      "conferência",
+      "ABNT"
+    ],
+    "nao_dizemos": [
+      "pronto para submeter",
+      "artigo em minutos",
+      "gerado automaticamente",
+      "a IA escreveu",
+      "perfeito",
+      "revolucionário"
+    ]
+  },
+  "simbolo": {
+    "arquivo": "artigia-simbolo.svg",
+    "desenho": "I@, recortado do vetor final",
+    "minimo": "16 px"
+  }
+}

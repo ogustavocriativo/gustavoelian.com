@@ -1,0 +1,10 @@
+nome;rgb;pantone;token;papel
+Terracota;168 70 31;1675 C;--sub-accent-ink (Dia) · --sub-accent (Dia);ação, link e acento do logotipo (ponto e @) no Dia (10%)
+Terracota clara;240 160 126;1555 C;--sub-accent-ink (Noite) · --sub-glow (Dia);"ação e acento do logotipo no Noite; brilho no Dia"
+Branco;255 255 255;— (papel);--bg (Dia);herdada da marca-mãe · fundo do escritório (60% no Dia)
+Cinza cartão;244 244 245;Cool Gray 1 C;--card;herdada da marca-mãe · cartões no Dia
+Tinta;14 14 16;Neutral Black C;--ink;herdada da marca-mãe · texto e botão primário no Dia (30%)
+Grafite;85 87 94;Cool Gray 10 C;--ink-2;herdada da marca-mãe · texto de apoio no Dia
+Noite;10 10 11;Black 6 C;--bg (Noite);herdada da marca-mãe · fundo da vitrine (60% no Noite)
+Grafite Noite;20 20 22;Black 7 C;--card (Noite);herdada da marca-mãe · cartões no Noite
+Osso;241 241 236;9224 C;--ink (Noite);herdada da marca-mãe · texto no Noite

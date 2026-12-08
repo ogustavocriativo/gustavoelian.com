@@ -4,7 +4,7 @@ Gera `public/marca/MANUAL_gustavoelian_<data>.pdf` (40 páginas, 1920 × 1080).
 
 | Arquivo | Papel |
 |---|---|
-| `marca.json` | Fonte única da verdade: cores (HEX, RGB, CMYK, Pantone, token), tipografia, grade, temas, voz, arquitetura. |
+| `marca.json` | Fonte única da verdade: cores (RGB, Pantone, token), tipografia, grade, temas, voz, arquitetura. |
 | `build.py` | Lê `marca.json` e escreve `brandbook.html` (gerado, fora do git). |
 | `brandbook.css` | Grade do manual: margem 112, texto 112–848, demonstração 1024–1808. |
 | `assets/` | Assinatura e símbolo vetorizados (`vetorizar.py`, a partir de `public/img/logo_gustavo.png`). |
