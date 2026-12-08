@@ -32,6 +32,7 @@ code,pre{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.
 .hero .lead{margin-top:24px;max-width:38em;font-size:var(--t-lg);font-weight:300;line-height:1.45;color:var(--ink-2)}
 .hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
 .tag{display:inline-flex;align-items:center;min-height:32px;padding:4px 14px;border-radius:var(--r-pill);background:var(--card);font-size:var(--t-xs);color:var(--ink-2)}
+a.tag{color:var(--accent-ink);font-weight:500;text-decoration:none}a.tag:hover{text-decoration:underline}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:var(--t-xs);font-weight:500;letter-spacing:var(--track-eyebrow);text-transform:uppercase;color:var(--ink-2)}
 .eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
 

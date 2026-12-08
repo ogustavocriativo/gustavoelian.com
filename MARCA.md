@@ -6,7 +6,7 @@ Fonte única dos valores: `public/marca/tokens.css`, publicado em `https://gusta
 ## Regras que não mudam
 
 1. **Tokens, não valores.** Importe `tokens.css` antes do CSS do projeto e use os nomes semânticos (`--bg`, `--card`, `--ink`, `--ink-2`, `--ink-3`, `--accent-ink`, `--r-lg`, `--s-5`, `--ease`...). Nada de hexadecimal solto em componente.
-2. **60 · 30 · 10.** Dia: branco, cinza/grafite e azul `#2F5FD0` só na ação. Noite (`<html class="dark">`): preto, grafite e lima `#C5DD63`.
+2. **60 · 30 · 10.** Dia: branco, cinza/grafite e azul `#2F5FD0` só na ação. Noite (`<html class="dark">`): preto, grafite e lima `#C5DD63`. **O site abre em Noite (vitrine); Studio, propostas e PDFs abrem em Dia (escritório).**
 3. **`#6699FF` (`--accent`) nunca em texto** (2,8:1). Texto azul é `--accent-ink` (5,7:1).
 4. **Tipografia:** só LT Wave, escala Perfect Fourth com base de 17 px; títulos em peso 300 com `letter-spacing:-.035em`; `text-wrap:balance` em títulos, parágrafos e botões. Alisiya Display só em palavras sem acento.
 5. **Grade de 8 pt**, conteúdo até 1280 px, margem de 16 px no celular, alvos de toque de 44 px.

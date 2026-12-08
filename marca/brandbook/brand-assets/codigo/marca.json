@@ -1,0 +1,517 @@
+{
+  "marca": {
+    "nome": "@gustavoelian",
+    "assinatura": "@gustavoelian ▸ brand book",
+    "versao": "v1.0 · dezembro de 2026",
+    "setor": "design, web e pesquisa (estúdio autoral)",
+    "publico": "empreendedores, clínicas, escritórios, eventos e instituições que precisam de marca, site ou sistema; comunidade acadêmica",
+    "promessa": "cada decisão de cor, fonte e layout tem um porquê que você pode defender",
+    "resposta_emocional": [
+      "confiança",
+      "clareza",
+      "proximidade"
+    ],
+    "conceito_logo": "@ = endereço digital e presença; 'gustavo' em traço geométrico = técnica; 'eLiAN' desenhado à mão = autoria e pesquisa"
+  },
+  "logo": {
+    "arquivos": {
+      "svg": "assets/gustavoelian-assinatura.svg",
+      "simbolo_svg": "assets/gustavoelian-simbolo.svg",
+      "png": "public/img/logo_gustavo.png"
+    },
+    "proporcao": "902:166",
+    "area_reserva": {
+      "unidade": "X",
+      "definicao": "altura do @ (≈ altura total da assinatura)",
+      "fator": 0.5
+    },
+    "reducao_minima": {
+      "assinatura": {
+        "impressao_mm": 25,
+        "digital_px": 96
+      },
+      "simbolo": {
+        "impressao_mm": 5,
+        "digital_px": 16
+      }
+    },
+    "versoes": [
+      "positiva (tinta #0E0E10)",
+      "negativa (osso #F1F1EC sobre Noite)",
+      "mono-preto (#000000)",
+      "mono-branco (#FFFFFF)"
+    ],
+    "usos_incorretos": [
+      "distorcer",
+      "rotacionar",
+      "recolorir com a cor de ação",
+      "contornar",
+      "sombrear ou aplicar brilho",
+      "fundo de baixo contraste",
+      "foto sem véu",
+      "reconstruir com outra fonte",
+      "separar o @ e recompor",
+      "alterar proporções internas"
+    ]
+  },
+  "cores": {
+    "temas": {
+      "Noite": "vitrine pública: site, capas de link, redes, palco (padrão do gustavoelian.com)",
+      "Dia": "escritório: Studio, propostas, contratos, PDFs, e-mails"
+    },
+    "primaria": [
+      {
+        "nome": "Tinta",
+        "hex": "#0E0E10",
+        "rgb": [
+          14,
+          14,
+          16
+        ],
+        "cmyk": [
+          0,
+          0,
+          0,
+          100
+        ],
+        "pantone": "Neutral Black C",
+        "papel": "texto e botão primário no Dia (30%)",
+        "token": "--ink",
+        "tints": [
+          80,
+          60,
+          40,
+          20
+        ]
+      },
+      {
+        "nome": "Noite",
+        "hex": "#0A0A0B",
+        "rgb": [
+          10,
+          10,
+          11
+        ],
+        "cmyk": [
+          60,
+          40,
+          40,
+          100
+        ],
+        "pantone": "Black 6 C",
+        "papel": "fundo da vitrine (60% no Noite)",
+        "token": "--bg (Noite)",
+        "tints": []
+      },
+      {
+        "nome": "Branco",
+        "hex": "#FFFFFF",
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "cmyk": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "pantone": "— (papel)",
+        "papel": "fundo do escritório (60% no Dia)",
+        "token": "--bg (Dia)",
+        "tints": []
+      }
+    ],
+    "secundaria": [
+      {
+        "nome": "Lima",
+        "hex": "#C5DD63",
+        "rgb": [
+          197,
+          221,
+          99
+        ],
+        "cmyk": [
+          11,
+          0,
+          55,
+          13
+        ],
+        "pantone": "374 C",
+        "papel": "ação e foco no Noite (10%)",
+        "token": "--accent (Noite)",
+        "tints": [
+          80,
+          60,
+          40,
+          20
+        ]
+      },
+      {
+        "nome": "Azul ação",
+        "hex": "#2F5FD0",
+        "rgb": [
+          47,
+          95,
+          208
+        ],
+        "cmyk": [
+          77,
+          54,
+          0,
+          18
+        ],
+        "pantone": "2726 C",
+        "papel": "ação, link e dado no Dia (10%)",
+        "token": "--accent-ink (Dia)",
+        "tints": [
+          80,
+          60,
+          40,
+          20
+        ]
+      },
+      {
+        "nome": "Azul luz",
+        "hex": "#6699FF",
+        "rgb": [
+          102,
+          153,
+          255
+        ],
+        "cmyk": [
+          60,
+          40,
+          0,
+          0
+        ],
+        "pantone": "2718 C",
+        "papel": "só decorativo: ponto, brilho",
+        "token": "--accent (Dia)",
+        "tints": []
+      }
+    ],
+    "neutros": [
+      {
+        "nome": "Cinza cartão",
+        "hex": "#F4F4F5",
+        "rgb": [
+          244,
+          244,
+          245
+        ],
+        "cmyk": [
+          0,
+          0,
+          0,
+          4
+        ],
+        "pantone": "Cool Gray 1 C",
+        "papel": "cartões no Dia",
+        "token": "--card",
+        "tints": []
+      },
+      {
+        "nome": "Grafite",
+        "hex": "#55575E",
+        "rgb": [
+          85,
+          87,
+          94
+        ],
+        "cmyk": [
+          10,
+          7,
+          0,
+          63
+        ],
+        "pantone": "Cool Gray 10 C",
+        "papel": "texto de apoio no Dia",
+        "token": "--ink-2",
+        "tints": []
+      },
+      {
+        "nome": "Grafite Noite",
+        "hex": "#141416",
+        "rgb": [
+          20,
+          20,
+          22
+        ],
+        "cmyk": [
+          70,
+          60,
+          55,
+          75
+        ],
+        "pantone": "Black 7 C",
+        "papel": "cartões no Noite",
+        "token": "--card (Noite)",
+        "tints": []
+      },
+      {
+        "nome": "Osso",
+        "hex": "#F1F1EC",
+        "rgb": [
+          241,
+          241,
+          236
+        ],
+        "cmyk": [
+          0,
+          0,
+          2,
+          5
+        ],
+        "pantone": "9224 C",
+        "papel": "texto no Noite",
+        "token": "--ink (Noite)",
+        "tints": []
+      },
+      {
+        "nome": "Oliva",
+        "hex": "#56631C",
+        "rgb": [
+          86,
+          99,
+          28
+        ],
+        "cmyk": [
+          13,
+          0,
+          72,
+          61
+        ],
+        "pantone": "5763 C",
+        "papel": "brilho de fundo no Noite",
+        "token": "--glow-2 (Noite)",
+        "tints": []
+      },
+      {
+        "nome": "Gelo",
+        "hex": "#E6F0FC",
+        "rgb": [
+          230,
+          240,
+          252
+        ],
+        "cmyk": [
+          9,
+          5,
+          0,
+          1
+        ],
+        "pantone": "656 C",
+        "papel": "faixa de destaque no Dia",
+        "token": "--surface-ice",
+        "tints": []
+      }
+    ],
+    "pantone_nota": "Referências Pantone aproximadas por conversão; validar no Formula Guide (coated) antes de qualquer impressão especial.",
+    "cmyk_nota": "CMYK de referência; pretos ajustados para impressão (texto em 0·0·0·100, áreas grandes em preto rico 60·40·40·100). A gráfica ajusta ao perfil (ex.: Coated FOGRA39).",
+    "regra_proporcao": "60/30/10",
+    "contraste_minimo": {
+      "corpo": 4.5,
+      "display": 3.0
+    }
+  },
+  "tipografia": {
+    "principal": {
+      "familia": "LT Wave",
+      "pesos": [
+        "Light 300",
+        "Regular 400",
+        "Medium 500",
+        "Bold 700"
+      ],
+      "fallback": "Avenir Next, Segoe UI, system-ui"
+    },
+    "manuscrita": {
+      "familia": "Alisiya Display",
+      "uso": "assinatura e notas curtas; sem acentos"
+    },
+    "auxiliar": {
+      "familia": "Arial / Helvetica",
+      "uso": "e-mail, Office, Google Docs, sistemas sem fonte web"
+    },
+    "escala": {
+      "razao": 1.333,
+      "base_px": 17,
+      "niveis_px": {
+        "display": 104,
+        "h2": 56,
+        "h3": 28,
+        "lead": 22,
+        "corpo": 17,
+        "botao": 15,
+        "legenda": 13
+      }
+    },
+    "ritmo": {
+      "entrelinha_corpo": 1.55,
+      "medida_max_caracteres": 60,
+      "tracking_display": "-0.035em",
+      "tracking_rotulo": "+0.12em"
+    }
+  },
+  "grafismos": {
+    "principal": {
+      "nome": "brilho",
+      "descricao": "manchas desfocadas (lima/oliva no Noite, azul/rosa/menta no Dia) atrás do conteúdo",
+      "opacidade_max": 0.4
+    },
+    "apoio": [
+      "pílula (botões, filtros, selos)",
+      "ponto do rótulo (6 px)",
+      "cartão de região comum (raio 24–36 px)",
+      "seta circular (48 px)"
+    ],
+    "usos_incorretos": [
+      "brilho atrás de texto pequeno",
+      "mais de dois brilhos por peça",
+      "brilho saturado acima de 40%",
+      "pílula com canto reto"
+    ]
+  },
+  "fotografia": {
+    "principios": {
+      "luz": "natural e de ambiente; noite com luz de rua; dia com janela",
+      "angulo": "altura dos olhos, três quartos, sem pose de estúdio",
+      "emocao": "presença tranquila e trabalho acontecendo"
+    },
+    "temas": [
+      "retrato",
+      "palco e sala de aula",
+      "bastidores de trabalho",
+      "eventos e comunidade",
+      "território (cidade, casarios)"
+    ],
+    "recursos": [
+      "preto e branco com brilho lima (Noite)",
+      "cor natural sem filtro (Dia)"
+    ],
+    "proibido": [
+      "banco de imagem",
+      "pose corporativa de braços cruzados com fundo branco infinito",
+      "HDR e filtros de app",
+      "foto de pessoa sem autorização",
+      "texto sobre foto sem véu"
+    ]
+  },
+  "verbal": {
+    "pilares": [
+      "claro",
+      "pesquisador",
+      "próximo",
+      "preciso",
+      "autoral"
+    ],
+    "keywords": [
+      "marca",
+      "site",
+      "sistema",
+      "pesquisa",
+      "proposta",
+      "processo",
+      "resultado"
+    ],
+    "nao_dizemos": [
+      "inovador/disruptivo/alavancar",
+      "promessa de resultado sem número",
+      "jargão sem tradução (UX, KPI) para cliente",
+      "travessão como pausa dramática",
+      "'clique aqui'"
+    ]
+  },
+  "arquitetura": {
+    "niveis": {
+      "0": "marca-mãe",
+      "1": "ferramentas (Studio, Prévias, Pagar)",
+      "2": "apps com marca própria endossada (artig.ia)",
+      "3": "marcas-irmãs (ol@b criativo)"
+    },
+    "vaga_sub_marca": [
+      "--sub-accent",
+      "--sub-accent-ink",
+      "--sub-on-accent",
+      "--sub-glow"
+    ]
+  },
+  "aplicacoes": [
+    {
+      "id": "site",
+      "nome": "Website",
+      "formato_px": [
+        1440,
+        900
+      ],
+      "uso": "vitrine pública, tema Noite"
+    },
+    {
+      "id": "studio",
+      "nome": "Studio e apps",
+      "formato_px": [
+        390,
+        844
+      ],
+      "uso": "sistemas, tema Dia"
+    },
+    {
+      "id": "og",
+      "nome": "Capa de link",
+      "formato_px": [
+        1200,
+        630
+      ]
+    },
+    {
+      "id": "email",
+      "nome": "Assinatura de e-mail",
+      "formato_px": [
+        600,
+        160
+      ]
+    },
+    {
+      "id": "social",
+      "nome": "Post de feed e story",
+      "formato_px": [
+        1080,
+        1350
+      ]
+    },
+    {
+      "id": "slide",
+      "nome": "Template de apresentação",
+      "formato_px": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "id": "cartao",
+      "nome": "Cartão de visita",
+      "formato_mm": [
+        90,
+        50
+      ],
+      "suporte": "couché fosco 300 g/m²",
+      "impressao": "4×4 CMYK",
+      "acabamento": "laminação fosca + refile",
+      "uso": "reuniões e eventos"
+    },
+    {
+      "id": "cracha",
+      "nome": "Crachá de palestrante",
+      "formato_mm": [
+        100,
+        140
+      ],
+      "suporte": "PVC 0,76 mm ou couché 300 g/m²",
+      "impressao": "4×0 CMYK",
+      "acabamento": "furo oblongo + cordão preto",
+      "uso": "palestras, bancas e eventos"
+    }
+  ]
+}

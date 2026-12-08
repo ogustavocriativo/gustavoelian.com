@@ -9,7 +9,8 @@
      1. primitivos  (--ge-*)    valores brutos; não use direto no componente
      2. semânticos  (--bg, --ink, --accent-ink...)  o que o código usa
      3. sub-marca   (--sub-*)   o único espaço que um app próprio pode trocar
-   Temas: claro "Dia" (padrão) e escuro "Noite" (<html class="dark">).
+   Temas: claro "Dia" (:root · padrão do Studio e documentos) e escuro "Noite"
+   (<html class="dark"> · padrão do site gustavoelian.com).
    Manual completo: https://gustavoelian.com/marca/
    ===================================================================== */
 
