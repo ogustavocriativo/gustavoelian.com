@@ -2,6 +2,9 @@
   "name": "gustavoelian",
   "private": true,
   "type": "module",
+  "scripts": {
+    "marca:check": "node scripts/marca-check.mjs"
+  },
   "dependencies": {
     "@netlify/blobs": "^8.1.0",
     "@netlify/functions": "^3.0.0",

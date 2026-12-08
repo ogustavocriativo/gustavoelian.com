@@ -441,6 +441,15 @@ a{ color:var(--sub-accent-ink) }
           <div class="rule no"><b>Segunda cor de marca</b>Um app tem uma cor. Gráficos podem usar paleta de dados, mas nunca como identidade.</div>
         </div>
 
+        <h3>Kit inicial e verificação</h3>
+        <p>Todo app novo começa do <a href="/marca/kit/">kit</a>: tela de entrada com endosso, casca com topo, indicadores, lista e rodapé, já ligada aos tokens. O app edita só <code>sub-marca.css</code> e, antes de publicar, passa no verificador, que reprova contraste baixo, matiz perto do azul ou do lima, cor de texto <code>#6699FF</code>, título fora do padrão e falta de endosso.</p>
+<pre><code><span class="c"># copie public/marca/kit/ para o novo app e troque as 4 cores de sub-marca.css</span>
+npm run marca:check -- caminho/do/app
+
+<span class="c"># ✓ Dia · --sub-accent-ink #A8461F sobre --bg #FFFFFF = 5.90:1</span>
+<span class="c"># ✓ Noite · matiz 18° a 156° do azul oficial</span>
+<span class="c"># APROVADO · 0 erro(s), 0 aviso(s)</span></code></pre>
+
         <h3>Onde o endosso aparece</h3>
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>Lugar</th><th>Forma</th></tr></thead>
@@ -472,7 +481,7 @@ a{ color:var(--sub-accent-ink) }
           <li><input type="checkbox" id="c7"><label for="c7">Animações só com transform e opacity, e paradas com movimento reduzido.</label></li>
           <li><input type="checkbox" id="c8"><label for="c8">Linhas equilibradas nos títulos, parágrafos e botões.</label></li>
           <li><input type="checkbox" id="c9"><label for="c9">Botões dizem a ação; texto em primeira pessoa, sem jargão.</label></li>
-          <li><input type="checkbox" id="c10"><label for="c10">App próprio: só as variáveis <code>--sub-*</code> trocadas, sem @ no nome ou no ícone, endosso nos lugares da tabela.</label></li>
+          <li><input type="checkbox" id="c10"><label for="c10">App próprio: só as variáveis <code>--sub-*</code> trocadas, sem @ no nome ou no ícone, endosso nos lugares da tabela e <code>npm run marca:check</code> aprovado.</label></li>
         </ul>
       </section>
     </div>

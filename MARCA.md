@@ -29,3 +29,8 @@ Um app de nível 2 troca **apenas** `--sub-accent`, `--sub-accent-ink`, `--sub-o
 - ficar a 30° ou mais de matiz do azul oficial (222°) e do lima (72°).
 
 Fonte, escala, grade, raios, neutros, componentes e movimento são herdados. Sem @ no nome nem no ícone. O ícone do app é o orbe de brilhos sobre `#0A0A0B`. O endosso "por @gustavoelian" é obrigatório na entrada/login, no rodapé/Sobre, no título (`Nome · por Gustavo Elian`), em e-mails, PDFs e capas de link.
+
+## Kit e verificação
+
+- **Kit:** `public/marca/kit/` (publicado em `/marca/kit/`). Copie a pasta para o app novo e edite só `sub-marca.css`. `app.css` não tem cor solta.
+- **Verificação:** `npm run marca:check -- <pasta ou arquivos do app>`. Reprova (código de saída 1): contraste abaixo de 4,5:1 em qualquer tema, matiz a menos de 30° do azul ou do lima, vaga sem versão Noite, `#6699FF` em texto, HTML sem `tokens.css`, título fora do padrão e falta de endosso. Avisa: hexadecimal solto, `lang` ausente e `outline` removido.

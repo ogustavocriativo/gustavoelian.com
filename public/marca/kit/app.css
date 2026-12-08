@@ -1,0 +1,71 @@
+/* Kit de app próprio · casca pronta na ID @gustavoelian.
+   Ordem de carga: tokens.css (marca) → sub-marca.css (vaga) → app.css (este).
+   Este arquivo NÃO tem cor solta: tudo vem dos tokens ou da vaga --sub-*. */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html,body{margin:0;overflow-x:clip}
+body{min-height:100dvh;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:var(--t-md);line-height:var(--lh-body);-webkit-font-smoothing:antialiased;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+h1,h2,h3,p{margin:0;text-wrap:balance}
+h1,h2{font-weight:300;letter-spacing:var(--track-display);line-height:var(--lh-tight)}
+a{color:var(--sub-accent-ink)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--sub-accent-ink);outline-offset:3px;border-radius:var(--r-sm)}
+.wrap{max-width:960px;margin-inline:auto;padding-inline:var(--pad)}
+[hidden]{display:none!important}
+
+/* logotipo do app: LT Wave + um gesto na cor da vaga */
+.wm{font-weight:500;font-size:1.5rem;letter-spacing:-.03em;color:var(--ink);text-decoration:none}
+.wm i{font-style:normal;color:var(--sub-accent-ink)}
+/* ícone: orbe de brilhos sobre a Noite (sem texto, sem @) */
+.orb{flex:none;width:44px;height:44px;border-radius:12px;background:var(--ge-night-950);position:relative;overflow:hidden}
+.orb::before,.orb::after{content:"";position:absolute;border-radius:50%;filter:blur(7px)}
+.orb::before{width:26px;height:26px;left:6px;top:4px;background:var(--sub-glow)}
+.orb::after{width:18px;height:18px;right:4px;bottom:4px;background:var(--glow-2);opacity:.8}
+/* endosso: "por" + assinatura, no máximo metade da altura do logotipo do app */
+.endorse{display:inline-flex;align-items:center;gap:8px;font-size:var(--t-xs);color:var(--ink-3);text-decoration:none}
+.endorse .logo{display:block;width:84px;aspect-ratio:902/166;background:currentColor;
+  -webkit-mask:url(https://gustavoelian.com/img/logo_gustavo.png) center/contain no-repeat;mask:url(https://gustavoelian.com/img/logo_gustavo.png) center/contain no-repeat}
+
+/* botões: preto = principal da tela; vaga = ação do app; cinza = secundário */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 26px;border:0;border-radius:var(--r-pill);background:var(--card-2);color:var(--ink);font-weight:500;font-size:var(--t-sm);text-decoration:none;cursor:pointer;transition:transform var(--dur-1) var(--ease)}
+.btn.dark{background:var(--ink);color:var(--on-ink)}
+.btn.action{background:var(--sub-accent-ink);color:var(--sub-on-accent)}
+.btn.wide{width:100%}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.98)}
+
+/* entrada / login */
+.entry{min-height:100dvh;display:grid;place-items:center;padding:var(--s-6) var(--pad)}
+.entry .box{width:min(400px,100%);display:flex;flex-direction:column;gap:var(--s-5)}
+.entry .brand{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s-2)}
+.entry .brand .wm{font-size:2.5rem}
+.entry p{color:var(--ink-2);font-size:var(--t-lg);font-weight:300;line-height:1.4}
+.field{display:flex;flex-direction:column;gap:6px;font-size:var(--t-sm)}
+.field input{min-height:52px;padding:12px 16px;border:0;border-radius:var(--r-sm);background:var(--card);color:var(--ink);font:inherit}
+.field input:focus{outline:2px solid var(--sub-accent-ink);outline-offset:0}
+
+/* casca do app */
+.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);height:68px}
+.top .r{display:flex;align-items:center;gap:var(--s-2)}
+.theme{min-height:var(--touch);padding:0 16px;border:0;border-radius:var(--r-pill);background:var(--card);font-size:var(--t-sm);cursor:pointer}
+main{padding-block:var(--s-7) var(--s-9)}
+.head{display:flex;flex-direction:column;gap:var(--s-3);margin-bottom:var(--s-6)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:var(--t-xs);font-weight:500;letter-spacing:var(--track-eyebrow);text-transform:uppercase;color:var(--ink-2)}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--sub-accent)}
+.head h1{font-size:var(--t-2xl)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);margin-bottom:var(--s-5)}
+@media (max-width:640px){.kpi{padding:var(--s-4);border-radius:var(--r-md)}.kpi b{font-size:1.75rem}.kpi small{letter-spacing:.06em}}
+.kpi{background:var(--card);border-radius:var(--r-lg);padding:var(--s-5)}
+.kpi small{display:block;font-size:var(--t-xs);font-weight:500;letter-spacing:var(--track-eyebrow);text-transform:uppercase;color:var(--ink-3);margin-bottom:var(--s-2)}
+.kpi b{font-size:2.5rem;font-weight:300;letter-spacing:-.04em;line-height:1}
+.list{list-style:none;margin:0;padding:var(--s-2);border-radius:var(--r-lg);background:var(--card);display:flex;flex-direction:column;gap:4px}
+.list li{display:flex;justify-content:space-between;align-items:center;gap:var(--s-4);min-height:64px;padding:var(--s-3) var(--s-4);border-radius:var(--r-md);background:var(--bg)}
+.list small{display:block;color:var(--ink-3);font-size:var(--t-xs)}
+.pill{flex:none;padding:4px 12px;border-radius:var(--r-pill);background:color-mix(in srgb,var(--sub-accent-ink) 12%,transparent);color:var(--sub-accent-ink);font-size:var(--t-xs);font-weight:500}
+.actions{display:flex;flex-wrap:wrap;gap:var(--s-3);margin-top:var(--s-5)}
+footer{padding-block:var(--s-6);border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:var(--s-4);flex-wrap:wrap;font-size:var(--t-xs);color:var(--ink-3)}
+
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Padrão do título de app nível 2: "Nome · por Gustavo Elian" -->
+<title>artig.ia · por Gustavo Elian</title>
+<meta name="robots" content="noindex">
+<!-- 1. marca (fixo) → 2. vaga da sub-marca (o app edita) → 3. casca do app -->
+<link rel="stylesheet" href="https://gustavoelian.com/marca/tokens.css">
+<link rel="stylesheet" href="sub-marca.css">
+<link rel="stylesheet" href="app.css">
+<script>try{if(localStorage.getItem('kit-tema')==='dark')document.documentElement.classList.add('dark')}catch(_){}</script>
+</head>
+<body>
+
+<!-- ENTRADA: logotipo do app é o protagonista; o endosso assina embaixo -->
+<section class="entry" id="entry">
+  <form class="box" id="login">
+    <div class="brand">
+      <span class="orb" aria-hidden="true"></span>
+      <span class="wm">artig<i>.</i>ia</span>
+      <a class="endorse" href="https://gustavoelian.com" target="_blank" rel="noopener">por <span class="logo" role="img" aria-label="@gustavoelian"></span></a>
+    </div>
+    <p>Ideias, buscas de literatura e rascunhos de artigos num só lugar.</p>
+    <label class="field">Senha<input type="password" autocomplete="current-password" required></label>
+    <button class="btn action wide" type="submit">Entrar</button>
+  </form>
+</section>
+
+<!-- APP -->
+<div id="app" hidden>
+  <header class="top">
+    <div class="wrap">
+      <a class="wm" href="#" aria-label="artig.ia, início">artig<i>.</i>ia</a>
+      <div class="r">
+        <button class="theme" id="theme" type="button" aria-pressed="false">Noite</button>
+        <span class="orb" aria-hidden="true"></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="head">
+      <span class="eyebrow">Painel</span>
+      <h1>Bom dia. Dois rascunhos esperam revisão.</h1>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><small>Referências</small><b>148</b></div>
+      <div class="kpi"><small>Rascunhos</small><b>2</b></div>
+      <div class="kpi"><small>Submetidos</small><b>5</b></div>
+    </div>
+    <ul class="list" aria-label="Rascunhos">
+      <li><span>Imagem e texto na Gazeta de Notícias<small>Revista de História · ABNT</small></span><span class="pill">Em revisão</span></li>
+      <li><span>Visualidade da imprensa, 1888–1890<small>Anais ALCAR</small></span><span class="pill">Em revisão</span></li>
+    </ul>
+    <div class="actions">
+      <button class="btn action" type="button">Novo artigo</button>
+      <button class="btn" type="button">Buscar literatura</button>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>artig.ia · v1</span>
+      <a class="endorse" href="https://gustavoelian.com" target="_blank" rel="noopener">por <span class="logo" role="img" aria-label="@gustavoelian"></span></a>
+    </div>
+  </footer>
+</div>
+
+<script>
+  // Demonstração: entrar mostra a casca; o tema usa html.dark, como o site
+  document.getElementById('login').addEventListener('submit',e=>{e.preventDefault();document.getElementById('entry').hidden=true;document.getElementById('app').hidden=false});
+  const root=document.documentElement,tb=document.getElementById('theme');
+  const sync=()=>{const d=root.classList.contains('dark');tb.setAttribute('aria-pressed',d);tb.textContent=d?'Dia':'Noite'};
+  tb.addEventListener('click',()=>{root.classList.toggle('dark');sync();try{localStorage.setItem('kit-tema',root.classList.contains('dark')?'dark':'light')}catch(_){}});
+  sync();
+</script>
+</body>
+</html>

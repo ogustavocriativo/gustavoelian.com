@@ -10,6 +10,16 @@
 /app/*
   Cache-Control: no-cache
 
+# Marca: apps próprios em outros domínios carregam tokens, logotipo e símbolo daqui (máscara CSS exige CORS)
+/marca/*
+  Access-Control-Allow-Origin: *
+
+/img/logo_gustavo.png
+  Access-Control-Allow-Origin: *
+
+/favicon-192.png
+  Access-Control-Allow-Origin: *
+
 /fonts/*
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=2592000, immutable

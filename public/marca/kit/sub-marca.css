@@ -1,0 +1,20 @@
+/* =====================================================================
+   VAGA DA SUB-MARCA · o único arquivo que um app próprio (nível 2) edita.
+   Troque as 4 cores abaixo, nos dois temas, e rode a verificação:
+     node scripts/marca-check.mjs caminho/do/sub-marca.css
+   Regras (manual §11): 4,5:1 ou mais sobre --bg e --card nos dois temas;
+   matiz a 30° ou mais do azul oficial (222°) e do lima da Noite (72°).
+   Este exemplo é a terracota sugerida para o artig.ia.
+   ===================================================================== */
+:root{
+  --sub-accent:#A8461F;
+  --sub-accent-ink:#A8461F;
+  --sub-on-accent:#FFFFFF;
+  --sub-glow:#F0A07E;
+}
+html.dark{
+  --sub-accent:#F0A07E;
+  --sub-accent-ink:#F0A07E;
+  --sub-on-accent:#0A0A0B;
+  --sub-glow:#A8461F;
+}
