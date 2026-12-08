@@ -1,5 +1,5 @@
 /* Editor visual: camada própria sobre a página (grafite + lima, como o modo revisão). */
-.edc,.edc *,.edc-tools,.edc-tools *,.edc-add,.edc-add *{box-sizing:border-box;font-family:"LT Wave",system-ui,sans-serif}
+.edc,.edc *,.edc-tools,.edc-tools *,.edc-add,.edc-add *{box-sizing:border-box;font-family:"LT Wave",sans-serif}
 body{padding-top:56px}
 .edc-bar{position:fixed;top:0;left:0;right:0;z-index:2147483000;height:56px;display:flex;align-items:center;gap:8px;padding:0 max(12px,env(safe-area-inset-right,0px)) 0 max(12px,env(safe-area-inset-left,0px));background:#141416;color:#F1F1EC;box-shadow:0 1px 0 #2A2A2F;overflow-x:auto;scrollbar-width:none}
 .edc-bar::-webkit-scrollbar{display:none}
@@ -47,7 +47,7 @@ html.dark .edc-add button{color:#D3EA77}
 .edc-p{margin:0;font-size:13px;color:#A6A79F;line-height:1.5}
 .edc-f{display:flex;flex-direction:column;gap:6px;font-size:12px;color:#A6A79F}
 .edc-f.row{flex-direction:row;align-items:center;gap:10px}
-.edc-f input,.edc-f textarea{width:100%;font:14px/1.45 "LT Wave",system-ui;color:#F1F1EC;background:#1C1C1F;border:1px solid #2E2E33;border-radius:10px;padding:9px 11px}
+.edc-f input,.edc-f textarea{width:100%;font:14px/1.45 "LT Wave",sans-serif;color:#F1F1EC;background:#1C1C1F;border:1px solid #2E2E33;border-radius:10px;padding:9px 11px}
 .edc-f input[type=color]{width:40px;height:32px;padding:2px;flex:none}
 .edc-chk{display:flex;gap:8px;align-items:center;font-size:13px}
 .edc-grp{display:flex;flex-direction:column;gap:10px;padding:10px;border-radius:12px;background:#1A1A1D}

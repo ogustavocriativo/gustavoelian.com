@@ -7,14 +7,14 @@
    Este exemplo é a terracota sugerida para o artig.ia.
    ===================================================================== */
 :root{
-  --sub-accent:#A8461F;
-  --sub-accent-ink:#A8461F;
-  --sub-on-accent:#FFFFFF;
-  --sub-glow:#F0A07E;
+  --sub-accent:rgb(168 70 31);
+  --sub-accent-ink:rgb(168 70 31);
+  --sub-on-accent:rgb(255 255 255);
+  --sub-glow:rgb(240 160 126);
 }
 html.dark{
-  --sub-accent:#F0A07E;
-  --sub-accent-ink:#F0A07E;
-  --sub-on-accent:#0A0A0B;
-  --sub-glow:#A8461F;
+  --sub-accent:rgb(240 160 126);
+  --sub-accent-ink:rgb(240 160 126);
+  --sub-on-accent:rgb(10 10 11);
+  --sub-glow:rgb(168 70 31);
 }

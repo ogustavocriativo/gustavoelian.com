@@ -6,7 +6,7 @@
 :root{
   --bg:#FFFFFF;--surface:#E6F0FC;--surface2:#F3F7FD;--fg:#2E2F33;--fg2:#5A5D64;--line:#D5DCE6;--slate:#6B7F99;
   --accent:#6699FF;--accent-ink:#2F5FD0;--on-accent:#14161A;--ok:#1E7A4F;--ok-bg:#E3F4EA;--invert:#2E2F33;--invert-fg:#F2F4F8;
-  --font:"LT Wave","Avenir Next","Segoe UI",system-ui,sans-serif;--r:24px;
+  --font:"LT Wave",sans-serif;--r:24px;
 }
 @media (prefers-color-scheme:dark){:root{--bg:#1C1D21;--surface:#24272E;--surface2:#202227;--fg:#EEF1F6;--fg2:#AEB4BF;--line:#33363E;--slate:#8A9BB3;--accent:#7FA8FF;--accent-ink:#8FB3FF;--on-accent:#111216;--ok:#7ED3A3;--ok-bg:#1D3328;--invert:#E6F0FC;--invert-fg:#23252A;color-scheme:dark}}
 *{box-sizing:border-box}

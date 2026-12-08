@@ -19,20 +19,19 @@
 @font-face{font-family:"LT Wave";src:url(https://gustavoelian.com/fonts/LTWave-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"LT Wave";src:url(https://gustavoelian.com/fonts/LTWave-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:"LT Wave";src:url(https://gustavoelian.com/fonts/LTWave-Bold.otf) format("opentype");font-weight:700;font-display:swap}
-@font-face{font-family:"Alisiya Display";src:url(https://gustavoelian.com/fonts/AlisiyaDisplay.otf) format("opentype");font-display:swap}
 
 :root{
   /* ---------- 1. primitivos ---------- */
-  --ge-white:#FFFFFF;
-  --ge-gray-50:#F6F6F7;  --ge-gray-100:#F4F4F5; --ge-gray-200:#ECECEE; --ge-gray-300:#E6E6EA; --ge-gray-400:#D6D6DC;
-  --ge-gray-600:#6B6E76; --ge-gray-700:#55575E; --ge-gray-950:#0E0E10;
-  --ge-blue-300:#9DB8FF; --ge-blue-400:#6699FF; --ge-blue-600:#2F5FD0; --ge-ice:#E6F0FC;
-  --ge-night-950:#0A0A0B; --ge-night-900:#141416; --ge-night-850:#1C1C1F; --ge-night-800:#26262A;
-  --ge-bone:#F1F1EC; --ge-stone-400:#A6A79F; --ge-stone-500:#8A8B84;
-  --ge-lime-400:#C5DD63; --ge-lime-300:#D3EA77; --ge-olive-700:#56631C;
-  --ge-pink-300:#E7B3D8; --ge-mint-300:#A9E8D4;
-  --ge-green-700:#17794A; --ge-amber-800:#8A5A00; --ge-red-700:#B42335;
-  --ge-green-300:#6FD39B; --ge-amber-300:#E8B85A; --ge-red-300:#FF8A93;
+  --ge-white:rgb(255 255 255);
+  --ge-gray-50:rgb(246 246 247);  --ge-gray-100:rgb(244 244 245); --ge-gray-200:rgb(236 236 238); --ge-gray-300:rgb(230 230 234); --ge-gray-400:rgb(214 214 220);
+  --ge-gray-600:rgb(107 110 118); --ge-gray-700:rgb(85 87 94); --ge-gray-950:rgb(14 14 16);
+  --ge-blue-300:rgb(157 184 255); --ge-blue-400:rgb(102 153 255); --ge-blue-600:rgb(47 95 208); --ge-ice:rgb(230 240 252);
+  --ge-night-950:rgb(10 10 11); --ge-night-900:rgb(20 20 22); --ge-night-850:rgb(28 28 31); --ge-night-800:rgb(38 38 42);
+  --ge-bone:rgb(241 241 236); --ge-stone-400:rgb(166 167 159); --ge-stone-500:rgb(138 139 132);
+  --ge-lime-400:rgb(197 221 99); --ge-lime-300:rgb(211 234 119); --ge-olive-700:rgb(86 99 28);
+  --ge-pink-300:rgb(231 179 216); --ge-mint-300:rgb(169 232 212);
+  --ge-green-700:rgb(23 121 74); --ge-amber-800:rgb(138 90 0); --ge-red-700:rgb(180 35 53);
+  --ge-green-300:rgb(111 211 155); --ge-amber-300:rgb(232 184 90); --ge-red-300:rgb(255 138 147);
 
   /* ---------- 2. semânticos · Dia (60 branco · 30 cinza/grafite · 10 azul) ---------- */
   --bg:var(--ge-white);          /* 60: fundo */
@@ -57,9 +56,8 @@
   --sub-glow:var(--glow-1);
 
   /* ---------- tipografia · LT Wave · Perfect Fourth (1,333) base 17 ---------- */
-  --font:"LT Wave","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --font:"LT Wave",sans-serif; /* família única da marca: sem fonte auxiliar */
   --font-display:var(--font);
-  --hand:"Alisiya Display","Arial Narrow",sans-serif; /* sem acentos: só palavras sem acento */
   --t-xs:.8125rem;  /* 13 legenda, eyebrow */
   --t-sm:.9375rem;  /* 15 botão, menu */
   --t-md:1.0625rem; /* 17 corpo */

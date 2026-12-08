@@ -62,17 +62,10 @@
     "primaria": [
       {
         "nome": "Tinta",
-        "hex": "#0E0E10",
         "rgb": [
           14,
           14,
           16
-        ],
-        "cmyk": [
-          0,
-          0,
-          0,
-          100
         ],
         "pantone": "Neutral Black C",
         "papel": "texto e botão primário no Dia (30%)",
@@ -86,17 +79,10 @@
       },
       {
         "nome": "Noite",
-        "hex": "#0A0A0B",
         "rgb": [
           10,
           10,
           11
-        ],
-        "cmyk": [
-          60,
-          40,
-          40,
-          100
         ],
         "pantone": "Black 6 C",
         "papel": "fundo da vitrine (60% no Noite)",
@@ -105,17 +91,10 @@
       },
       {
         "nome": "Branco",
-        "hex": "#FFFFFF",
         "rgb": [
           255,
           255,
           255
-        ],
-        "cmyk": [
-          0,
-          0,
-          0,
-          0
         ],
         "pantone": "— (papel)",
         "papel": "fundo do escritório (60% no Dia)",
@@ -126,17 +105,10 @@
     "secundaria": [
       {
         "nome": "Lima",
-        "hex": "#C5DD63",
         "rgb": [
           197,
           221,
           99
-        ],
-        "cmyk": [
-          11,
-          0,
-          55,
-          13
         ],
         "pantone": "374 C",
         "papel": "ação e foco no Noite (10%)",
@@ -150,17 +122,10 @@
       },
       {
         "nome": "Azul ação",
-        "hex": "#2F5FD0",
         "rgb": [
           47,
           95,
           208
-        ],
-        "cmyk": [
-          77,
-          54,
-          0,
-          18
         ],
         "pantone": "2726 C",
         "papel": "ação, link e dado no Dia (10%)",
@@ -174,17 +139,10 @@
       },
       {
         "nome": "Azul luz",
-        "hex": "#6699FF",
         "rgb": [
           102,
           153,
           255
-        ],
-        "cmyk": [
-          60,
-          40,
-          0,
-          0
         ],
         "pantone": "2718 C",
         "papel": "só decorativo: ponto, brilho",
@@ -195,17 +153,10 @@
     "neutros": [
       {
         "nome": "Cinza cartão",
-        "hex": "#F4F4F5",
         "rgb": [
           244,
           244,
           245
-        ],
-        "cmyk": [
-          0,
-          0,
-          0,
-          4
         ],
         "pantone": "Cool Gray 1 C",
         "papel": "cartões no Dia",
@@ -214,17 +165,10 @@
       },
       {
         "nome": "Grafite",
-        "hex": "#55575E",
         "rgb": [
           85,
           87,
           94
-        ],
-        "cmyk": [
-          10,
-          7,
-          0,
-          63
         ],
         "pantone": "Cool Gray 10 C",
         "papel": "texto de apoio no Dia",
@@ -233,17 +177,10 @@
       },
       {
         "nome": "Grafite Noite",
-        "hex": "#141416",
         "rgb": [
           20,
           20,
           22
-        ],
-        "cmyk": [
-          70,
-          60,
-          55,
-          75
         ],
         "pantone": "Black 7 C",
         "papel": "cartões no Noite",
@@ -252,17 +189,10 @@
       },
       {
         "nome": "Osso",
-        "hex": "#F1F1EC",
         "rgb": [
           241,
           241,
           236
-        ],
-        "cmyk": [
-          0,
-          0,
-          2,
-          5
         ],
         "pantone": "9224 C",
         "papel": "texto no Noite",
@@ -271,17 +201,10 @@
       },
       {
         "nome": "Oliva",
-        "hex": "#56631C",
         "rgb": [
           86,
           99,
           28
-        ],
-        "cmyk": [
-          13,
-          0,
-          72,
-          61
         ],
         "pantone": "5763 C",
         "papel": "brilho de fundo no Noite",
@@ -290,17 +213,10 @@
       },
       {
         "nome": "Gelo",
-        "hex": "#E6F0FC",
         "rgb": [
           230,
           240,
           252
-        ],
-        "cmyk": [
-          9,
-          5,
-          0,
-          1
         ],
         "pantone": "656 C",
         "papel": "faixa de destaque no Dia",
@@ -309,12 +225,12 @@
       }
     ],
     "pantone_nota": "Referências Pantone aproximadas por conversão; validar no Formula Guide (coated) antes de qualquer impressão especial.",
-    "cmyk_nota": "CMYK de referência; pretos ajustados para impressão (texto em 0·0·0·100, áreas grandes em preto rico 60·40·40·100). A gráfica ajusta ao perfil (ex.: Coated FOGRA39).",
     "regra_proporcao": "60/30/10",
     "contraste_minimo": {
       "corpo": 4.5,
       "display": 3.0
-    }
+    },
+    "especificacao": "Somente RGB (tela e código, rgb(r g b)) e Pantone (impressão, Formula Guide coated). Sem HEX e sem CMYK."
   },
   "tipografia": {
     "principal": {
@@ -325,15 +241,7 @@
         "Medium 500",
         "Bold 700"
       ],
-      "fallback": "Avenir Next, Segoe UI, system-ui"
-    },
-    "manuscrita": {
-      "familia": "Alisiya Display",
-      "uso": "assinatura e notas curtas; sem acentos"
-    },
-    "auxiliar": {
-      "familia": "Arial / Helvetica",
-      "uso": "e-mail, Office, Google Docs, sistemas sem fonte web"
+      "fallback": "nenhuma: família única"
     },
     "escala": {
       "razao": 1.333,
@@ -353,7 +261,8 @@
       "medida_max_caracteres": 60,
       "tracking_display": "-0.035em",
       "tracking_rotulo": "+0.12em"
-    }
+    },
+    "regra": "Única e exclusivamente LT Wave, em todo meio. Onde não carrega: PDF com a fonte embutida ou imagem com texto alternativo."
   },
   "grafismos": {
     "principal": {
@@ -497,7 +406,7 @@
         50
       ],
       "suporte": "couché fosco 300 g/m²",
-      "impressao": "4×4 CMYK",
+      "impressao": "frente Pantone Black 6 C + 9224 C + 374 C · verso Pantone Neutral Black C",
       "acabamento": "laminação fosca + refile",
       "uso": "reuniões e eventos"
     },
@@ -509,7 +418,7 @@
         140
       ],
       "suporte": "PVC 0,76 mm ou couché 300 g/m²",
-      "impressao": "4×0 CMYK",
+      "impressao": "Pantone Black 6 C + 9224 C + 374 C · 1 lado",
       "acabamento": "furo oblongo + cordão preto",
       "uso": "palestras, bancas e eventos"
     }

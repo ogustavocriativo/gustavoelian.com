@@ -5,15 +5,13 @@
 @font-face{font-family:"LT Wave";src:url(/fonts/LTWave-Light.woff2) format("woff2");font-weight:300;font-display:swap}
 @font-face{font-family:"LT Wave";src:url(/fonts/LTWave-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"LT Wave";src:url(/fonts/LTWave-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:"Alisiya Display";src:url(/fonts/AlisiyaDisplay.otf) format("opentype");font-display:swap}
 
 :root{
   --bg:#FFFFFF; --card:#F4F4F5; --card-2:#ECECEE; --line:#E6E6EA;
   --ink:#0E0E10; --ink-2:#55575E; --ink-3:#6B6E76;
   --accent:#6699FF; --accent-ink:#2F5FD0; --on-ink:#FFFFFF;
-  --font:"LT Wave","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --font:"LT Wave",sans-serif;
   --font-display:var(--font);
-  --hand:"Alisiya Display","Arial Narrow",sans-serif;
   /* Perfect Fourth (1.333), base 17 */
   --t-xs:.8125rem; --t-sm:.9375rem; --t-md:1.0625rem; --t-lg:1.375rem; --t-xl:1.75rem;
   --t-2xl:clamp(2rem,5.4vw,3.5rem); --t-3xl:clamp(2.75rem,9vw,6.5rem);
@@ -76,7 +74,6 @@ button{font:inherit;color:inherit}
 .hero-copy{display:flex;flex-direction:column;gap:24px;min-width:0}
 .hero h1{font-size:var(--t-3xl)}
 .hero h1 em{font-style:normal;color:var(--accent-ink)}
-.hand{font-family:var(--hand);font-size:clamp(1.25rem,2.2vw,1.625rem);color:var(--ink-3);letter-spacing:.02em;line-height:1.1}
 .hero .lead{font-size:var(--t-lg);font-weight:300;line-height:1.45;color:var(--ink-2);max-width:32em}
 .ctas{display:flex;flex-wrap:wrap;gap:10px}
 .portrait{position:relative;border-radius:var(--r-lg);background:var(--card);aspect-ratio:4/5;isolation:isolate}
@@ -469,7 +466,6 @@ html:not(.dark) .need-again b,html:not(.dark) .need-again svg{color:#D3EA77}
   .hero{padding-block:16px 32px}
   .hero-copy{gap:12px}
   .hero h1 .h1-sub{margin-top:6px}
-  .hand{font-size:1.0625rem;margin-top:2px}
   .hero .lead.sm{font-size:1rem;line-height:1.5}
   .ctas{flex-wrap:nowrap;gap:8px;margin-top:4px}
   .ctas .btn{flex:1 1 auto;min-height:48px;padding-inline:16px;font-size:.9375rem;justify-content:center;white-space:nowrap}

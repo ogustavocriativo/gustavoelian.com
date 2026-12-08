@@ -44,7 +44,7 @@ def ficha(formato, suporte, impressao, acabamento, uso):
     return spec("Formato", formato) + spec("Suporte", suporte) + spec("Impressão", impressao) + spec("Acabamento", acabamento) + spec("Uso", uso)
 
 cores = {c["nome"]: c for g in ("primaria", "secundaria", "neutros") for c in M["cores"][g]}
-def cmyk(c): return " · ".join(str(x) for x in c["cmyk"])
+for _c in cores.values(): _c["hex"] = "#%02X%02X%02X" % tuple(_c["rgb"])  # só para desenhar; o documento mostra RGB
 def rgb(c): return " · ".join(str(x) for x in c["rgb"])
 def mix(h, pct):  # tint: pct% da cor sobre branco
     r, g, b = [int(h[i:i+2], 16) for i in (1, 3, 5)]
@@ -59,7 +59,7 @@ paginas.append(f'''<section class="pagina capa"><div class="glow g1" data-livre>
 
 # ============================== ÍNDICE ==============================
 IND = [
- ("01", "Universo visual", ["1.01 A marca", "1.02 Construção", "1.03 Área de reserva", "1.04 Reduções mínimas", "1.05 Versões", "1.06 Sobre fundos", "1.07 Usos incorretos", "1.08 Símbolo", "1.09 Coassinatura", "1.10 Paleta Noite", "1.11 Paleta Dia", "1.12 Tints e contraste", "1.13 Tipografia principal", "1.14 Escala tipográfica", "1.15 Manuscrita e auxiliar", "1.16 Grade e forma", "1.17 Fotografia", "1.18 Temas fotográficos", "1.19 Elementos gráficos", "1.20 Ícones"]),
+ ("01", "Universo visual", ["1.01 A marca", "1.02 Construção", "1.03 Área de reserva", "1.04 Reduções mínimas", "1.05 Versões", "1.06 Sobre fundos", "1.07 Usos incorretos", "1.08 Símbolo", "1.09 Coassinatura", "1.10 Paleta Noite", "1.11 Paleta Dia", "1.12 Tints e contraste", "1.13 Tipografia principal", "1.14 Escala tipográfica", "1.15 Família única", "1.16 Grade e forma", "1.17 Fotografia", "1.18 Temas fotográficos", "1.19 Elementos gráficos", "1.20 Ícones"]),
  ("02", "Universo verbal", ["2.01 Tom de voz", "2.02 Manifesto", "2.03 Construção de texto"]),
  ("03", "A identidade na prática", ["3.01 Website", "3.02 Sistemas e documentos", "3.03 Capa de link e e-mail", "3.04 Mídias sociais", "3.05 Apresentação", "3.06 Cartão de visita", "3.07 Crachá", "3.08 Arquitetura de marcas", "3.09 Apps próprios", "3.10 Kit e verificação", "3.11 Brand assets"]),
 ]
@@ -108,10 +108,10 @@ normativo("01", "1.04", "Reduções mínimas", "Abaixo disto, a mão do eLiAN so
 paginas.append(f'''<section class="pagina espec">{cab("01", "1.05")}
   <div class="esp-h"><span class="ref">1.05</span><h2>Versões</h2><p class="sub">Uma cor sólida por vez. Quatro versões cobrem todos os casos.</p></div>
   <div class="vers">
-   <div class="v" style="background:#FFFFFF;color:#0E0E10;box-shadow:inset 0 0 0 2px #E6E6EA">{LOGO()}<p><b>Positiva</b>Tinta #0E0E10 sobre claro</p></div>
-   <div class="v" style="background:#0A0A0B;color:#F1F1EC">{LOGO()}<p><b>Negativa</b>Osso #F1F1EC sobre Noite</p></div>
-   <div class="v" style="background:#E6E6EA;color:#000000">{LOGO()}<p><b>Mono preto</b>#000000 · 0·0·0·100 em gráfica</p></div>
-   <div class="v" style="background:#2E2F33;color:#FFFFFF">{LOGO()}<p><b>Mono branco</b>#FFFFFF · vazado em gráfica</p></div>
+   <div class="v" style="background:#FFFFFF;color:#0E0E10;box-shadow:inset 0 0 0 2px #E6E6EA">{LOGO()}<p><b>Positiva</b>Tinta · RGB 14 · 14 · 16 · Pantone Neutral Black C</p></div>
+   <div class="v" style="background:#0A0A0B;color:#F1F1EC">{LOGO()}<p><b>Negativa</b>Osso · RGB 241 · 241 · 236 · Pantone 9224 C</p></div>
+   <div class="v" style="background:#E6E6EA;color:#000000">{LOGO()}<p><b>Mono preto</b>RGB 0 · 0 · 0 · Pantone Black C</p></div>
+   <div class="v" style="background:#2E2F33;color:#FFFFFF">{LOGO()}<p><b>Mono branco</b>RGB 255 · 255 · 255 · vazado, sem tinta</p></div>
   </div></section>''')
 
 fundos = [("#FFFFFF", "#0E0E10", "Branco", "positiva", True), ("#E6F0FC", "#0E0E10", "Gelo", "positiva", True), ("#C5DD63", "#0A0A0B", "Lima", "tinta, só em peça de campanha", True),
@@ -131,12 +131,12 @@ erros = [
  ("filter:drop-shadow(8px 10px 6px rgba(0,0,0,.45))", "Sombrear", "Sem sombra, brilho ou relevo."),
  ("color:#C9CCD2", "Baixo contraste", "Mínimo 3:1 contra o fundo."),
  ("FOTO", "Foto sem véu", "Detalhe do fundo atravessa as letras."),
- ("FONTE", "Recriar em outra fonte", "A assinatura é desenhada, não digitada."),
+ ("FONTE", "Digitar a assinatura", "Nem em LT Wave: a assinatura é desenhada, não digitada."),
  ("SEPARA", "Separar o @", "O @ só sai sozinho como símbolo, nunca afastado do nome."),
 ]
 def erro(css, t, why):
     if css == "FOTO": d = f'<div data-livre class="e-d foto"><img src="{IMG}/acervo/rio2c-letreiro.jpg" alt=""><div style="color:#FFFFFF">{LOGO()}</div></div>'
-    elif css == "FONTE": d = '<div data-livre class="e-d"><span style="font-family:Arial,sans-serif;font-size:56px;color:#0E0E10;letter-spacing:-1px">@gustavoelian</span></div>'
+    elif css == "FONTE": d = '<div data-livre class="e-d"><span style="font-size:56px;color:#0E0E10;letter-spacing:-1px">@gustavoelian</span></div>'
     elif css == "SEPARA": d = f'<div data-livre class="e-d"><div style="display:flex;align-items:center;gap:56px;color:#0E0E10">{AT("", "height:70px")}<span style="font-family:LT Wave;font-size:44px">gustavoelian</span></div></div>'
     elif "stroke" in css: d = f'<div data-livre class="e-d"><div class="outline">{LOGO()}</div></div>'
     else: d = f'<div data-livre class="e-d"><div style="color:#0E0E10;{css}">{LOGO()}</div></div>'
@@ -170,10 +170,10 @@ def paleta(titulo, ref, sub, nomes, texto_escuro):
     for n in nomes:
         c = cores[n]; fg = "#0A0A0B" if c["hex"] in texto_escuro else "#F1F1EC"
         blocos += f'''<div class="pc" style="background:{c["hex"]};color:{fg};flex:{c.get("_flex", 1)}"><b>{c["nome"]}</b>
-          <dl><dt>HEX</dt><dd>{c["hex"]}</dd><dt>RGB</dt><dd>{rgb(c)}</dd><dt>CMYK</dt><dd>{cmyk(c)}</dd><dt>Pantone</dt><dd>{c["pantone"]}</dd><dt>Token</dt><dd>{c["token"]}</dd></dl><small>{c["papel"]}</small></div>'''
+          <dl><dt>RGB</dt><dd>{rgb(c)}</dd><dt>Pantone</dt><dd>{c["pantone"]}</dd><dt>Token</dt><dd>{c["token"]}</dd></dl><small>{c["papel"]}</small></div>'''
     paginas.append(f'''<section class="pagina espec paleta">{cab("01", ref)}
       <div class="esp-h"><span class="ref">{ref}</span><h2>{titulo}</h2><p class="sub">{sub}</p></div>
-      <div class="pal">{blocos}</div><p class="nota">{M["cores"]["pantone_nota"]} {M["cores"]["cmyk_nota"]}</p></section>''')
+      <div class="pal">{blocos}</div><p class="nota">{M["cores"]["especificacao"]} {M["cores"]["pantone_nota"]}</p></section>''')
 
 cores["Noite"]["_flex"] = 2.2; cores["Branco"]["_flex"] = 2.2
 paleta("Paleta Noite", "1.10", "A vitrine: site, capas de link, redes e palco. Padrão do gustavoelian.com.", ["Noite", "Grafite Noite", "Osso", "Lima", "Oliva"], {"#F1F1EC", "#C5DD63"})
@@ -194,7 +194,7 @@ contr = [("Tinta sobre Branco", "#0E0E10", "#FFFFFF", "19,3"), ("Grafite sobre B
 ct = "".join(f'<tr><td><i style="background:{b};color:{f}">Aa</i>{n}</td><td>{v}:1</td><td class="{"ok" if float(v.replace(",", ".")) >= 4.5 else "no"}">{"AA texto" if float(v.replace(",", ".")) >= 4.5 else "só decorativo"}</td></tr>' for n, f, b, v in contr)
 normativo("01", "1.12", "Tints e contraste", "60 · 30 · 10, medido.",
   '''<p>Cada tema divide a tela em <b>60%</b> de fundo, <b>30%</b> de cartões e texto e <b>10%</b> de acento. Tints servem para gráficos e estados, nunca para criar uma segunda cor de marca.</p>
-  <p>Todo par de texto passa em <b>4,5 : 1</b>. O Azul luz (#6699FF) não passa e fica restrito a pontos e brilhos.</p>''',
+  <p>Todo par de texto passa em <b>4,5 : 1</b>. O Azul luz (RGB 102 · 153 · 255) não passa e fica restrito a pontos e brilhos.</p>''',
   f'''<div class="tints">{tints}</div>
      <div class="bars"><div class="bar"><span style="flex:6;background:#0A0A0B;color:#A6A79F">60 Noite</span><span style="flex:3;background:#26262A;color:#F1F1EC">30</span><span style="flex:1;background:#C5DD63;color:#0A0A0B">10</span></div>
      <div class="bar"><span style="flex:6;background:#FFFFFF;color:#55575E;box-shadow:inset 0 0 0 2px #E6E6EA">60 Dia</span><span style="flex:3;background:#ECECEE;color:#0E0E10">30</span><span style="flex:1;background:#2F5FD0;color:#FFFFFF">10</span></div></div>
@@ -223,13 +223,14 @@ normativo("01", "1.14", "Escala tipográfica", "Perfect Fourth (× 1,333), base 
   f'<div class="escala">{er}</div>',
   spec("Razão", "1,333 · base 17 px") + spec("Entrelinha", "1,02 títulos · 1,55 corpo") + spec("Medida", "até 60 caracteres por linha"))
 
-normativo("01", "1.15", "Manuscrita e auxiliar", "Uma voz à mão e uma fonte de sistema.",
-  '''<p><b>Alisiya Display</b> é a letra à mão da marca, prima do eLiAN. Entra em notas curtas e assinaturas. Não tem acentos: use só em palavras sem acento.</p>
-  <p><b>Arial</b> (ou Helvetica) é a auxiliar para onde a LT Wave não chega: corpo de e-mail, Office, Google Docs e formulários de terceiros.</p>''',
-  '''<div class="aux"><div class="ax"><small>Manuscrita · Alisiya Display</small><span style="font-family:'Alisiya Display';font-size:84px;line-height:1">com pitadas de<br>historiografia</span></div>
-     <div class="ax"><small>Auxiliar · Arial</small><span style="font-family:Arial,sans-serif;font-size:40px;line-height:1.3">Olá, Ana! Segue a proposta<br>com escopo, prazo e investimento.</span></div>
-     <div class="ax no-ex"><small>Não faça</small><span style="font-family:'Alisiya Display';font-size:48px">Ola, Joao! Proposta pronta</span><em>acentos somem: a frase fica errada</em></div></div>''',
-  spec("Manuscrita", "Alisiya Display · sem acentos") + spec("Auxiliar", "Arial / Helvetica · e-mail e Office"))
+normativo("01", "1.15", "Família única", "LT Wave em todo lugar. Nenhuma substituta.",
+  '''<p>A marca fala <b>única e exclusivamente em LT Wave</b>: títulos, textos, números, código, documentos e e-mail. Não existe fonte auxiliar, monoespaçada ou manuscrita.</p>
+  <p>O traço à mão vive só no <b>eLiAN</b> da assinatura, que é desenho, não fonte. Onde a LT Wave não carrega, o conteúdo sai em <b>PDF</b> com a fonte embutida ou em <b>imagem</b> com texto alternativo, nunca na fonte do programa.</p>''',
+  '''<div class="aux">
+     <div class="ax"><small>Web e apps · tokens.css</small><span style="font-size:44px;line-height:1.2;font-weight:300;letter-spacing:-.02em">font-family: "LT Wave", sans-serif</span></div>
+     <div class="ax"><small>Documentos · PDF</small><span style="font-size:40px;line-height:1.3">Proposta, contrato e manual<br>com a LT Wave embutida.</span></div>
+     <div class="ax no-ex"><small>Não faça</small><span style="font-size:36px;line-height:1.3">Trocar por Arial, Helvetica, fonte do sistema, monoespaçada ou manuscrita.</span><em>a voz da marca muda junto com a letra</em></div></div>''',
+  spec("Família", "LT Wave · 300 · 400 · 500 · 700") + spec("Substituta", "nenhuma") + spec("Sem a fonte", "PDF embutido ou imagem com texto alternativo"))
 
 normativo("01", "1.16", "Grade e forma", "Tudo múltiplo de 8. Cantos que acolhem.",
   '''<p>Espaços em passos de <b>8</b> (4 só para ajuste fino). Na tela, o conteúdo vai até 1280 px com margem de 16 px no celular. Neste manual: margem de 112 e 12 colunas de 128.</p>
@@ -322,10 +323,10 @@ normativo("03", "3.02", "Sistemas e documentos", "O escritório trabalha no Dia.
 
 normativo("03", "3.03", "Capa de link e e-mail", "O primeiro contato acontece no WhatsApp e na caixa de entrada.",
   '''<p><b>Capa de link</b> (1200 × 630): título em LT Wave Light, retrato P&B e conteúdo dentro da área segura da miniatura do WhatsApp.</p>
-  <p><b>Assinatura de e-mail</b>: nome em Arial, cargo, canais e o símbolo @ em PNG de 2×. Nada de imagem única com todo o texto dentro.</p>''',
+  <p><b>Assinatura de e-mail</b>: bloco em PNG de 2× composto em LT Wave (símbolo, nome, função e canais), com texto alternativo completo e link para gustavoelian.com. Nunca refeita na fonte do programa de e-mail.</p>''',
   f'''<div class="mk-og"><img src="{IMG}/og-home-2.jpg" alt="Capa de link do site">
      <div class="mail"><div class="m-at">{AT()}</div><div><b>Gustavo Elian</b><span>Designer e pesquisador</span><span>gustavoelian.com · (38) 98412-0719</span></div></div></div>''',
-  ficha("1200 × 630 px · e-mail 600 px", "WhatsApp, redes, Gmail", "JPG 85% · texto real no e-mail", "área segura central de 630 × 630", "todo link e todo e-mail enviado"))
+  ficha("1200 × 630 px · e-mail 600 px", "WhatsApp, redes, Gmail", "JPG 85% · assinatura de e-mail em PNG 2×", "área segura central de 630 × 630", "todo link e todo e-mail enviado"))
 
 normativo("03", "3.04", "Mídias sociais", "Feed e story no Noite, como o site.",
   '''<p>Posts e stories herdam a vitrine: fundo Noite, retrato ou trabalho real, título em LT Wave Light e o lima só na chamada.</p>
@@ -340,18 +341,18 @@ normativo("03", "3.05", "Apresentação", "Slides que parecem o site.",
   <p>Uma ideia por slide, título de até duas linhas e a referência no canto superior.</p>''',
   f'''<div class="mk-sl"><div class="sl n" data-livre><div class="glow-s"></div><span class="rot"><i></i>PALESTRA · 2026</span><h4>Comunicação &amp;<br>Oportunidades</h4><div class="sl-l">{LOGO()}</div></div>
      <div class="sl b"><span class="rot"><i></i>02</span><h4>Ser lido, entendido<br>e lembrado</h4><p>A imprensa do século XIX já usava imagem e texto para convencer.</p><div class="sl-l">{AT()}</div></div></div>''',
-  ficha("1920 × 1080 px (16:9)", "Google Slides, Keynote, PDF", "tela · projeção", "LT Wave instalada; Arial como reserva", "palestras, aulas e reuniões"))
+  ficha("1920 × 1080 px (16:9)", "Google Slides, Keynote, PDF", "tela · projeção", "LT Wave instalada e embutida no PDF", "palestras, aulas e reuniões"))
 
 normativo("03", "3.06", "Cartão de visita", "Frente Noite, verso branco.",
   '''<p>Frente com a assinatura em osso sobre Noite e um brilho lima discreto. Verso com nome, função e canais, alinhados à esquerda na grade de 4 mm.</p>''',
   f'''<div class="mk-ct"><div class="ct f"><div class="glow-c"></div>{LOGO()}</div>
      <div class="ct v"><b>Gustavo Elian</b><span>Designer e pesquisador</span><span class="ln2">contato@gustavoelian.com<br>(38) 98412-0719<br>gustavoelian.com</span><div class="ct-at">{AT()}</div></div></div>''',
-  ficha("90 × 50 mm · sangria 3 mm", "couché fosco 300 g/m²", "4 × 4 CMYK · Noite em preto rico", "laminação fosca + refile", "reuniões e eventos"))
+  ficha("90 × 50 mm · sangria 3 mm", "couché fosco 300 g/m²", "frente Pantone Black 6 C + 9224 C + 374 C · verso Neutral Black C", "laminação fosca + refile", "reuniões e eventos"))
 
 normativo("03", "3.07", "Crachá", "Nome grande, leitura a três metros.",
   '''<p>Crachá de palestrante e banca: nome em LT Wave Light no maior tamanho que couber, função em uma linha e o símbolo @ no topo.</p>''',
   f'''<div class="mk-cr"><div class="cordao"></div><div class="cr"><div class="furo"></div><div class="cr-at">{AT()}</div><h4>Gustavo<br>Elian</h4><span>Designer e pesquisador</span><span class="pl lm">PALESTRANTE</span></div></div>''',
-  ficha("100 × 140 mm · sangria 3 mm", "PVC 0,76 mm ou couché 300 g/m²", "4 × 0 CMYK", "furo oblongo + cordão preto", "palestras, bancas e eventos"))
+  ficha("100 × 140 mm · sangria 3 mm", "PVC 0,76 mm ou couché 300 g/m²", "Pantone Black 6 C + 9224 C + 374 C", "furo oblongo + cordão preto", "palestras, bancas e eventos"))
 
 normativo("03", "3.08", "Arquitetura de marcas", "Quatro níveis, uma família.",
   '''<p>A marca-mãe empresta o nome às ferramentas, endossa os apps com marca própria e convive com marcas-irmãs independentes.</p>
@@ -372,17 +373,17 @@ normativo("03", "3.09", "Apps próprios", "Muda o nome e uma cor. O resto é her
   appcard("Studio", "#2F5FD0", "#FFFFFF", "#9DB8FF", "3 propostas abertas", "R$ 12.480", "Novo orçamento", "Studio · Gustavo Elian") +
   appcard('artig<span style="color:#A8461F">.</span>ia', "#A8461F", "#FFFFFF", "#F0A07E", "2 rascunhos", "148", "Novo artigo", "por " + LOGO("", "height:14px;vertical-align:-2px")) +
   '</div><p class="cap">Nível 1 usa a cor oficial · nível 2 usa a vaga (terracota sugerida para o artig.ia, 5,9 : 1)</p>',
-  spec("Vaga", "--sub-accent · --sub-accent-ink · --sub-on-accent · --sub-glow") + spec("Ícone", "orbe de brilhos sobre #0A0A0B, sem texto"))
+  spec("Vaga", "--sub-accent · --sub-accent-ink · --sub-on-accent · --sub-glow") + spec("Ícone", "orbe de brilhos sobre a Noite, sem texto"))
 
 normativo("03", "3.10", "Kit e verificação", "Começa certo e não sai do trilho.",
   '''<p>Todo app novo copia o <b>kit</b> (/marca/kit/): entrada com endosso, topo, indicadores, lista e rodapé já ligados aos tokens. O app edita só <b>sub-marca.css</b>.</p>
-  <p>Antes de publicar, <b>npm run marca:check</b> reprova contraste baixo, matiz perto do azul ou do lima, vaga sem Noite, #6699FF em texto, página sem tokens, título fora do padrão e falta de endosso.</p>''',
+  <p>Antes de publicar, <b>npm run marca:check</b> reprova contraste baixo, matiz perto do azul ou do lima, vaga sem Noite, Azul luz em texto, página sem tokens, título fora do padrão e falta de endosso.</p>''',
   '''<div class="term"><div class="tt"><i></i><i></i><i></i></div><pre>$ npm run marca:check -- apps/artigia
 
-✓ Dia · --sub-accent-ink #A8461F sobre --bg #FFFFFF = 5.90:1
-✓ Dia · --sub-accent-ink #A8461F sobre --card #F4F4F5 = 5.37:1
+✓ Dia · --sub-accent-ink rgb(168 70 31) sobre --bg rgb(255 255 255) = 5.90:1
+✓ Dia · --sub-accent-ink rgb(168 70 31) sobre --card rgb(244 244 245) = 5.37:1
 ✓ Dia · matiz 17° a 155° do azul oficial
-✓ Noite · --sub-accent-ink #F0A07E sobre --bg #0A0A0B = 9.46:1
+✓ Noite · --sub-accent-ink rgb(240 160 126) sobre --bg rgb(10 10 11) = 9.46:1
 ✓ Noite · matiz 18° a 54° do lima da Noite
 
 <b>APROVADO</b> · 0 erro(s), 0 aviso(s)
@@ -394,18 +395,28 @@ $ npm run marca:check -- apps/teste
   spec("Kit", "public/marca/kit/") + spec("Verificação", "scripts/marca-check.mjs") + spec("Tokens", "gustavoelian.com/marca/tokens.css"))
 
 ast = [("Assinatura", "gustavoelian-assinatura.svg · PNG 902 px"), ("Símbolo", "gustavoelian-simbolo.svg · favicon 16–512 px"), ("Marca-irmã", "olab-assinatura.svg"),
-       ("Tokens", "tokens.css · marca.json"), ("Fontes", "LT Wave (300–700) · Alisiya Display"), ("Kit de app", "kit/ · sub-marca.css · app.css"),
+       ("Tokens", "tokens.css · marca.json"), ("Fonte", "LT Wave 300 · 400 · 500 · 700, família única"), ("Kit de app", "kit/ · sub-marca.css · app.css"),
        ("Verificação", "marca-check.mjs"), ("Fotos", "acervo/ · 17 fotos com legenda"), ("Manual web", "gustavoelian.com/marca/")]
 paginas.append(f'''<section class="pagina espec">{cab("03", "3.11")}
   <div class="esp-h"><span class="ref">3.11</span><h2>Brand assets</h2><p class="sub">Tudo o que acompanha este manual, no repositório gustavoelian.com.</p></div>
   <div class="assets">{"".join(f'<div><b>{a}</b><span>{b}</span></div>' for a, b in ast)}</div></section>''')
 
 paginas.append(f'''<section class="pagina capa colofao"><div class="glow g1" data-livre></div>
-  <div class="col-t"><span class="ref">Colofão</span><p>Brand book @gustavoelian · v1.0 · dezembro de 2026.<br>Composto em LT Wave e Alisiya Display, em páginas de 1920 × 1080.<br>Fotos do acervo próprio. Tokens e regras em gustavoelian.com/marca.</p></div>
+  <div class="col-t"><span class="ref">Colofão</span><p>Brand book @gustavoelian · v1.0 · dezembro de 2026.<br>Composto exclusivamente em LT Wave, em páginas de 1920 × 1080.<br>Fotos do acervo próprio. Tokens e regras em gustavoelian.com/marca.</p></div>
   <div class="col-l"><span>Desenvolvido por</span>{LOGO()}<span>gustavoelian.com</span></div></section>''')
 
 css = (AQUI / "brandbook.css").read_text()
 html = f'''<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Brand book · Gustavo Elian</title><style>{css}</style></head>
 <body>{"".join(paginas)}</body></html>'''
+# LT Wave não tem estes glifos: viram ícones de linha (sistema 1.20) para o PDF sair 100% LT Wave
+_I = lambda d, w=".8em": f'<svg class="gi" viewBox="0 0 24 24" style="width:{w};height:{w};vertical-align:-.08em;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round" aria-hidden="true">{d}</svg>'
+GLIFOS = {"▸": _I('<path d="M8 5l9 7-9 7z" fill="currentColor" stroke="none"/>', ".6em"),
+          "✕": _I('<path d="M6 6l12 12M18 6L6 18"/>'), "✗": _I('<path d="M6 6l12 12M18 6L6 18"/>'),
+          "✓": _I('<path d="M5 12.5l4.5 4.5L19 7"/>'), "→": _I('<path d="M4 12h15M13 6l6 6-6 6"/>', "1em")}
+import re as _re
+def _glifos(h):
+    partes = _re.split(r'(<style.*?</style>|<script.*?</script>|<[^>]+>)', h, flags=_re.S)
+    return "".join(p if p.startswith("<") else _re.sub("[▸✕✗✓→]", lambda m: GLIFOS[m.group(0)], p) for p in partes)
+html = _glifos(html)
 (AQUI / "brandbook.html").write_text(html)
 print(len(paginas), "páginas")

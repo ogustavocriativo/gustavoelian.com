@@ -1,5 +1,5 @@
 /* Modo revisão: camada própria, independente do tema do site. Lima = ação; grafite = superfície. */
-.rv-ui,.rv-ui *{box-sizing:border-box;font-family:"LT Wave",system-ui,sans-serif}
+.rv-ui,.rv-ui *{box-sizing:border-box;font-family:"LT Wave",sans-serif}
 .rv-ui{position:fixed;inset:auto 0 0 0;z-index:2147483000;pointer-events:none;color:#F1F1EC}
 .rv-ui>*{pointer-events:auto}
 .rv-bar{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:8px 8px 8px 16px;border-radius:999px;background:#141416;box-shadow:0 18px 50px -12px rgba(0,0,0,.7),0 0 0 1px #2A2A2F;max-width:calc(100vw - 16px);overflow-x:auto;scrollbar-width:none}
@@ -15,7 +15,7 @@
 .rv-box{position:fixed;z-index:2147482999;pointer-events:none;border:2px solid #C5DD63;border-radius:8px;background:rgba(197,221,99,.12);box-shadow:0 0 0 9999px rgba(0,0,0,.18);display:none;transition:all .08s}
 html.rv-picking,html.rv-picking *{cursor:crosshair!important}
 .rv-pins{position:absolute;left:0;top:0;width:0;height:0;z-index:2147482998}
-.rv-pin{position:absolute;width:28px;height:28px;border-radius:50%;border:2px solid #0A0A0B;background:#C5DD63;color:#0A0A0B;font:600 13px/1 "LT Wave",system-ui;cursor:pointer;box-shadow:0 6px 16px -4px rgba(0,0,0,.6)}
+.rv-pin{position:absolute;width:28px;height:28px;border-radius:50%;border:2px solid #0A0A0B;background:#C5DD63;color:#0A0A0B;font:600 13px/1 "LT Wave",sans-serif;cursor:pointer;box-shadow:0 6px 16px -4px rgba(0,0,0,.6)}
 .rv-pin.done{background:#55565C;color:#F1F1EC}
 .rv-sheet{position:fixed;right:16px;bottom:84px;width:min(400px,calc(100vw - 32px));max-height:min(78vh,720px);overflow:auto;padding:16px;border-radius:24px;background:#141416;box-shadow:0 30px 80px -20px rgba(0,0,0,.85),0 0 0 1px #2A2A2F;display:flex;flex-direction:column;gap:12px}
 @media (max-width:600px){.rv-sheet{left:8px;right:8px;width:auto;bottom:76px;max-height:72vh}}
@@ -31,7 +31,7 @@ html.rv-picking,html.rv-picking *{cursor:crosshair!important}
 .rv-ui .rv-chips button{padding:8px 12px;min-height:36px;font-size:13px}
 .rv-ui .rv-chips button[aria-pressed=true]{background:#C5DD63;color:#0A0A0B}
 .rv-f{display:flex;flex-direction:column;gap:6px;font-size:13px;color:#A6A79F}
-.rv-f textarea,.rv-f input{width:100%;font:15px/1.4 "LT Wave",system-ui;color:#F1F1EC;background:#1C1C1F;border:1px solid #2E2E33;border-radius:12px;padding:10px 12px}
+.rv-f textarea,.rv-f input{width:100%;font:15px/1.4 "LT Wave",sans-serif;color:#F1F1EC;background:#1C1C1F;border:1px solid #2E2E33;border-radius:12px;padding:10px 12px}
 .rv-f input[type=file]{padding:10px;font-size:13px}
 .rv-files{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#D9DAD3}
 .rv-files a{color:#C5DD63}

@@ -6,7 +6,7 @@
 @font-face{font-family:"LT Wave";src:url(/fonts/LTWave-Bold.otf);font-weight:700;font-display:swap}
 :root{
   --bg:#F3F6FA;--ink:#2E2F33;--soft:#5A5D64;--panel:#2E2F33;--onPanel:#F2F4F8;--accent:#6699FF;--accentInk:#2F5FD0;--chip:#E6F0FC;
-  --font:"LT Wave","Avenir Next","Segoe UI",system-ui,sans-serif;--r:clamp(24px,4vw,44px);--gut:clamp(10px,1.6vw,20px);
+  --font:"LT Wave",sans-serif;--r:clamp(24px,4vw,44px);--gut:clamp(10px,1.6vw,20px);
   color-scheme:light;
 }
 *{box-sizing:border-box}

@@ -72,7 +72,7 @@
 <span class="c">/* seu-app.css: certo */</span>
 .card{ background:var(--card); border-radius:var(--r-lg); padding:var(--s-5) }
 <span class="c">/* errado: valor solto não acompanha o tema Noite nem as próximas versões */</span>
-.card{ background:#F4F4F5; border-radius:28px; padding:22px }</code></pre>
+.card{ background:RGB 244 · 244 · 245; border-radius:28px; padding:22px }</code></pre>
       </section>
 
       <!-- 01 -->
@@ -109,7 +109,7 @@
         </header>
         <div class="grid g2">
           <figure class="card"><div class="stage"><span class="logo" style="width:min(320px,100%)" aria-label="Assinatura @gustavoelian" role="img"></span></div><figcaption class="cap">Assinatura · tinta sobre fundo claro</figcaption></figure>
-          <figure class="card"><div class="stage night"><span class="logo" style="width:min(320px,100%)" aria-label="Assinatura em versão clara" role="img"></span></div><figcaption class="cap">Assinatura · osso (#F1F1EC) sobre Noite</figcaption></figure>
+          <figure class="card"><div class="stage night"><span class="logo" style="width:min(320px,100%)" aria-label="Assinatura em versão clara" role="img"></span></div><figcaption class="cap">Assinatura · osso (RGB 241 · 241 · 236 · Pantone 9224 C) sobre Noite</figcaption></figure>
           <figure class="card"><div class="stage ice"><span class="at" style="width:88px" aria-label="Símbolo @" role="img"></span></div><figcaption class="cap">Símbolo · favicon, avatar e ícone da marca-mãe</figcaption></figure>
           <figure class="card"><div class="stage"><span style="display:flex;flex-direction:column;align-items:center;gap:8px;font-size:var(--t-xs);color:var(--ink-3)"><span class="logo" style="width:96px;color:var(--ink)" role="img" aria-label="Assinatura no tamanho mínimo"></span>96 px · tamanho mínimo</span></div><figcaption class="cap">Abaixo de 96 px de largura (25 mm no impresso), use o símbolo.</figcaption></figure>
         </div>
@@ -143,26 +143,26 @@
         </div>
         <h3>Tema Dia</h3>
         <div class="grid g4 keep">
-          <div class="sw"><div class="chip" style="background:#FFFFFF;box-shadow:inset 0 0 0 1px #E6E6EA"></div><div class="info"><b>--bg</b>#FFFFFF · fundo</div></div>
-          <div class="sw"><div class="chip" style="background:#F4F4F5"></div><div class="info"><b>--card</b>#F4F4F5 · cartões</div></div>
-          <div class="sw"><div class="chip" style="background:#0E0E10;color:#fff">19,3:1</div><div class="info"><b>--ink</b>#0E0E10 · texto, primário</div></div>
-          <div class="sw"><div class="chip" style="background:#55575E;color:#fff">7,2:1</div><div class="info"><b>--ink-2</b>#55575E · apoio</div></div>
-          <div class="sw"><div class="chip" style="background:#6B6E76;color:#fff">5,1:1</div><div class="info"><b>--ink-3</b>#6B6E76 · legenda</div></div>
-          <div class="sw"><div class="chip" style="background:#2F5FD0;color:#fff">5,7:1</div><div class="info"><b>--accent-ink</b>#2F5FD0 · ação, link</div></div>
-          <div class="sw"><div class="chip" style="background:#6699FF;color:#0E0E10">2,8:1</div><div class="info"><b>--accent</b>#6699FF · só decorativo</div></div>
-          <div class="sw"><div class="chip" style="background:#E6F0FC"></div><div class="info"><b>--surface-ice</b>#E6F0FC · faixa de destaque</div></div>
+          <div class="sw"><div class="chip" style="background:rgb(255 255 255);box-shadow:inset 0 0 0 1px rgb(230 230 234)"></div><div class="info"><b>--bg</b>Branco · RGB 255 · 255 · 255 · sem tinta (papel) · fundo</div></div>
+          <div class="sw"><div class="chip" style="background:rgb(244 244 245)"></div><div class="info"><b>--card</b>Cinza cartão · RGB 244 · 244 · 245 · Pantone Cool Gray 1 C · cartões</div></div>
+          <div class="sw"><div class="chip" style="background:rgb(14 14 16);color:rgb(255 255 255)">19,3:1</div><div class="info"><b>--ink</b>Tinta · RGB 14 · 14 · 16 · Pantone Neutral Black C · texto, primário</div></div>
+          <div class="sw"><div class="chip" style="background:rgb(85 87 94);color:rgb(255 255 255)">7,2:1</div><div class="info"><b>--ink-2</b>Grafite · RGB 85 · 87 · 94 · Pantone Cool Gray 10 C · apoio</div></div>
+          <div class="sw"><div class="chip" style="background:rgb(107 110 118);color:rgb(255 255 255)">5,1:1</div><div class="info"><b>--ink-3</b>Grafite claro · RGB 107 · 110 · 118 · Pantone Cool Gray 9 C · legenda</div></div>
+          <div class="sw"><div class="chip" style="background:rgb(47 95 208);color:rgb(255 255 255)">5,7:1</div><div class="info"><b>--accent-ink</b>Azul ação · RGB 47 · 95 · 208 · Pantone 2726 C · ação, link</div></div>
+          <div class="sw"><div class="chip" style="background:rgb(102 153 255);color:rgb(14 14 16)">2,8:1</div><div class="info"><b>--accent</b>Azul luz · RGB 102 · 153 · 255 · Pantone 2718 C · só decorativo</div></div>
+          <div class="sw"><div class="chip" style="background:rgb(230 240 252)"></div><div class="info"><b>--surface-ice</b>Gelo · RGB 230 · 240 · 252 · Pantone 656 C · faixa de destaque</div></div>
         </div>
         <h3>Tema Noite</h3>
         <div class="grid g4 keep">
-          <div class="sw"><div class="chip" style="background:#0A0A0B"></div><div class="info"><b>--bg</b>#0A0A0B · fundo</div></div>
-          <div class="sw"><div class="chip" style="background:#141416"></div><div class="info"><b>--card</b>#141416 · cartões</div></div>
-          <div class="sw"><div class="chip" style="background:#F1F1EC;color:#0A0A0B">17,5:1</div><div class="info"><b>--ink</b>#F1F1EC · texto</div></div>
-          <div class="sw"><div class="chip" style="background:#C5DD63;color:#0A0A0B">13,1:1</div><div class="info"><b>--accent</b>#C5DD63 · ação e foco</div></div>
+          <div class="sw"><div class="chip" style="background:rgb(10 10 11)"></div><div class="info"><b>--bg</b>Noite · RGB 10 · 10 · 11 · Pantone Black 6 C · fundo</div></div>
+          <div class="sw"><div class="chip" style="background:rgb(20 20 22)"></div><div class="info"><b>--card</b>Grafite Noite · RGB 20 · 20 · 22 · Pantone Black 7 C · cartões</div></div>
+          <div class="sw"><div class="chip" style="background:rgb(241 241 236);color:rgb(10 10 11)">17,5:1</div><div class="info"><b>--ink</b>Osso · RGB 241 · 241 · 236 · Pantone 9224 C · texto</div></div>
+          <div class="sw"><div class="chip" style="background:rgb(197 221 99);color:rgb(10 10 11)">13,1:1</div><div class="info"><b>--accent</b>Lima · RGB 197 · 221 · 99 · Pantone 374 C · ação e foco</div></div>
         </div>
         <h3>Regras</h3>
         <div class="grid g2">
-          <div class="rule"><b>Azul de texto é --accent-ink</b>#2F5FD0 passa em AA (5,7:1). Use em link, botão azul e destaque no título.</div>
-          <div class="rule no"><b>#6699FF nunca em texto</b>Com 2,8:1 no branco, fica só para o ponto do eyebrow, brilhos e ilustração.</div>
+          <div class="rule"><b>Azul de texto é --accent-ink</b>O Azul ação (RGB 47 · 95 · 208 · Pantone 2726 C) passa em AA (5,7:1). Use em link, botão azul e destaque no título.</div>
+          <div class="rule no"><b>Azul luz nunca em texto</b>O Azul luz (RGB 102 · 153 · 255 · Pantone 2718 C), com 2,8:1 no branco, fica só para o ponto do eyebrow, brilhos e ilustração.</div>
           <div class="rule"><b>Um acento por tela</b>O azul (ou o lima, na Noite) marca a ação principal. Se tudo é azul, nada é.</div>
           <div class="rule"><b>Estado não depende só de cor</b>Sucesso, alerta e erro (<code>--ok</code>, <code>--warn</code>, <code>--danger</code>) sempre vêm com ícone ou texto.</div>
           <div class="rule"><b>Cases vestem a cor do cliente</b>Na página de um projeto, painel e tinta vêm do tema do projeto em <code>projects.json</code>. Moldura, tipografia e botões continuam da marca.</div>
@@ -175,7 +175,7 @@
         <header>
           <span class="eyebrow">04 · Tipografia</span>
           <h2>LT Wave, do título ao rodapé</h2>
-          <p class="lead">Uma família só, em quatro pesos, numa escala Perfect Fourth (×1,333) com base de 17 px. Títulos são leves (300) e apertados; o peso fica para rótulos e botões.</p>
+          <p class="lead">Única e exclusivamente LT Wave, em quatro pesos, inclusive em números, código e documentos, numa escala Perfect Fourth (×1,333) com base de 17 px. Títulos são leves (300) e apertados; o peso fica para rótulos e botões.</p>
         </header>
         <div>
           <div class="type-row"><small>Display · --t-3xl<br>300 · −0,035em</small><span class="s" style="font-size:var(--t-3xl);font-weight:300;letter-spacing:-.035em;line-height:1.02">Ei, sou o Gustavo</span></div>
@@ -185,13 +185,12 @@
           <div class="type-row"><small>Corpo · --t-md 17<br>400 · 1,55</small><span class="s">Conte o que você precisa. Eu monto a proposta com escopo, prazo e investimento.</span></div>
           <div class="type-row"><small>Botão · --t-sm 15<br>500</small><span class="s" style="font-size:var(--t-sm);font-weight:500">Falar no WhatsApp</span></div>
           <div class="type-row"><small>Eyebrow · --t-xs 13<br>500 · caixa alta · +0,12em</small><span class="eyebrow">Projetos</span></div>
-          <div class="type-row"><small>Manuscrita · Alisiya<br>só sem acento</small><span class="s" style="font-family:var(--hand);font-size:1.75rem;color:var(--ink-3)">com pitadas de historiografia</span></div>
         </div>
         <h3>Regras</h3>
         <div class="grid g2">
           <div class="rule"><b>Linhas equilibradas</b>Todo título, parágrafo e botão leva <code>text-wrap:balance</code>. Nada de palavra sozinha na última linha.</div>
           <div class="rule"><b>Destaque com cor, não com peso</b>No título, a parte importante vai em <code>--accent-ink</code> com o mesmo peso 300.</div>
-          <div class="rule no"><b>Alisiya com acento</b>A fonte manuscrita não tem acentos: use só em palavras sem acento, como assinatura.</div>
+          <div class="rule no"><b>Fonte substituta</b>Nada de Arial, Helvetica, fonte do sistema, monoespaçada ou manuscrita. Onde a LT Wave não carrega, o conteúdo vai em PDF com a fonte embutida ou em imagem com texto alternativo.</div>
           <div class="rule no"><b>Outras famílias</b>Fontes de cliente só aparecem dentro dos cases, nunca na interface da marca.</div>
         </div>
       </section>
@@ -370,7 +369,7 @@
             <tr><td>Nome</td><td>Descritivo, uma palavra ("Studio")</td><td><span class="ok">Próprio</span>: até 2 sílabas fortes, fácil de dizer</td></tr>
             <tr><td>Logotipo do app</td><td>Nome em LT Wave Medium</td><td><span class="ok">Próprio</span>, mas em LT Wave (Light ou Medium) com no máximo um gesto gráfico (ponto, sinal, ligadura)</td></tr>
             <tr><td>Cor de acento</td><td>Oficial (--accent-ink)</td><td><span class="ok">Própria</span>, só pelas 4 variáveis <code>--sub-*</code></td></tr>
-            <tr><td>Ícone do app</td><td colspan="2">Fundo Noite (#0A0A0B) com o orbe de brilhos: o brilho principal é <code>--sub-glow</code>. Sem texto e sem o @.</td></tr>
+            <tr><td>Ícone do app</td><td colspan="2">Fundo Noite (RGB 10 · 10 · 11 · Pantone Black 6 C) com o orbe de brilhos: o brilho principal é <code>--sub-glow</code>. Sem texto e sem o @.</td></tr>
             <tr><td>Fonte, escala, grade, raios</td><td colspan="2"><span class="forbid">Herdados, não mudam</span></td></tr>
             <tr><td>Neutros (fundo, cartão, tinta)</td><td colspan="2"><span class="forbid">Herdados, não mudam</span>, nos dois temas</td></tr>
             <tr><td>Componentes e movimento</td><td colspan="2"><span class="forbid">Herdados</span>. Componente novo só se não existir equivalente, e desenhado com os tokens</td></tr>
@@ -383,16 +382,16 @@
         <p>O app sobrescreve só estas quatro variáveis, nos dois temas. Botão de ação, links, selos e foco passam a usar a cor do app; preto, cinza e branco continuam da marca-mãe.</p>
 <pre><code><span class="c">/* artig.ia · depois de tokens.css */</span>
 :root{
-  --sub-accent:#A8461F;        <span class="c">/* terracota · 5,9:1 no branco */</span>
-  --sub-accent-ink:#A8461F;
-  --sub-on-accent:#FFFFFF;
-  --sub-glow:#F0A07E;
+  --sub-accent:RGB 168 · 70 · 31;        <span class="c">/* terracota · 5,9:1 no branco */</span>
+  --sub-accent-ink:RGB 168 · 70 · 31;
+  --sub-on-accent:RGB 255 · 255 · 255;
+  --sub-glow:RGB 240 · 160 · 126;
 }
 html.dark{
-  --sub-accent:#F0A07E;        <span class="c">/* versão clara para a Noite · 9,5:1 */</span>
-  --sub-accent-ink:#F0A07E;
-  --sub-on-accent:#0A0A0B;
-  --sub-glow:#A8461F;
+  --sub-accent:RGB 240 · 160 · 126;        <span class="c">/* versão clara para a Noite · 9,5:1 */</span>
+  --sub-accent-ink:RGB 240 · 160 · 126;
+  --sub-on-accent:RGB 10 · 10 · 11;
+  --sub-glow:RGB 168 · 70 · 31;
 }
 <span class="c">/* componentes do app apontam para a vaga, não para --accent-ink */</span>
 .btn.action{ background:var(--sub-accent-ink); color:var(--sub-on-accent) }
@@ -437,17 +436,17 @@ a{ color:var(--sub-accent-ink) }
         <h3>Regras da cor do app</h3>
         <div class="grid g2">
           <div class="rule"><b>Contraste medido nos dois temas</b><code>--sub-accent-ink</code> com 4,5:1 ou mais sobre <code>--bg</code> e <code>--card</code>, e <code>--sub-on-accent</code> com 4,5:1 sobre ela.</div>
-          <div class="rule"><b>Longe do azul oficial</b>O matiz fica a 30° ou mais de 222° (o #2F5FD0) e do lima da Noite (72°), para o app não parecer ferramenta da marca.</div>
+          <div class="rule"><b>Longe do azul oficial</b>O matiz fica a 30° ou mais de 222° (o Azul ação, RGB 47 · 95 · 208) e do lima da Noite (72°), para o app não parecer ferramenta da marca.</div>
           <div class="rule"><b>Continua 10%</b>A cor do app ocupa só a ação, o foco e os destaques. Fundos e cartões seguem neutros.</div>
           <div class="rule no"><b>Segunda cor de marca</b>Um app tem uma cor. Gráficos podem usar paleta de dados, mas nunca como identidade.</div>
         </div>
 
         <h3>Kit inicial e verificação</h3>
-        <p>Todo app novo começa do <a href="/marca/kit/">kit</a>: tela de entrada com endosso, casca com topo, indicadores, lista e rodapé, já ligada aos tokens. O app edita só <code>sub-marca.css</code> e, antes de publicar, passa no verificador, que reprova contraste baixo, matiz perto do azul ou do lima, cor de texto <code>#6699FF</code>, título fora do padrão e falta de endosso.</p>
+        <p>Todo app novo começa do <a href="/marca/kit/">kit</a>: tela de entrada com endosso, casca com topo, indicadores, lista e rodapé, já ligada aos tokens. O app edita só <code>sub-marca.css</code> e, antes de publicar, passa no verificador, que reprova contraste baixo, matiz perto do azul ou do lima, o Azul luz como cor de texto, título fora do padrão e falta de endosso.</p>
 <pre><code><span class="c"># copie public/marca/kit/ para o novo app e troque as 4 cores de sub-marca.css</span>
 npm run marca:check -- caminho/do/app
 
-<span class="c"># ✓ Dia · --sub-accent-ink #A8461F sobre --bg #FFFFFF = 5.90:1</span>
+<span class="c"># ✓ Dia · --sub-accent-ink rgb(168 70 31) sobre --bg rgb(255 255 255) = 5.90:1</span>
 <span class="c"># ✓ Noite · matiz 18° a 156° do azul oficial</span>
 <span class="c"># APROVADO · 0 erro(s), 0 aviso(s)</span></code></pre>
 
@@ -476,7 +475,7 @@ npm run marca:check -- caminho/do/app
           <li><input type="checkbox" id="c1"><label for="c1"><code>tokens.css</code> importado antes do CSS do projeto e sem hexadecimal solto nos componentes.</label></li>
           <li><input type="checkbox" id="c2"><label for="c2">Uma ação principal por área visível, no botão preto (ou na cor do app).</label></li>
           <li><input type="checkbox" id="c3"><label for="c3">Espaços e tamanhos múltiplos de 8; margem lateral de 16 px no celular.</label></li>
-          <li><input type="checkbox" id="c4"><label for="c4">Texto só nos pares de tinta do manual; #6699FF nunca em texto.</label></li>
+          <li><input type="checkbox" id="c4"><label for="c4">Texto só nos pares de tinta do manual; o Azul luz nunca em texto.</label></li>
           <li><input type="checkbox" id="c5"><label for="c5">Funciona nos temas Dia e Noite.</label></li>
           <li><input type="checkbox" id="c6"><label for="c6">Foco visível, alvos de 44 px, navegação inteira pelo teclado.</label></li>
           <li><input type="checkbox" id="c7"><label for="c7">Animações só com transform e opacity, e paradas com movimento reduzido.</label></li>
@@ -495,10 +494,10 @@ npm run marca:check -- caminho/do/app
 
 <style>
   /* Vagas de sub-marca dos exemplos (o mesmo padrão que um app real usa) */
-  .sub-artigia{--sub-accent:#A8461F;--sub-accent-ink:#A8461F;--sub-on-accent:#FFFFFF;--sub-glow:#F0A07E}
-  .sub-pauta{--sub-accent:#6B3FC4;--sub-accent-ink:#6B3FC4;--sub-on-accent:#FFFFFF;--sub-glow:#B9A2F2}
-  html.dark .sub-artigia{--sub-accent:#F0A07E;--sub-accent-ink:#F0A07E;--sub-on-accent:#0A0A0B;--sub-glow:#A8461F}
-  html.dark .sub-pauta{--sub-accent:#B9A2F2;--sub-accent-ink:#B9A2F2;--sub-on-accent:#0A0A0B;--sub-glow:#6B3FC4}
+  .sub-artigia{--sub-accent:rgb(168 70 31);--sub-accent-ink:rgb(168 70 31);--sub-on-accent:rgb(255 255 255);--sub-glow:rgb(240 160 126)}
+  .sub-pauta{--sub-accent:rgb(107 63 196);--sub-accent-ink:rgb(107 63 196);--sub-on-accent:rgb(255 255 255);--sub-glow:rgb(185 162 242)}
+  html.dark .sub-artigia{--sub-accent:rgb(240 160 126);--sub-accent-ink:rgb(240 160 126);--sub-on-accent:rgb(10 10 11);--sub-glow:rgb(168 70 31)}
+  html.dark .sub-pauta{--sub-accent:rgb(185 162 242);--sub-accent-ink:rgb(185 162 242);--sub-on-accent:rgb(10 10 11);--sub-glow:rgb(107 63 196)}
 </style>
 <script>
   // Tema Dia/Noite: mesma classe que o site usa (html.dark)

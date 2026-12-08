@@ -575,7 +575,7 @@
 .ehd-win{margin-top:clamp(24px,3vw,40px);border-radius:28px;background:var(--e-paper);color:var(--e-ink);box-shadow:0 1px 1px rgba(61,48,24,.03),0 32px 64px -22px rgba(89,67,24,.34);overflow:hidden;border:1px solid var(--e-line)}
 .ehd-top{display:flex;align-items:center;gap:12px;padding:12px 18px;background:var(--e-sunken);border-bottom:1px solid var(--e-line);font-size:.8125rem;color:var(--e-soft)}
 .ehd-dots{display:flex;gap:6px}.ehd-dots i{width:10px;height:10px;border-radius:50%;background:var(--e-line)}
-.ehd-url{flex:1;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.75rem}
+.ehd-url{flex:1;font-family:"LT Wave",sans-serif;font-size:.75rem}
 .ehd-tag{padding:3px 10px;border-radius:999px;background:var(--e-waitbg);color:var(--e-wait);font-size:.6875rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
 .ehd-tabs{display:flex;gap:4px;padding:10px 12px 0;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--e-line)}
 .ehd-tabs::-webkit-scrollbar{display:none}
@@ -598,7 +598,7 @@
 .ehd-soft{color:var(--e-soft);font-size:.875rem}
 .ehd-note{font-size:.8125rem;color:var(--e-faint);margin:0}
 .ehd-lbl{font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase;color:var(--e-gold);font-weight:600}
-.ehd-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.8125rem;padding:3px 8px;border-radius:8px;background:var(--e-sunken);color:var(--e-brown)}
+.ehd-code{font-family:"LT Wave",sans-serif;font-size:.8125rem;padding:3px 8px;border-radius:8px;background:var(--e-sunken);color:var(--e-brown)}
 .ehd-pill{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;font-size:.75rem;font-weight:600}
 .ehd-pill.ok{background:var(--e-okbg);color:var(--e-ok)}.ehd-pill.no{background:var(--e-nobg);color:var(--e-no)}.ehd-pill.wait{background:var(--e-waitbg);color:var(--e-wait)}
 .ehd-btn{min-height:44px;padding:10px 18px;border-radius:12px;border:1px solid transparent;font:inherit;font-size:.9375rem;cursor:pointer;transition:transform .15s,background .15s}
@@ -663,7 +663,7 @@
 .ehd-opts2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .ehd-opt{display:flex;flex-direction:column;gap:4px;text-align:left;padding:16px;border-radius:16px;border:1px solid var(--e-line);background:var(--e-raised);font:inherit;color:var(--e-ink);cursor:pointer}
 .ehd-opt small{color:var(--e-faint)}.ehd-opt[aria-pressed=true]{border-color:var(--e-brown);box-shadow:0 0 0 1px var(--e-brown) inset}
-.ehd-file{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:12px;border:1px dashed var(--e-gold);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.8125rem}
+.ehd-file{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:12px;border:1px dashed var(--e-gold);font-family:"LT Wave",sans-serif;font-size:.8125rem}
 .ehd-done{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 .ehd-tick{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--e-okbg);color:var(--e-ok);font-size:1.25rem}
 .ehd-toast{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:5;max-width:calc(100% - 32px);padding:10px 16px;border-radius:12px;background:var(--e-ink);color:var(--e-paper);font-size:.875rem;box-shadow:0 12px 30px -10px rgba(0,0,0,.4);animation:ehd-in .25s ease-out}
@@ -680,7 +680,7 @@
 .ehd-screen{display:flex;flex-direction:column;gap:12px}
 .ehd-screen h5{margin:0;font-size:1.5rem;font-weight:500;line-height:1.1;color:#F6EFE0}.ehd-screen h5 em{font-style:normal;color:#E2C68F}
 .ehd-plogin{display:flex;flex-direction:column;gap:8px}
-.ehd-plogin input{text-align:center;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em}
+.ehd-plogin input{text-align:center;font-family:"LT Wave",sans-serif;letter-spacing:.06em}
 .ehd-out{background:none;border:0;color:inherit;opacity:.7;font:inherit;font-size:.75rem;text-decoration:underline;cursor:pointer;min-height:32px}
 .ehd-state{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.08)}
 .ehd-state b{font-weight:500;font-size:1.0625rem}.ehd-state small{color:rgba(246,239,224,.72);line-height:1.4}
@@ -697,7 +697,7 @@
 .ehd-doc{font-family:Georgia,"Times New Roman",serif;font-size:1rem;line-height:1.75;color:#2A2215;display:flex;flex-direction:column;gap:12px;text-align:justify;hyphens:auto}
 .ehd-doc p{margin:0;text-indent:1.25em}
 .ehd-doc mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 1px;cursor:pointer;position:relative;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.ehd-doc mark::after{content:attr(data-n);position:relative;top:-.6em;margin-left:2px;font:600 .625rem/1 ui-sans-serif,system-ui,sans-serif;color:var(--e-brown)}
+.ehd-doc mark::after{content:attr(data-n);position:relative;top:-.6em;margin-left:2px;font:600 .625rem/1 "LT Wave",sans-serif;color:var(--e-brown)}
 .ehd-doc mark.on,.ehd-doc mark:focus-visible{outline:2px solid var(--e-brown);outline-offset:1px}
 .ehd-doc ::selection{background:#E2C68F}
 .ehd-side{position:sticky;top:90px;display:flex;flex-direction:column;gap:10px}

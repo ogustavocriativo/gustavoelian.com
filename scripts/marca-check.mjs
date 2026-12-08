@@ -11,8 +11,18 @@ const OFFICIAL_HUES = { "azul oficial": 222, "lima da Noite": 72 };
 const MIN_HUE_GAP = 30, MIN_TEXT = 4.5;
 
 // ---------- cor ----------
-const hex6 = h => { h = h.replace("#", ""); return h.length === 3 ? h.split("").map(c => c + c).join("") : h.slice(0, 6); };
-const rgb = h => { const x = hex6(h); return [0, 2, 4].map(i => parseInt(x.slice(i, i + 2), 16) / 255); };
+// aceita rgb(r g b), rgb(r, g, b) e, por compatibilidade, #hex; devolve [r,g,b] em 0–1 ou null
+const parse = c => {
+  c = (c || "").trim();
+  let m = /^rgba?\(\s*(\d{1,3})[\s,]+(\d{1,3})[\s,]+(\d{1,3})/i.exec(c);
+  if (m) return [m[1], m[2], m[3]].map(n => +n / 255);
+  m = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(c);
+  if (!m) return null;
+  const x = m[1].length === 3 ? m[1].split("").map(k => k + k).join("") : m[1];
+  return [0, 2, 4].map(i => parseInt(x.slice(i, i + 2), 16) / 255);
+};
+const rgb = c => parse(c);
+const fmt = c => { const v = parse(c); return v ? `rgb(${v.map(n => Math.round(n * 255)).join(" ")})` : c; };
 const lum = h => { const [r, g, b] = rgb(h).map(c => c <= .03928 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
 const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); };
 const hue = h => {
@@ -60,12 +70,12 @@ for (const f of files) {
     if (!Object.keys(subD).some(k => k.startsWith("--sub-"))) err(name, "a vaga --sub-* precisa ser definida também em html.dark (tema Noite)");
     for (const [t, s] of Object.entries(sets)) {
       const ink = s["--sub-accent-ink"], on = s["--sub-on-accent"];
-      if (!/^#[0-9a-f]{3,8}$/i.test(ink || "")) { err(name, `${t}: --sub-accent-ink deve ser um hexadecimal`); continue; }
+      if (!parse(ink)) { err(name, `${t}: --sub-accent-ink deve ser uma cor rgb(r g b)`); continue; }
       for (const [k, bgc] of Object.entries(theme[t])) {
         const c = contrast(ink, bgc);
-        (c >= MIN_TEXT ? oks : errors).push(`${name}: ${t} · --sub-accent-ink ${ink} sobre --${k} ${bgc} = ${c.toFixed(2)}:1${c >= MIN_TEXT ? "" : ` (mínimo ${MIN_TEXT})`}`);
+        (c >= MIN_TEXT ? oks : errors).push(`${name}: ${t} · --sub-accent-ink ${fmt(ink)} sobre --${k} ${fmt(bgc)} = ${c.toFixed(2)}:1${c >= MIN_TEXT ? "" : ` (mínimo ${MIN_TEXT})`}`);
       }
-      if (on) { const c = contrast(on, ink); (c >= MIN_TEXT ? oks : errors).push(`${name}: ${t} · texto ${on} sobre o botão ${ink} = ${c.toFixed(2)}:1${c >= MIN_TEXT ? "" : ` (mínimo ${MIN_TEXT})`}`); }
+      if (on) { const c = contrast(on, ink); (c >= MIN_TEXT ? oks : errors).push(`${name}: ${t} · texto ${fmt(on)} sobre o botão ${fmt(ink)} = ${c.toFixed(2)}:1${c >= MIN_TEXT ? "" : ` (mínimo ${MIN_TEXT})`}`); }
       const h = hue(ink);
       if (h === null) err(name, `${t}: a cor do app não pode ser neutra (cinza, preto ou branco)`);
       else for (const [label, ref] of Object.entries(OFFICIAL_HUES)) {
@@ -75,13 +85,13 @@ for (const f of files) {
     }
   }
 
-  // 2. #6699FF nunca em texto
-  if (/(^|[;{\s])color\s*:\s*(#6699ff|var\(--accent\))/im.test(css)) err(name, "#6699FF (--accent) usado como cor de texto; use --accent-ink ou --sub-accent-ink");
+  // 2. Azul luz (rgb 102 153 255) nunca em texto
+  if (/(^|[;{\s])color\s*:\s*(#6699ff|rgb\(\s*102[\s,]+153[\s,]+255\s*\)|var\(--accent\))/im.test(css)) err(name, "Azul luz rgb(102 153 255) (--accent) usado como cor de texto; use --accent-ink ou --sub-accent-ink");
 
-  // 3. cor solta fora de declaração de variável (a vaga e os tokens são os únicos lugares de hexadecimal)
+  // 3. cor solta fora de declaração de variável (a vaga e os tokens são os únicos lugares de cor)
   if (extname(f) === ".css" || /<style/.test(src)) {
-    const loose = css.split("\n").filter(l => /#[0-9a-f]{3,8}\b/i.test(l) && !/^\s*--[\w-]+\s*:/.test(l) && !/^\s*(\/\*|\*)/.test(l) && !/\{\s*--[\w-]+\s*:[^}]*\}/.test(l));
-    if (loose.length) warn(name, `${loose.length} linha(s) com hexadecimal solto; troque por token. Ex.: ${loose[0].trim().slice(0, 90)}`);
+    const loose = css.split("\n").filter(l => /#[0-9a-f]{3,8}\b|\brgba?\(\s*\d/i.test(l) && !/^\s*--[\w-]+\s*:/.test(l) && !/^\s*(\/\*|\*)/.test(l) && !/\{\s*--[\w-]+\s*:[^}]*\}/.test(l));
+    if (loose.length) warn(name, `${loose.length} linha(s) com cor solta; troque por token. Ex.: ${loose[0].trim().slice(0, 90)}`);
   }
 
   // 4. HTML de app: tokens, título e endosso
