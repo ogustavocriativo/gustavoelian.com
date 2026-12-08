@@ -1,0 +1,11 @@
+{
+  "name": "artig.ia",
+  "short_name": "artig.ia",
+  "icons": [
+    { "src": "artigia-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "artigia-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "theme_color": "rgb(94 108 115)",
+  "background_color": "rgb(255 252 247)",
+  "display": "standalone"
+}

@@ -36,12 +36,13 @@ def main():
         base = (AQUI / "assets" / f"{nome}.svg").read_text()
         for suf, l, a in VERSOES:
             (svgd / f"{nome}-{suf}.svg").write_text(fixa(base, l, a))
-    for f in ("artigia-logotipo-oficial.svg", "artigia-logotipo-secundaria.svg", "artigia-simbolo-oficial.svg", "artigia-icone.svg"):
+    for f in ("artigia-logotipo-oficial.svg", "artigia-logotipo-secundaria.svg", "artigia-simbolo-oficial.svg", "artigia-simbolo-secundaria.svg", "artigia-icone.svg"):
         shutil.copy(AQUI / "assets" / f, svgd / f)
     (OUT / "aura").mkdir()
     for f in ("aura-oficial.png", "aura-secundaria.png"):
         shutil.copy(AQUI / "assets" / f, OUT / "aura" / f)
     shutil.copy(AQUI / "assets" / "artigia-logotipo.svg", OUT / "codigo" / "artigia-logotipo-tema.svg")
+    shutil.copytree(AQUI / "favicon", OUT / "favicon")  # gerados por favicons.mjs + favicons.py
     for f in (AQUI / "assets" / "original").iterdir():
         shutil.copy(f, OUT / "original" / f.name)
 
@@ -75,10 +76,11 @@ LEIA_ME = """# Brand assets · artig.ia (v2 · cores oficiais)
 |---|---|
 | `logo/svg/` | Logotipo **artig.I@** e símbolo **I@**. **Oficial**: letras Branco, acento em degradê branco → Menta (de LOGO-OFC). **Secundária**: acento branco → Azul luz (de LOGO-SEC). **Sólida**: Branco + Menta, sobre Ardósia. **Positiva**: Tinta + Azul luz, sobre fundo claro. **Preto** e **branco**: uma tinta. Ícone: I@ oficial sobre a aura. |
 | `logo/png/` | Os mesmos em PNG transparente: logotipo em 150 e 600 px de altura; símbolo em 32, 192 e 512 px; ícone em 16, 32, 180, 192, 512 e 1024 px. |
+| `favicon/oficial/` · `favicon/secundaria/` | Favicons PNG das artes aprovadas. `favicon-16/32/48.png` e `favicon.ico`: símbolo **I@** sobre o núcleo da aura, cantos arredondados (o logotipo completo fica ilegível abaixo de ~120 px). `apple-touch-icon.png` (180), `artigia-192.png`, `artigia-512.png` e `artigia-1024.png`: logotipo **artig.I@** completo sobre a aura, quadrado cheio (o sistema arredonda). Use a **oficial** no site e no navegador; a secundária só onde a peça já usa a aura secundária. |
 | `aura/` | Aura oficial (Ardósia, Névoa, Azul luz) e secundária (Ardósia, Chumbo, Menta) em PNG transparente, extraídas das aplicações aprovadas. Use sobre o Papel (RGB 255 · 252 · 247). |
 | `cor/` | Paleta `.ase` (RGB) e `.csv` com RGB, Pantone, token e papel. Sem HEX e sem CMYK. |
 | `codigo/` | `artigia.json`, `sub-marca.css` (vaga do kit) e `artigia-logotipo-tema.svg` (letras `currentColor`, acento `var(--acento)`). |
-| `original/` | LOGO-OFC.svg, LOGO-SEC.svg, VETOR-FINAL.svg e aplicacoes-aura.pdf, intactos. |
+| `original/` | LOGO-OFC.svg, LOGO-SEC.svg, VETOR-FINAL.svg, aplicacoes-aura.pdf e as artes-base dos favicons (favicon-oficial.png, favicon-secundaria.png), intactos. |
 
 Regras no manual `public/marca/MANUAL_artigia_20261208.pdf`.
 

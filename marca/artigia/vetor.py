@@ -93,6 +93,12 @@ defs_of, fills_of = defs_renomeados(G_OF, E_OF, "ai-of")
     f'{cab(SVB, sw / 10, sh / 10)}\n<defs>{defs_of}</defs>\n<path fill="{BRANCO}" d="{d_of(I)}"/>\n'
     + "".join(f'<path fill="{fills_of[c]}" d="{p.d()}"/>' for c, p in AT_OF) + "\n</svg>\n")
 
+defs_se, fills_se = defs_renomeados(G_SE, E_SE, "ai-se")
+AT_SE = [(c, p) for c, p in A_SE if p.bbox()[0] > 6000]
+(AQUI / "assets/artigia-simbolo-secundaria.svg").write_text(
+    f'{cab(SVB, sw / 10, sh / 10)}\n<defs>{defs_se}</defs>\n<path fill="{BRANCO}" d="{d_of(I)}"/>\n'
+    + "".join(f'<path fill="{fills_se[c]}" d="{p.d()}"/>' for c, p in AT_SE) + "\n</svg>\n")
+
 # ícone: aura oficial em vetor (núcleo Ardósia, Azul luz no alto à direita, Névoa embaixo) + I@ oficial
 S = 1024; k = S * .54 / sw; tx = (S - sw * k) / 2 - sx0 * k; ty = (S - sh * k) / 2 - sy0 * k + S * .01
 aura = f'''<radialGradient id="ic-az" cx="78%" cy="20%" r="62%"><stop offset="0" stop-color="{AZUL_LUZ}"/><stop offset="1" stop-color="{AZUL_LUZ}" stop-opacity="0"/></radialGradient>
