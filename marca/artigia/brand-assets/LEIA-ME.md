@@ -1,16 +1,17 @@
-# Brand assets · artig.ia
+# Brand assets · artig.ia (v2 · cores oficiais)
 
 | Pasta | Conteúdo |
 |---|---|
-| `logo/svg/` | Logotipo **artig.I@** e símbolo **I@** do vetor final: positivo (letras Tinta RGB 14 · 14 · 16, acento Terracota RGB 168 · 70 · 31), negativo (letras Osso RGB 241 · 241 · 236, acento Terracota clara RGB 240 · 160 · 126), preto e branco (uma tinta). Ícone do app (I@ sobre a Noite). |
-| `logo/png/` | Os mesmos em PNG transparente. Logotipo em 150 e 600 px de altura; símbolo em 32, 192 e 512 px; ícone em 16, 32, 180, 192, 512 e 1024 px. |
-| `cor/` | Paleta `.ase` (Adobe, RGB) e `.csv` com RGB, Pantone, token e papel. Sem HEX e sem CMYK. |
-| `codigo/` | `artigia.json` (especificação), `sub-marca.css` (vaga do kit) e `artigia-logotipo-tema.svg` (letras em `currentColor`, acento em `var(--acento)`, para usar inline e trocar de tema). |
-| `original/` | `VETOR-FINAL.svg`, o vetor aprovado, intacto. |
+| `logo/svg/` | Logotipo **artig.I@** e símbolo **I@**. **Oficial**: letras Branco, acento em degradê branco → Menta (de LOGO-OFC). **Secundária**: acento branco → Azul luz (de LOGO-SEC). **Sólida**: Branco + Menta, sobre Ardósia. **Positiva**: Tinta + Azul luz, sobre fundo claro. **Preto** e **branco**: uma tinta. Ícone: I@ oficial sobre a aura. |
+| `logo/png/` | Os mesmos em PNG transparente: logotipo em 150 e 600 px de altura; símbolo em 32, 192 e 512 px; ícone em 16, 32, 180, 192, 512 e 1024 px. |
+| `aura/` | Aura oficial (Ardósia, Névoa, Azul luz) e secundária (Ardósia, Chumbo, Menta) em PNG transparente, extraídas das aplicações aprovadas. Use sobre o Papel (RGB 255 · 252 · 247). |
+| `cor/` | Paleta `.ase` (RGB) e `.csv` com RGB, Pantone, token e papel. Sem HEX e sem CMYK. |
+| `codigo/` | `artigia.json`, `sub-marca.css` (vaga do kit) e `artigia-logotipo-tema.svg` (letras `currentColor`, acento `var(--acento)`). |
+| `original/` | LOGO-OFC.svg, LOGO-SEC.svg, VETOR-FINAL.svg e aplicacoes-aura.pdf, intactos. |
 
 Regras no manual `public/marca/MANUAL_artigia_20261208.pdf`.
 
-- Logotipo: proporção 4940 : 1498 (3,3 : 1). X = altura de x. Reserva de 1 X. Mínimo 80 px / 20 mm.
-- Símbolo e ícone: mínimo 16 px. O @ é o da assinatura @gustavoelian, sem redesenho (exceção aprovada).
-- Endosso "por @gustavoelian": assinatura a 0,75 X de altura, 0,5 X abaixo do logotipo, nunca abaixo de 96 px.
-- Fonte: única e exclusivamente LT Wave. Pantone 1675 C e 1555 C são aproximações: valide no Formula Guide (coated).
+- Logotipo: 4940 : 1498 (3,3 : 1). X = altura de x. Reserva de 1 X. Mínimo 80 px / 20 mm.
+- Na aura, o logotipo branco fica sobre o núcleo escuro; o acento é a luz que a aura não tem (aura azul → Menta; aura com Menta → Azul luz).
+- Interface: ação em Ardósia no Dia (5,4 : 1) e Menta no Noite (17,7 : 1). Menta e Azul luz nunca fazem texto sobre fundo claro.
+- Fonte: única e exclusivamente LT Wave. Pantone 9520 C, 431 C, 7544 C e Cool Gray 9 C são aproximações: valide no Formula Guide (coated).

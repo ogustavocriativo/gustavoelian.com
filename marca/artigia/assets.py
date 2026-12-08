@@ -12,10 +12,11 @@ MAE = AQUI.parent / "brandbook" / "brand-assets"
 A = json.loads((AQUI / "artigia.json").read_text())
 
 TINTA, OSSO, PRETO, BRANCO = "rgb(14 14 16)", "rgb(241 241 236)", "rgb(0 0 0)", "rgb(255 255 255)"
-TERRA, TERRA_C = "rgb(168 70 31)", "rgb(240 160 126)"
+MENTA, AZUL = "rgb(204 255 204)", "rgb(102 153 255)"
 
 # versão: (sufixo, cor das letras, cor do acento)
-VERSOES = [("positivo", TINTA, TERRA), ("negativo", OSSO, TERRA_C), ("preto", PRETO, PRETO), ("branco", BRANCO, BRANCO)]
+# versões sólidas (oficial e secundária, em degradê, vêm prontas de vetor.py)
+VERSOES = [("positiva", TINTA, AZUL), ("solida", BRANCO, MENTA), ("preto", PRETO, PRETO), ("branco", BRANCO, BRANCO)]
 
 
 def fixa(svg, letras, acento):
@@ -35,9 +36,14 @@ def main():
         base = (AQUI / "assets" / f"{nome}.svg").read_text()
         for suf, l, a in VERSOES:
             (svgd / f"{nome}-{suf}.svg").write_text(fixa(base, l, a))
-    shutil.copy(AQUI / "assets" / "artigia-icone.svg", svgd / "artigia-icone.svg")
+    for f in ("artigia-logotipo-oficial.svg", "artigia-logotipo-secundaria.svg", "artigia-simbolo-oficial.svg", "artigia-icone.svg"):
+        shutil.copy(AQUI / "assets" / f, svgd / f)
+    (OUT / "aura").mkdir()
+    for f in ("aura-oficial.png", "aura-secundaria.png"):
+        shutil.copy(AQUI / "assets" / f, OUT / "aura" / f)
     shutil.copy(AQUI / "assets" / "artigia-logotipo.svg", OUT / "codigo" / "artigia-logotipo-tema.svg")
-    shutil.copy(AQUI / "assets" / "original" / "VETOR-FINAL.svg", OUT / "original" / "VETOR-FINAL.svg")
+    for f in (AQUI / "assets" / "original").iterdir():
+        shutil.copy(f, OUT / "original" / f.name)
 
     # paleta: cores próprias + neutros herdados da marca-mãe
     mae = {r["nome"]: r for r in csv.DictReader(open(MAE / "cor" / "gustavoelian-paleta.csv"), delimiter=";")}
@@ -63,6 +69,27 @@ def ase(caminho, cores):
     caminho.write_bytes(b"ASEF" + struct.pack(">HHI", 1, 0, len(cores)) + blocos)
 
 
+LEIA_ME = """# Brand assets · artig.ia (v2 · cores oficiais)
+
+| Pasta | Conteúdo |
+|---|---|
+| `logo/svg/` | Logotipo **artig.I@** e símbolo **I@**. **Oficial**: letras Branco, acento em degradê branco → Menta (de LOGO-OFC). **Secundária**: acento branco → Azul luz (de LOGO-SEC). **Sólida**: Branco + Menta, sobre Ardósia. **Positiva**: Tinta + Azul luz, sobre fundo claro. **Preto** e **branco**: uma tinta. Ícone: I@ oficial sobre a aura. |
+| `logo/png/` | Os mesmos em PNG transparente: logotipo em 150 e 600 px de altura; símbolo em 32, 192 e 512 px; ícone em 16, 32, 180, 192, 512 e 1024 px. |
+| `aura/` | Aura oficial (Ardósia, Névoa, Azul luz) e secundária (Ardósia, Chumbo, Menta) em PNG transparente, extraídas das aplicações aprovadas. Use sobre o Papel (RGB 255 · 252 · 247). |
+| `cor/` | Paleta `.ase` (RGB) e `.csv` com RGB, Pantone, token e papel. Sem HEX e sem CMYK. |
+| `codigo/` | `artigia.json`, `sub-marca.css` (vaga do kit) e `artigia-logotipo-tema.svg` (letras `currentColor`, acento `var(--acento)`). |
+| `original/` | LOGO-OFC.svg, LOGO-SEC.svg, VETOR-FINAL.svg e aplicacoes-aura.pdf, intactos. |
+
+Regras no manual `public/marca/MANUAL_artigia_20261208.pdf`.
+
+- Logotipo: 4940 : 1498 (3,3 : 1). X = altura de x. Reserva de 1 X. Mínimo 80 px / 20 mm.
+- Na aura, o logotipo branco fica sobre o núcleo escuro; o acento é a luz que a aura não tem (aura azul → Menta; aura com Menta → Azul luz).
+- Interface: ação em Ardósia no Dia (5,4 : 1) e Menta no Noite (17,7 : 1). Menta e Azul luz nunca fazem texto sobre fundo claro.
+- Fonte: única e exclusivamente LT Wave. Pantone 9520 C, 431 C, 7544 C e Cool Gray 9 C são aproximações: valide no Formula Guide (coated).
+"""
+
+
 if __name__ == "__main__":
     main()
+    (OUT / "LEIA-ME.md").write_text(LEIA_ME)
     print("brand-assets ok")

@@ -33,6 +33,12 @@ const hue = h => {
 };
 const hueGap = (a, b) => { const d = Math.abs(a - b) % 360; return Math.min(d, 360 - d); };
 
+// Exceções de matiz aprovadas pelo dono da marca. O contraste continua obrigatório.
+// O arquivo declara a exceção num comentário: "marca-check: excecao-aprovada <app>".
+const EXCECOES = [
+  { app: "artig.ia", motivo: "cores oficiais LOGO-OFC/LOGO-SEC, aprovadas em 08/12/2026" },
+];
+
 // ---------- leitura de blocos :root e html.dark ----------
 function vars(css, selector) {
   const out = {}, re = new RegExp(selector.replace(".", "\\.") + "\\s*\\{([^}]*)\\}", "g");
@@ -77,6 +83,8 @@ for (const f of files) {
       }
       if (on) { const c = contrast(on, ink); (c >= MIN_TEXT ? oks : errors).push(`${name}: ${t} · texto ${fmt(on)} sobre o botão ${fmt(ink)} = ${c.toFixed(2)}:1${c >= MIN_TEXT ? "" : ` (mínimo ${MIN_TEXT})`}`); }
       const h = hue(ink);
+      const exc = EXCECOES.find(e => new RegExp(`marca-check:\\s*excecao-aprovada\\s+${e.app.replace(".", "\\.")}`).test(src));
+      if (exc) { oks.push(`${name}: ${t} · matiz: exceção aprovada (${exc.app} · ${exc.motivo})`); continue; }
       if (h === null) err(name, `${t}: a cor do app não pode ser neutra (cinza, preto ou branco)`);
       else for (const [label, ref] of Object.entries(OFFICIAL_HUES)) {
         const g = hueGap(h, ref);

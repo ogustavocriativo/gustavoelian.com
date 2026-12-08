@@ -28,7 +28,7 @@ Um app de nível 2 troca **apenas** `--sub-accent`, `--sub-accent-ink`, `--sub-o
 - ter 4,5:1 ou mais sobre `--bg` e `--card` nos dois temas;
 - ficar a 30° ou mais de matiz do azul oficial (222°) e do lima (72°).
 
-Fonte, escala, grade, raios, neutros, componentes e movimento são herdados. Sem @ no nome nem no ícone. O ícone do app é o orbe de brilhos sobre a Noite (RGB 10 · 10 · 11). Exceção aprovada: a artig.ia, cujo logotipo vetorial (artig.I@) e ícone (I@) usam o próprio @ da assinatura, sem redesenho; regras em `marca/artigia/` e no manual `public/marca/MANUAL_artigia_20261208.pdf`. O endosso "por @gustavoelian" é obrigatório na entrada/login, no rodapé/Sobre, no título (`Nome · por Gustavo Elian`), em e-mails, PDFs e capas de link.
+Fonte, escala, grade, raios, neutros, componentes e movimento são herdados. Sem @ no nome nem no ícone. O ícone do app é o orbe de brilhos sobre a Noite (RGB 10 · 10 · 11). Exceção aprovada: a artig.ia, cujo logotipo vetorial (artig.I@) e ícone (I@) usam o próprio @ da assinatura, sem redesenho, e cujas cores oficiais (Menta, Azul luz, Ardósia, Névoa, Chumbo; vetores LOGO-OFC/LOGO-SEC) têm matiz livre no `marca:check`; regras em `marca/artigia/` e no manual `public/marca/MANUAL_artigia_20261208.pdf`. O endosso "por @gustavoelian" é obrigatório na entrada/login, no rodapé/Sobre, no título (`Nome · por Gustavo Elian`), em e-mails, PDFs e capas de link.
 
 ## Kit e verificação
 

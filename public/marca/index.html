@@ -380,23 +380,19 @@
 
         <h3>A vaga da sub-marca</h3>
         <p>O app sobrescreve só estas quatro variáveis, nos dois temas. Botão de ação, links, selos e foco passam a usar a cor do app; preto, cinza e branco continuam da marca-mãe.</p>
-<pre><code><span class="c">/* artig.ia · depois de tokens.css */</span>
+<pre><code><span class="c">/* artig.ia · depois de tokens.css · exceção aprovada: cores oficiais LOGO-OFC / LOGO-SEC */</span>
 :root{
-  --sub-accent:RGB 168 · 70 · 31;        <span class="c">/* terracota · 5,9:1 no branco */</span>
-  --sub-accent-ink:RGB 168 · 70 · 31;
+  --sub-accent:RGB 102 · 153 · 255;      <span class="c">/* Azul luz · só decorativo (ponto, acento do logotipo) */</span>
+  --sub-accent-ink:RGB 94 · 108 · 115;   <span class="c">/* Ardósia · 5,4:1 no branco */</span>
   --sub-on-accent:RGB 255 · 255 · 255;
-  --sub-glow:RGB 240 · 160 · 126;
+  --sub-glow:RGB 204 · 255 · 204;        <span class="c">/* Menta */</span>
 }
 html.dark{
-  --sub-accent:RGB 240 · 160 · 126;        <span class="c">/* versão clara para a Noite · 9,5:1 */</span>
-  --sub-accent-ink:RGB 240 · 160 · 126;
+  --sub-accent:RGB 204 · 255 · 204;
+  --sub-accent-ink:RGB 204 · 255 · 204;  <span class="c">/* Menta · 17,7:1 na Noite */</span>
   --sub-on-accent:RGB 10 · 10 · 11;
-  --sub-glow:RGB 168 · 70 · 31;
-}
-<span class="c">/* componentes do app apontam para a vaga, não para --accent-ink */</span>
-.btn.action{ background:var(--sub-accent-ink); color:var(--sub-on-accent) }
-a{ color:var(--sub-accent-ink) }
-:focus-visible{ outline-color:var(--sub-accent-ink) }</code></pre>
+  --sub-glow:RGB 102 · 153 · 255;
+}</code></pre>
 
         <h3>Na prática</h3>
         <div class="apps">
@@ -418,7 +414,7 @@ a{ color:var(--sub-accent-ink) }
               <span class="btn sub">Novo artigo</span>
               <div class="endorse">por <span class="logo" role="img" aria-label="@gustavoelian"></span></div>
             </div>
-            <p>Nível 2 · terracota na vaga, gesto do ponto no logotipo.</p>
+            <p>Nível 2 · exceção aprovada: Ardósia e Menta na ação, Azul luz e Menta no ponto e no @.</p>
           </div>
           <div class="app sub-pauta">
             <div class="screen">
@@ -446,8 +442,8 @@ a{ color:var(--sub-accent-ink) }
 <pre><code><span class="c"># copie public/marca/kit/ para o novo app e troque as 4 cores de sub-marca.css</span>
 npm run marca:check -- caminho/do/app
 
-<span class="c"># ✓ Dia · --sub-accent-ink rgb(168 70 31) sobre --bg rgb(255 255 255) = 5.90:1</span>
-<span class="c"># ✓ Noite · matiz 18° a 156° do azul oficial</span>
+<span class="c"># ✓ Dia · --sub-accent-ink rgb(94 108 115) sobre --bg rgb(255 255 255) = 5.43:1</span>
+<span class="c"># ✓ Noite · --sub-accent-ink rgb(204 255 204) sobre --bg rgb(10 10 11) = 17.66:1</span>
 <span class="c"># APROVADO · 0 erro(s), 0 aviso(s)</span></code></pre>
 
         <h3>Onde o endosso aparece</h3>
@@ -494,9 +490,9 @@ npm run marca:check -- caminho/do/app
 
 <style>
   /* Vagas de sub-marca dos exemplos (o mesmo padrão que um app real usa) */
-  .sub-artigia{--sub-accent:rgb(168 70 31);--sub-accent-ink:rgb(168 70 31);--sub-on-accent:rgb(255 255 255);--sub-glow:rgb(240 160 126)}
+  .sub-artigia{--sub-accent:rgb(102 153 255);--sub-accent-ink:rgb(94 108 115);--sub-on-accent:rgb(255 255 255);--sub-glow:rgb(204 255 204)}
   .sub-pauta{--sub-accent:rgb(107 63 196);--sub-accent-ink:rgb(107 63 196);--sub-on-accent:rgb(255 255 255);--sub-glow:rgb(185 162 242)}
-  html.dark .sub-artigia{--sub-accent:rgb(240 160 126);--sub-accent-ink:rgb(240 160 126);--sub-on-accent:rgb(10 10 11);--sub-glow:rgb(168 70 31)}
+  html.dark .sub-artigia{--sub-accent:rgb(204 255 204);--sub-accent-ink:rgb(204 255 204);--sub-on-accent:rgb(10 10 11);--sub-glow:rgb(102 153 255)}
   html.dark .sub-pauta{--sub-accent:rgb(185 162 242);--sub-accent-ink:rgb(185 162 242);--sub-on-accent:rgb(10 10 11);--sub-glow:rgb(107 63 196)}
 </style>
 <script>

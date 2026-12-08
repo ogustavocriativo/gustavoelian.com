@@ -1,21 +1,32 @@
-# Relatório de QA · manual artig.ia · 08/12/2026
+# Relatório de QA · manual artig.ia v2 · 08/12/2026
 
-**Resultado: 0 erros.** 32 páginas 1920 × 1080, PDF com fontes embutidas: só LT Wave (Light, Regular, Medium).
+**Resultado: 0 erros.** 33 páginas de 1920 × 1080. O PDF embute só a LT Wave.
+
+## O que mudou na v2 (cores oficiais)
+- A paleta vem dos vetores LOGO-OFC e LOGO-SEC e das auras de `aplicacoes-aura.pdf`, medida nas camadas originais:
+  - Menta 204 255 204;
+  - Azul luz 102 153 255;
+  - Ardósia 94 108 115;
+  - Névoa 108 129 158;
+  - Chumbo 128 128 128;
+  - Papel 255 252 247.
+- A terracota foi retirada de todo o sistema: manual, kit, /marca, brand book-mãe e assets.
+- Os degradês do ponto e do @ foram copiados dos originais, sem redesenho.
+- Página nova, 2.02 Aura, com a regra de cruzamento: aura azul acende Menta, aura com Menta acende Azul luz.
+- Capa, aberturas, índice e colofão passaram a usar o Papel com a aura.
+- Kit: ação em Ardósia no Dia e Menta no Noite. `marca:check` ganhou exceção de matiz declarada para a artig.ia; o contraste continua obrigatório. Resultado: aprovado.
 
 ## Corrigido nesta rodada
-- 1.01: fluxo de 7 etapas vazava da margem direita; virou grade 4 + 3, com a conferência humana em destaque (2 colunas).
-- 1.03 e 1.01: negritos que quebravam linha geravam sobreposição; texto reescrito.
-- 1.06: versões passavam da margem inferior; logotipo reduzido para 420 px.
-- 1.07: cartão Negativo vazava à direita; grade com `minmax(0,1fr)` e endosso recalculado (0,75 X / 0,5 X).
-- 1.09: o erro "Trocar o @" usava fonte serifada do sistema; agora usa o @ digitado em LT Wave.
-- Kit (`public/marca/kit`): texto "artig.ia" e orbe trocados pelo vetor final (logotipo via `<symbol>`, ícone SVG). `npm run marca:check`: aprovado, 0 erros.
+- As auras tinham bordas retas: aplicada uma máscara radial.
+- A paleta sobrepunha a nota de rodapé: grade e textos reajustados.
+- Em 2.06, negritos que quebravam de linha se sobrepunham: texto reescrito.
+- O post quadrado tinha texto branco sobre a borda clara: refeito como na peça oficial, com o logotipo no núcleo.
 
 ## Avisos mantidos (justificados)
-- p15 (2.02): "Aa" em 3,4 : 1 e 2,1 : 1 são as combinações proibidas para texto, mostradas de propósito.
-- p28 (4.05): "Nova aba" em 4,3 : 1 é a reprodução da aba do navegador.
-- p30 (4.07): "APROVADO" em 3,3 : 1 é a saída do terminal reproduzida.
-- p9 e demais: "fonte pequena" são legendas de 17 a 22 px numa página de 1920 px.
+- p16 (2.03): "Aa" em 4,0, 2,8 e 1,1 : 1 são as combinações proibidas para texto, mostradas de propósito.
+- p29 (4.05): "Nova aba" é a reprodução da aba do navegador.
+- "Fonte pequena": legendas de 16 a 22 px numa página de 1920 px.
 
-## Observações
-- O @ do vetor tem o corte vertical à direita do desenho original (igual ao @ da assinatura). Não é erro de recorte.
-- Pantone 1675 C e 1555 C são aproximações por conversão.
+## A confirmar
+- Os Pantone são aproximados: 9520 C (Menta), 431 C (Ardósia), 7544 C (Névoa) e Cool Gray 9 C (Chumbo).
+- Versões derivadas, sem peça de referência: positiva (Tinta + Azul luz), sólida (Ardósia) e a regra de ação Ardósia/Menta na interface.

@@ -15,7 +15,7 @@ button{font:inherit;color:inherit}
 [hidden]{display:none!important}
 
 /* logotipo do app: vetor (symbol #ai-logo), letras na tinta, acento na cor da vaga */
-.wm{display:block;height:28px;width:auto;aspect-ratio:4940/1498;color:var(--ink);--acento:var(--sub-accent-ink)}
+.wm{display:block;height:28px;width:auto;aspect-ratio:4940/1498;color:var(--ink);--acento:var(--sub-logo-acento,var(--sub-accent-ink))}
 .wm-a{display:block;line-height:0;border-radius:var(--r-sm)}
 /* ícone do app: arquivo fixo (fundo Noite), igual nos dois temas */
 .app-ic{flex:none;display:block;width:44px;height:44px}

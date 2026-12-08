@@ -9,16 +9,15 @@
     "tipo": "app com marca própria, endossado",
     "titulo": "artig.ia · por Gustavo Elian",
     "endosso": "por @gustavoelian",
-    "excecao_arroba": "Único app autorizado a usar o @: o 'a' de IA é o @ da assinatura @gustavoelian, sem redesenho."
+    "excecao_arroba": "Único app autorizado a usar o @ e o Azul luz da marca-mãe: o 'a' de IA é o @ da assinatura @gustavoelian, sem redesenho; o Azul luz é a ponte de cor."
   },
   "logotipo": {
-    "arquivo": "artigia-logotipo.svg",
-    "origem": "assets/original/VETOR-FINAL.svg (vetor final aprovado)",
+    "origem": "assets/original/LOGO-OFC.svg · LOGO-SEC.svg",
     "leitura": "artig.ia",
     "desenho": "artig.I@",
     "camadas": {
-      "letras": "neutras (Tinta ou Osso)",
-      "acento": "ponto e @ (Terracota no Dia, Terracota clara no Noite)"
+      "letras": "Branco",
+      "acento": "ponto e @ em degradê radial: branco → Menta (oficial) ou branco → Azul luz (secundária)"
     },
     "proporcao": "4940 : 1498 (3,3 : 1)",
     "X": "altura de x (881 de 1498 unidades)",
@@ -26,42 +25,114 @@
     "minimo": {
       "digital": "80 px de largura",
       "impresso": "20 mm de largura"
-    }
+    },
+    "arquivos": {
+      "oficial": "artigia-logotipo-oficial.svg (de LOGO-OFC)",
+      "secundaria": "artigia-logotipo-secundaria.svg (de LOGO-SEC)",
+      "tema": "artigia-logotipo.svg"
+    },
+    "versoes": [
+      "oficial (aura azul)",
+      "secundária (aura grafite)",
+      "sólida (Ardósia)",
+      "positiva (Tinta + Azul luz)",
+      "mono preto",
+      "mono branco"
+    ]
   },
   "icone": {
     "arquivo": "artigia-icone.svg",
     "forma": "quadrado de cantos 22,7%",
-    "fundo": "Noite",
-    "simbolo": "I em Osso, @ em Terracota clara, 56% da largura",
+    "fundo": "aura em vetor: Ardósia, Azul luz, Névoa",
+    "simbolo": "I Branco, @ branco → Menta, 54% da largura",
     "minimo": "16 px"
   },
   "cores": {
     "especificacao": "Somente RGB (tela e código) e Pantone (impressão, Formula Guide coated). Sem HEX e sem CMYK.",
     "pantone_nota": "Referências Pantone aproximadas por conversão; validar no Formula Guide (coated) antes de imprimir.",
+    "origem": "assets/original/LOGO-OFC.svg, LOGO-SEC.svg e aplicacoes-aura.pdf",
     "proprias": [
       {
-        "nome": "Terracota",
+        "nome": "Menta",
         "rgb": [
-          168,
-          70,
-          31
+          204,
+          255,
+          204
         ],
-        "pantone": "1675 C",
-        "token": "--sub-accent-ink (Dia) · --sub-accent (Dia)",
-        "papel": "ação, link e acento do logotipo (ponto e @) no Dia (10%)"
+        "pantone": "9520 C",
+        "grupo": "acento",
+        "token": "acento oficial · --sub-accent-ink (Noite)",
+        "papel": "acento oficial e ação no Noite"
       },
       {
-        "nome": "Terracota clara",
+        "nome": "Azul luz",
         "rgb": [
-          240,
-          160,
-          126
+          102,
+          153,
+          255
         ],
-        "pantone": "1555 C",
-        "token": "--sub-accent-ink (Noite) · --sub-glow (Dia)",
-        "papel": "ação e acento do logotipo no Noite; brilho no Dia"
+        "pantone": "2718 C",
+        "grupo": "acento",
+        "token": "acento secundário · --sub-accent (Dia)",
+        "papel": "acento secundário; ponte com a mãe"
+      },
+      {
+        "nome": "Ardósia",
+        "rgb": [
+          94,
+          108,
+          115
+        ],
+        "pantone": "431 C",
+        "grupo": "aura",
+        "token": "--sub-accent-ink (Dia)",
+        "papel": "núcleo da aura e ação no Dia"
+      },
+      {
+        "nome": "Névoa",
+        "rgb": [
+          108,
+          129,
+          158
+        ],
+        "pantone": "7544 C",
+        "grupo": "aura",
+        "token": "aura oficial",
+        "papel": "base da aura oficial"
+      },
+      {
+        "nome": "Chumbo",
+        "rgb": [
+          128,
+          128,
+          128
+        ],
+        "pantone": "Cool Gray 9 C",
+        "grupo": "aura",
+        "token": "aura secundária",
+        "papel": "base da aura secundária"
+      },
+      {
+        "nome": "Papel",
+        "rgb": [
+          255,
+          252,
+          247
+        ],
+        "pantone": "sem tinta (papel)",
+        "grupo": "fundo",
+        "token": "fundo das peças",
+        "papel": "fundo das peças com aura"
       }
     ],
+    "letras": {
+      "nome": "Branco",
+      "rgb": [
+        255,
+        255,
+        255
+      ]
+    },
     "herdadas": [
       "Branco",
       "Cinza cartão",
@@ -72,14 +143,16 @@
       "Osso"
     ],
     "contraste": {
-      "Terracota sobre Branco": 5.9,
-      "Terracota sobre Cinza cartão": 5.37,
-      "Branco sobre Terracota": 5.9,
-      "Terracota clara sobre Noite": 9.46,
-      "Terracota clara sobre Grafite Noite": 8.79,
-      "Noite sobre Terracota clara": 9.46,
-      "Terracota sobre Noite": 3.36,
-      "Terracota clara sobre Branco": 2.09
+      "Ardósia sobre Branco": 5.43,
+      "Ardósia sobre Cinza cartão": 4.94,
+      "Branco sobre Ardósia": 5.43,
+      "Menta sobre Noite": 17.66,
+      "Menta sobre Grafite Noite": 16.42,
+      "Noite sobre Menta": 17.66,
+      "Azul luz sobre Noite": 7.13,
+      "Branco sobre Névoa": 3.98,
+      "Azul luz sobre Branco": 2.78,
+      "Menta sobre Branco": 1.12
     }
   },
   "tipografia": {
@@ -118,5 +191,14 @@
     "arquivo": "artigia-simbolo.svg",
     "desenho": "I@, recortado do vetor final",
     "minimo": "16 px"
+  },
+  "aura": {
+    "oficial": "Ardósia + Névoa + Azul luz sobre Papel · acento Menta",
+    "secundaria": "Ardósia + Chumbo + Menta sobre Papel · acento Azul luz",
+    "regra": "o acento é sempre a luz que a aura não tem; logotipo branco sobre o núcleo escuro",
+    "arquivos": [
+      "aura-oficial.png",
+      "aura-secundaria.png"
+    ]
   }
 }

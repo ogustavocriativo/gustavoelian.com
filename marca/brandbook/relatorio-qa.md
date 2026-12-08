@@ -35,4 +35,4 @@ Corrigido nesta rodada:
 1. **Pantone é aproximação** calculada a partir do RGB. Valide no Formula Guide (coated) antes de imprimir; a gráfica separa a partir do Pantone.
 2. **Aplicações não cobertas nesta versão:** papelaria completa (papel timbrado, envelope), caderno, sinalização, banners, fundo de palco e vídeo (vinheta, lower third). Entram na v1.1 quando houver demanda real.
 3. **Formulário de fotos não gerado:** o manual usa 17 fotos reais do acervo, já recortadas. Ele só será necessário se um fornecedor precisar produzir fotos novas.
-4. **Decisões a confirmar com o dono da marca:** mínimo de 96 px / 25 mm; reserva de 0,5 X; terracota para o artig.ia; artig.ia como nível 2 (endossado).
+4. **Decisões a confirmar com o dono da marca:** mínimo de 96 px / 25 mm; reserva de 0,5 X; cores do artig.ia (substituídas pelas oficiais LOGO-OFC/LOGO-SEC em 08/12/2026); artig.ia como nível 2 (endossado).

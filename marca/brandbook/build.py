@@ -375,11 +375,11 @@ def appcard(nome, cor, corn, gl, kpi, n, btn, end, icone=None):
       <span class="pill" style="color:{cor};background:{cor}1F">{kpi}</span><strong>{n}</strong><span class="btn-a" style="background:{cor};color:{corn}">{btn}</span><div class="ap-e">{end}</div></div></div>'''
 normativo("03", "3.09", "Apps próprios", "Muda o nome e uma cor. O resto é herdado.",
   '''<p>O app de nível 2 troca só a <b>vaga da sub-marca</b>: quatro variáveis de cor (--sub-*), definidas para Dia e Noite. Fonte, escala, grade, raios, neutros, componentes e movimento vêm da marca-mãe.</p>
-  <p>A cor do app passa em <b>4,5 : 1</b> nos dois temas e fica a <b>30° ou mais</b> do azul oficial e do lima. O @ não entra no nome nem no ícone (exceção aprovada: <b>artig.ia</b>, que usa o próprio @ da assinatura, sem redesenho); o endosso "por @gustavoelian" é obrigatório na entrada, no rodapé, no título e nos e-mails.</p>''',
+  <p>A cor do app passa em <b>4,5 : 1</b> nos dois temas e fica a <b>30° ou mais</b> do azul oficial e do lima. O @ não entra no nome nem no ícone (exceção aprovada: <b>artig.ia</b>, que usa o próprio @ da assinatura e o Azul luz como ponte de cor); o endosso "por @gustavoelian" é obrigatório na entrada, no rodapé, no título e nos e-mails.</p>''',
   '<div class="aps">' +
   appcard("Studio", "#2F5FD0", "#FFFFFF", "#9DB8FF", "3 propostas abertas", "R$ 12.480", "Novo orçamento", "Studio · Gustavo Elian") +
-  appcard(ai_svg("artigia-logotipo.svg", "height:40px;width:auto;aspect-ratio:4940/1498;color:var(--ink);--acento:#A8461F"), "#A8461F", "#FFFFFF", "#F0A07E", "2 rascunhos", "148", "Novo artigo", "por " + LOGO("", "height:14px;vertical-align:-2px"), ai_svg("artigia-icone.svg", "width:56px;height:56px")) +
-  '</div><p class="cap">Nível 1 usa a cor oficial · nível 2 usa a vaga (terracota sugerida para o artig.ia, 5,9 : 1)</p>',
+  appcard(ai_svg("artigia-logotipo.svg", "height:40px;width:auto;aspect-ratio:4940/1498;color:var(--ink);--acento:#6699FF"), "#5E6C73", "#FFFFFF", "#CCFFCC", "2 rascunhos", "148", "Novo artigo", "por " + LOGO("", "height:14px;vertical-align:-2px"), ai_svg("artigia-icone.svg", "width:56px;height:56px")) +
+  '</div><p class="cap">Nível 1 usa a cor oficial · nível 2 usa a vaga (artig.ia: exceção aprovada, Ardósia 5,4 : 1 na ação e Azul luz no acento)</p>',
   spec("Vaga", "--sub-accent · --sub-accent-ink · --sub-on-accent · --sub-glow") + spec("Ícone", "orbe de brilhos sobre a Noite · artig.ia: símbolo I@"))
 
 normativo("03", "3.10", "Kit e verificação", "Começa certo e não sai do trilho.",
@@ -387,11 +387,10 @@ normativo("03", "3.10", "Kit e verificação", "Começa certo e não sai do tril
   <p>Antes de publicar, <b>npm run marca:check</b> reprova contraste baixo, matiz perto do azul ou do lima, vaga sem Noite, Azul luz em texto, página sem tokens, título fora do padrão e falta de endosso.</p>''',
   '''<div class="term"><div class="tt"><i></i><i></i><i></i></div><pre>$ npm run marca:check -- apps/artigia
 
-✓ Dia · --sub-accent-ink rgb(168 70 31) sobre --bg rgb(255 255 255) = 5.90:1
-✓ Dia · --sub-accent-ink rgb(168 70 31) sobre --card rgb(244 244 245) = 5.37:1
-✓ Dia · matiz 17° a 155° do azul oficial
-✓ Noite · --sub-accent-ink rgb(240 160 126) sobre --bg rgb(10 10 11) = 9.46:1
-✓ Noite · matiz 18° a 54° do lima da Noite
+✓ Dia · --sub-accent-ink rgb(94 108 115) sobre --bg rgb(255 255 255) = 5.43:1
+✓ Dia · --sub-accent-ink rgb(94 108 115) sobre --card rgb(244 244 245) = 4.94:1
+✓ Noite · --sub-accent-ink rgb(204 255 204) sobre --bg rgb(10 10 11) = 17.66:1
+✓ matiz: exceção aprovada (artig.ia · cores oficiais)
 
 <b>APROVADO</b> · 0 erro(s), 0 aviso(s)
 

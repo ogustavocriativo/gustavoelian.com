@@ -1,20 +1,24 @@
 /* =====================================================================
    VAGA DA SUB-MARCA · o único arquivo que um app próprio (nível 2) edita.
-   Troque as 4 cores abaixo, nos dois temas, e rode a verificação:
+   Troque as cores abaixo, nos dois temas, e rode a verificação:
      node scripts/marca-check.mjs caminho/do/sub-marca.css
    Regras (manual §11): 4,5:1 ou mais sobre --bg e --card nos dois temas;
    matiz a 30° ou mais do azul oficial (222°) e do lima da Noite (72°).
-   Este exemplo é a terracota sugerida para o artig.ia.
+   Este exemplo é a artig.ia, com as cores oficiais (LOGO-OFC / LOGO-SEC):
+   Ardósia e Menta na ação, Azul luz e Menta no acento do logotipo.
+   marca-check: excecao-aprovada artig.ia (matiz livre; contraste continua obrigatório)
    ===================================================================== */
 :root{
-  --sub-accent:rgb(168 70 31);
-  --sub-accent-ink:rgb(168 70 31);
+  --sub-accent:rgb(102 153 255);        /* Azul luz: ponto do rótulo, só decorativo */
+  --sub-accent-ink:rgb(94 108 115);     /* Ardósia: texto, link e botão no Dia */
   --sub-on-accent:rgb(255 255 255);
-  --sub-glow:rgb(240 160 126);
+  --sub-glow:rgb(204 255 204);          /* Menta */
+  --sub-logo-acento:rgb(102 153 255);   /* ponto e @ do logotipo no Dia */
 }
 html.dark{
-  --sub-accent:rgb(240 160 126);
-  --sub-accent-ink:rgb(240 160 126);
+  --sub-accent:rgb(204 255 204);
+  --sub-accent-ink:rgb(204 255 204);    /* Menta: ação no Noite */
   --sub-on-accent:rgb(10 10 11);
-  --sub-glow:rgb(168 70 31);
+  --sub-glow:rgb(102 153 255);
+  --sub-logo-acento:rgb(204 255 204);
 }

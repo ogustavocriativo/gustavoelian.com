@@ -1,9 +1,28 @@
-/* Camada artig.ia sobre a grade do brand book @gustavoelian. Cores só em RGB. Família única: LT Wave. */
-.pagina{--lima:rgb(168 70 31);--terra:rgb(168 70 31);--terra-c:rgb(240 160 126)}
-.capa,.abre,.indice,.colofao{--lima:rgb(240 160 126)}
+/* Camada artig.ia sobre a grade do brand book @gustavoelian. Cores só em RGB. Família única: LT Wave.
+   Paleta oficial (LOGO-OFC / LOGO-SEC): Menta 204 255 204 · Azul luz 102 153 255 · Ardósia 94 108 115 · Névoa 108 129 158 · Chumbo 128 128 128 · Papel 255 252 247.
+   --acao   = ação no Dia (Ardósia, 5,4:1 sobre branco) · --acao-n = ação no Noite (Menta, 17,7:1 sobre a Noite) */
+.pagina{--lima:rgb(102 153 255);--acao:rgb(94 108 115);--acao-n:rgb(204 255 204);--azul-luz:rgb(102 153 255);--menta:rgb(204 255 204);--ardosia:rgb(94 108 115);--papel:rgb(255 252 247)}
 .ref::before{box-shadow:none}
-.glow.g1{background:radial-gradient(closest-side,rgba(240,160,126,.42),rgba(168,70,31,.2) 55%,transparent 75%)}
-.glow.g2{background:radial-gradient(closest-side,rgba(168,70,31,.4),transparent 70%)}
+
+/* páginas de aura: Papel + aura oficial/secundária (camadas extraídas de aplicacoes-aura.pdf) */
+.capa,.abre,.indice,.colofao{background:var(--papel);color:var(--ink);--lima:rgb(94 108 115)}
+.abre .cab,.indice .cab{border-color:var(--line);color:var(--ink3)}
+.abre .cab .ass i,.indice .cab .ass i{color:var(--ink3)}
+.abre .cab nav span.on,.indice .cab nav span.on{color:var(--ink)}
+.abre .cab nav b,.indice .cab nav b{background:rgb(255 255 255);color:var(--ink)}
+.aura{position:absolute;pointer-events:none;background:url(assets/aura-oficial.png) center/contain no-repeat;-webkit-mask:radial-gradient(closest-side,rgb(0 0 0) 62%,rgb(0 0 0 / 0) 100%);mask:radial-gradient(closest-side,rgb(0 0 0) 62%,rgb(0 0 0 / 0) 100%)}
+.aura.sec{background-image:url(assets/aura-secundaria.png)}
+.glow{display:none}
+.capa-top,.capa-base p{color:var(--ink2)}
+.capa-top{color:var(--ink3)}
+.abre .num{color:rgb(255 255 255);left:150px;top:200px;font-size:500px}
+.abre-txt p{color:var(--ink2)}
+.abre-txt li{background:rgb(255 255 255);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.ind-n{color:var(--ardosia)}
+.ind-col ol{color:var(--ink2)}
+.col-t .ref{color:var(--ink3)}
+.col-t p,.col-l{color:var(--ink2)}
+.col-l .lg{color:var(--ink)}
 
 /* marca */
 .ai-logo{display:block;width:100%}
@@ -28,10 +47,10 @@
 .fluxo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .fluxo .et.hum{grid-column:span 2}
 .et{background:var(--card);border-radius:20px;padding:20px 14px;min-height:184px;display:flex;flex-direction:column;justify-content:space-between}
-.et span{font-size:48px;font-weight:300;color:var(--terra);line-height:1}
+.et span{font-size:48px;font-weight:300;color:var(--acao);line-height:1}
 .et b{font-size:20px;font-weight:500;line-height:1.25}
 .et.hum{background:var(--noite);color:var(--osso)}
-.et.hum span{color:var(--terra-c)}
+.et.hum span{color:var(--acao-n)}
 
 /* 1.02 herança */
 .her{display:grid;grid-template-columns:1fr 1fr;gap:20px}
@@ -42,13 +61,13 @@
 .hr li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--ink3)}
 .hr.own{background:var(--noite);color:var(--osso)}
 .hr.own small{color:rgb(166 167 159)}
-.hr.own li::before{background:var(--terra-c)}
+.hr.own li::before{background:var(--acao-n)}
 
 /* 1.03 anatomia */
 .ai-anat{position:relative;padding-bottom:150px}
 .ai-anat .anat-k{bottom:auto;top:calc(100% - 118px)}
-.ai-anat .anat-k.ponto{border-color:var(--terra)}
-.ai-anat .anat-k.ponto b{color:var(--terra)}
+.ai-anat .anat-k.ponto{border-color:var(--acao)}
+.ai-anat .anat-k.ponto b{color:var(--acao)}
 
 /* 1.04 construção */
 .ai-cons{padding:56px 130px 64px 56px}
@@ -107,19 +126,19 @@
 .tp.row{flex-direction:row;justify-content:space-between;align-items:flex-end}
 .tp.row>div{display:flex;flex-direction:column;gap:10px}
 .eb{font-size:18px;font-weight:500;letter-spacing:.12em;color:var(--ink2)}
-.eb.dot::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--terra);margin-right:10px;vertical-align:3px}
+.eb.dot::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acao);margin-right:10px;vertical-align:3px}
 .btn-t,.b-a,.b-s{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:999px;font-size:20px;font-weight:500}
-.btn-t,.b-a{background:var(--terra);color:rgb(255 255 255)}
+.btn-t,.b-a{background:var(--acao);color:rgb(255 255 255)}
 .b-s{background:rgb(236 236 238);color:var(--ink)}
 
 /* 2.04 componentes */
 .ai-comp{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .cp{background:var(--card);border-radius:24px;padding:26px 28px;display:flex;flex-direction:column;gap:20px}
 .cp-r{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-.pil{display:inline-flex;align-items:center;padding:6px 16px;border-radius:999px;font-size:18px;font-weight:500;background:rgb(245 233 228);color:var(--terra)}
+.pil{display:inline-flex;align-items:center;padding:6px 16px;border-radius:999px;font-size:18px;font-weight:500;background:rgb(236 238 239);color:var(--acao)}
 .campo{display:flex;flex-direction:column;gap:8px;font-size:18px;color:var(--ink2)}
-.campo div{position:relative;min-height:52px;display:flex;align-items:center;padding:0 16px;border-radius:12px;background:rgb(255 255 255);color:var(--ink);font-size:20px;outline:2px solid var(--terra)}
-.campo i{display:inline-block;width:2px;height:24px;background:var(--terra);margin-left:2px}
+.campo div{position:relative;min-height:52px;display:flex;align-items:center;padding:0 16px;border-radius:12px;background:rgb(255 255 255);color:var(--ink);font-size:20px;outline:2px solid var(--acao)}
+.campo i{display:inline-block;width:2px;height:24px;background:var(--acao);margin-left:2px}
 .kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .kp div{background:rgb(255 255 255);border-radius:16px;padding:14px}
 .kp small{display:block;font-size:13px;font-weight:500;letter-spacing:.06em;color:var(--ink3)}
@@ -130,21 +149,21 @@
 .es{background:var(--card);border-radius:20px;padding:22px 22px 18px;display:flex;flex-direction:column;gap:12px;align-items:flex-start;min-height:140px}
 .es small{font-size:18px;line-height:1.35;color:var(--ink2)}
 .pil.neutro{background:rgb(236 236 238);color:var(--ink2)}
-.pil.ativo{background:rgb(245 233 228);color:var(--terra)}
-.pil.humano{background:transparent;color:var(--terra);box-shadow:inset 0 0 0 1.5px var(--terra)}
+.pil.ativo{background:rgb(236 238 239);color:var(--acao)}
+.pil.humano{background:transparent;color:var(--acao);box-shadow:inset 0 0 0 1.5px var(--acao)}
 .pil.feito{background:transparent;color:var(--ink2);box-shadow:inset 0 0 0 1.5px rgb(185 187 194)}
 .ests.dk{margin-top:16px;grid-template-columns:repeat(4,1fr);background:var(--noite);border-radius:24px;padding:18px}
 .ests.dk .es{background:rgb(20 20 22);min-height:0;padding:18px}
 .ests.dk .pil.neutro{background:rgb(38 38 42);color:rgb(166 167 159)}
-.ests.dk .pil.ativo{background:rgb(46 37 34);color:var(--terra-c)}
-.ests.dk .pil.humano{color:var(--terra-c);box-shadow:inset 0 0 0 1.5px var(--terra-c)}
+.ests.dk .pil.ativo{background:rgb(33 38 34);color:var(--acao-n)}
+.ests.dk .pil.humano{color:var(--acao-n);box-shadow:inset 0 0 0 1.5px var(--acao-n)}
 
 /* 3.03 mensagens */
 .msgs{display:flex;flex-direction:column;gap:14px}
 .mg{background:var(--card);border-radius:24px;padding:22px 28px;display:flex;flex-direction:column;gap:4px;border-left:6px solid rgb(185 187 194)}
 .mg b{font-size:26px;font-weight:500}
 .mg span{font-size:22px;color:var(--ink2)}
-.mg.aviso{border-color:var(--terra)}
+.mg.aviso{border-color:var(--acao)}
 .mg.erro{border-color:rgb(180 35 53)}
 .mg.sucesso{border-color:rgb(23 121 74)}
 
@@ -155,11 +174,11 @@
 /* 4.04 documento */
 .docs{position:relative;height:100%}
 .doc{position:absolute;left:0;top:20px;width:520px;aspect-ratio:210/297;background:rgb(255 255 255);border-radius:6px;padding:44px 52px;display:flex;flex-direction:column;gap:16px;box-shadow:0 0 0 1px var(--line),0 30px 60px -24px rgba(0,0,0,.35);font-size:15px;line-height:1.55;color:var(--ink2)}
-.doc-f{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-radius:8px;background:rgb(245 233 228);color:var(--terra);font-size:13px;font-weight:500;letter-spacing:.04em}
+.doc-f{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-radius:8px;background:rgb(236 238 239);color:var(--acao);font-size:13px;font-weight:500;letter-spacing:.04em}
 .doc-f .ai-logo{width:90px}
 .doc h5{margin:14px 0 4px;font-size:24px;font-weight:400;line-height:1.2;color:var(--ink)}
 .doc p{margin:0}
-.doc u{text-decoration:none;color:var(--terra);box-shadow:inset 0 -2px 0 var(--terra);font-weight:500}
+.doc u{text-decoration:none;color:var(--acao);box-shadow:inset 0 -2px 0 var(--acao);font-weight:500}
 .doc-r{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--ink3)}
 .dr{display:flex;align-items:center;gap:8px}
 .doc.limpo{left:auto;right:0;top:150px;width:420px;font-size:13px}
@@ -181,14 +200,69 @@
 
 /* 4.06 divulgação */
 .ai-post{gap:16px}
-.glow-ai{position:absolute;width:520px;height:520px;right:-180px;bottom:-200px;border-radius:50%;background:radial-gradient(closest-side,rgba(240,160,126,.55),rgba(168,70,31,.25) 55%,transparent 75%);filter:blur(30px)}
-.glow-ai.b{right:auto;left:-220px;top:-240px;bottom:auto}
+.ai-post{background:rgb(98 112 128);color:var(--ink)}
+.ai-post.sq{background:var(--papel)}
+.sq-l{position:absolute;left:18%;right:18%;top:50%;transform:translateY(-50%)}
+.sq-e{position:absolute!important;left:50%;bottom:28%;transform:translateX(-50%);font-size:14px}
+.glow-ai{position:absolute;inset:-12%;background:url(assets/aura-oficial.png) center/cover no-repeat}
+.glow-ai.b{inset:0;background:url(assets/aura-secundaria.png) center/100% no-repeat}
 .ps-ai{position:relative;width:200px}
-.ai-post h4{font-size:52px}
-.ai-post .rot i{background:var(--terra-c)}
+.ai-post h4{font-size:52px;color:rgb(255 255 255)}
+.ai-post .rot{color:rgb(255 255 255)}
+.ai-post .ps-endo{color:rgb(255 255 255)}
+.ai-post .rot i{background:var(--acao-n)}
 .ps-endo{position:relative;display:flex;align-items:center;gap:10px;font-size:18px;color:rgb(166 167 159)}
 .ai-post.sq{width:400px;aspect-ratio:1;justify-content:space-between}
 .ai-ol{position:relative;display:flex;flex-direction:column;gap:4px;font-size:22px}
 .ai-ol li{display:flex;gap:14px}
-.ai-ol b{width:20px;color:var(--terra-c);font-weight:500}
+.ai-ol b{width:20px;color:var(--acao-n);font-weight:500}
 .ps-ai.bt{width:auto}
+
+/* ===== v2 · aura e cores oficiais ===== */
+.ai-capa{left:560px;top:420px;width:820px}
+.capa-endo{color:var(--ink2)}
+.capa-endo .mae{color:var(--ink)}
+/* 1.03 anatomia sobre aura */
+.ai-anat .anat-bg{position:absolute;left:-70px;right:-70px;top:-150px;height:520px;border-radius:32px;background:var(--papel) url(assets/aura-oficial.png) center/110% auto no-repeat}
+.ai-anat>.ai-logo{position:relative}
+/* 1.06 versões */
+.ai-vers{grid-template-columns:repeat(3,1fr);top:400px}
+.ai-vers .v{padding:48px 48px 32px;border-radius:28px}
+.ai-vers .v p{font-size:20px}
+.v-of{background:rgb(98 116 136) url(assets/aura-oficial.png) 45% 45%/190% auto no-repeat;color:rgb(255 255 255)}
+.v-se{background:rgb(112 118 120) url(assets/aura-secundaria.png) 55% 40%/190% auto no-repeat;color:rgb(255 255 255)}
+.v-ar{background:rgb(94 108 115);color:rgb(255 255 255)}
+.v-po{background:rgb(255 255 255);box-shadow:inset 0 0 0 2px rgb(230 230 234);color:var(--ink)}
+.v-mp{background:rgb(230 230 234);color:rgb(0 0 0)}
+.v-mb{background:rgb(46 47 51);color:rgb(255 255 255)}
+.v-of p,.v-se p{text-shadow:0 1px 12px rgba(60 70 80 / .5)}
+/* 1.07 endosso sobre aura */
+.en-b.au{background:var(--papel) url(assets/aura-oficial.png) center/140% auto no-repeat}
+.en-b.au small{color:rgb(255 255 255)}
+/* 1.09 */
+.e-n.ar{background:rgb(94 108 115)}
+.e-n.pa{background:rgb(255 252 247)}
+/* 2.01 paleta v2 */
+.ai-pal.v2{grid-template-columns:2.2fr 1fr;top:360px;bottom:200px}
+.ai-pal.v2 .ai-prop{grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr}
+.ai-pal.v2 .pc.big{padding:24px 24px 20px}
+.ai-pal.v2 .pc.big b{font-size:34px}
+.ai-pal.v2 .pc small{font-size:16px;line-height:1.35;margin-top:8px}
+.ai-pal.v2 .pc dl{margin-top:12px}
+.ai-pal.v2 .hc{padding:14px}
+.ai-pal.v2 .pc:last-child{box-shadow:inset 0 0 0 2px rgb(230 230 234)}
+.ai-pal.v2 .hcs{grid-template-columns:1fr 1fr}
+/* 2.02 aura */
+.auras{position:absolute;left:112px;right:112px;top:400px;bottom:112px;display:grid;grid-template-columns:1fr 1fr 1.05fr;gap:24px}
+.au-c{display:flex;flex-direction:column;gap:20px}
+.au-q{position:relative;flex:1;border-radius:28px;overflow:hidden;background:var(--papel);box-shadow:inset 0 0 0 1px var(--line)}
+.au-q .aura{inset:-8%!important}
+.au-l{position:absolute;left:50%;top:50%;width:62%;transform:translate(-50%,-50%)}
+.au-t{display:flex;flex-direction:column;gap:6px;font-size:20px;color:var(--ink2)}
+.au-t b{font-size:26px;font-weight:500;color:var(--ink)}
+.sw{display:flex;align-items:center;gap:8px;margin-top:8px}
+.sw i{width:36px;height:36px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0 0 0 / .08)}
+.sw em{font-style:normal;color:var(--ink3);margin:0 4px}
+.au-r{display:flex;flex-direction:column;gap:14px;font-size:20px;line-height:1.4;color:var(--ink2)}
+.au-r li{background:var(--card);border-radius:22px;padding:20px 24px}
+.au-r b{display:block;font-size:22px;font-weight:500;color:var(--ink);margin-bottom:4px}
