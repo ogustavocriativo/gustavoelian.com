@@ -10,6 +10,7 @@ Site publicado no Netlify. Nada vai ao ar sem o comando explícito de deploy.
 | `/app` | App de orçamentos para o celular. Pode ser adicionado à tela de início do iPhone e é protegido por senha. |
 | `/<nome-codigo>` | Proposta do cliente, ex.: `gustavoelian.com/ana-beatriz-rocha-jw4`. |
 | `/api/...` | Funções do servidor: orçamentos, arquivos, PDFs, pagamentos e interações. |
+| `/marca/` | Manual de marca para interface e `tokens.css`, a fonte única da ID (resumo em `MARCA.md`). |
 
 ## Fluxo
 

@@ -1,0 +1,102 @@
+/* =====================================================================
+   @gustavoelian · tokens oficiais da marca (v1.0 · dez/2026)
+   Fonte única da identidade em interface. Site, Studio, propostas e
+   apps próprios importam ESTE arquivo; nada de copiar valores soltos.
+
+     <link rel="stylesheet" href="https://gustavoelian.com/marca/tokens.css">
+
+   Camadas:
+     1. primitivos  (--ge-*)    valores brutos; não use direto no componente
+     2. semânticos  (--bg, --ink, --accent-ink...)  o que o código usa
+     3. sub-marca   (--sub-*)   o único espaço que um app próprio pode trocar
+   Temas: claro "Dia" (padrão) e escuro "Noite" (<html class="dark">).
+   Manual completo: https://gustavoelian.com/marca/
+   ===================================================================== */
+
+/* Fontes: URLs absolutas para funcionar em outros domínios (o CDN libera CORS em /fonts/*). */
+@font-face{font-family:"LT Wave";src:url(https://gustavoelian.com/fonts/LTWave-Light.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"LT Wave";src:url(https://gustavoelian.com/fonts/LTWave-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"LT Wave";src:url(https://gustavoelian.com/fonts/LTWave-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"LT Wave";src:url(https://gustavoelian.com/fonts/LTWave-Bold.otf) format("opentype");font-weight:700;font-display:swap}
+@font-face{font-family:"Alisiya Display";src:url(https://gustavoelian.com/fonts/AlisiyaDisplay.otf) format("opentype");font-display:swap}
+
+:root{
+  /* ---------- 1. primitivos ---------- */
+  --ge-white:#FFFFFF;
+  --ge-gray-50:#F6F6F7;  --ge-gray-100:#F4F4F5; --ge-gray-200:#ECECEE; --ge-gray-300:#E6E6EA; --ge-gray-400:#D6D6DC;
+  --ge-gray-600:#6B6E76; --ge-gray-700:#55575E; --ge-gray-950:#0E0E10;
+  --ge-blue-300:#9DB8FF; --ge-blue-400:#6699FF; --ge-blue-600:#2F5FD0; --ge-ice:#E6F0FC;
+  --ge-night-950:#0A0A0B; --ge-night-900:#141416; --ge-night-850:#1C1C1F; --ge-night-800:#26262A;
+  --ge-bone:#F1F1EC; --ge-stone-400:#A6A79F; --ge-stone-500:#8A8B84;
+  --ge-lime-400:#C5DD63; --ge-lime-300:#D3EA77; --ge-olive-700:#56631C;
+  --ge-pink-300:#E7B3D8; --ge-mint-300:#A9E8D4;
+  --ge-green-700:#17794A; --ge-amber-800:#8A5A00; --ge-red-700:#B42335;
+  --ge-green-300:#6FD39B; --ge-amber-300:#E8B85A; --ge-red-300:#FF8A93;
+
+  /* ---------- 2. semânticos · Dia (60 branco · 30 cinza/grafite · 10 azul) ---------- */
+  --bg:var(--ge-white);          /* 60: fundo */
+  --card:var(--ge-gray-100);     /* 30: cartões, região comum */
+  --card-2:var(--ge-gray-200);
+  --line:var(--ge-gray-300);
+  --ink:var(--ge-gray-950);      /* texto e botão primário · 19,3:1 */
+  --ink-2:var(--ge-gray-700);    /* texto de apoio · 7,2:1 */
+  --ink-3:var(--ge-gray-600);    /* legenda · 5,1:1 (mín. 4,5) */
+  --on-ink:var(--ge-white);
+  --accent:var(--ge-blue-400);   /* 10: SÓ decorativo (ponto, brilho). 2,8:1: nunca texto */
+  --accent-ink:var(--ge-blue-600); /* 10: texto, link, botão de ação · 5,7:1 */
+  --on-accent:var(--ge-white);
+  --surface-ice:var(--ge-ice);   /* faixa azul-gelo de destaque */
+  --ok:var(--ge-green-700); --warn:var(--ge-amber-800); --danger:var(--ge-red-700);
+  --glow-1:var(--ge-blue-300); --glow-2:var(--ge-pink-300); --glow-3:var(--ge-mint-300);
+
+  /* ---------- 3. sub-marca (apps próprios trocam SÓ isto; ver manual §11) ---------- */
+  --sub-accent:var(--accent);
+  --sub-accent-ink:var(--accent-ink);
+  --sub-on-accent:var(--on-accent);
+  --sub-glow:var(--glow-1);
+
+  /* ---------- tipografia · LT Wave · Perfect Fourth (1,333) base 17 ---------- */
+  --font:"LT Wave","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --font-display:var(--font);
+  --hand:"Alisiya Display","Arial Narrow",sans-serif; /* sem acentos: só palavras sem acento */
+  --t-xs:.8125rem;  /* 13 legenda, eyebrow */
+  --t-sm:.9375rem;  /* 15 botão, menu */
+  --t-md:1.0625rem; /* 17 corpo */
+  --t-lg:1.375rem;  /* 22 lead */
+  --t-xl:1.75rem;   /* 28 título de card */
+  --t-2xl:clamp(2rem,5.4vw,3.5rem);   /* 32→56 título de seção */
+  --t-3xl:clamp(2.75rem,9vw,6.5rem);  /* 44→104 display */
+  --lh-tight:1.02; --lh-body:1.55; --track-display:-.035em; --track-eyebrow:.12em;
+
+  /* ---------- espaço · grade de 8 pt ---------- */
+  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px; --s-7:48px; --s-8:64px; --s-9:96px; --s-10:120px;
+  --gap:clamp(8px,1vw,12px);
+  --pad:max(16px,env(safe-area-inset-left,0px));
+  --wrap:1280px;
+  --touch:44px;
+
+  /* ---------- forma ---------- */
+  --r-lg:clamp(24px,3.2vw,36px); --r-md:20px; --r-sm:12px; --r-pill:999px;
+  --shadow-float:0 30px 80px -20px rgba(10,12,20,.45);
+  --shadow-soft:0 14px 34px -22px rgba(20,22,30,.28);
+
+  /* ---------- movimento ---------- */
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --dur-1:.2s; --dur-2:.35s; --dur-3:.8s;
+
+  color-scheme:light;
+}
+
+/* ---------- semânticos · Noite (60 preto · 30 grafite · 10 lima) ---------- */
+html.dark{
+  --bg:var(--ge-night-950); --card:var(--ge-night-900); --card-2:var(--ge-night-850); --line:var(--ge-night-800);
+  --ink:var(--ge-bone);        /* 17,5:1 */
+  --ink-2:var(--ge-stone-400); /* 8,2:1 */
+  --ink-3:var(--ge-stone-500); /* 5,8:1 */
+  --on-ink:var(--ge-night-950);
+  --accent:var(--ge-lime-400); --accent-ink:var(--ge-lime-300); --on-accent:var(--ge-night-950); /* 13:1 */
+  --surface-ice:var(--ge-night-850);
+  --ok:var(--ge-green-300); --warn:var(--ge-amber-300); --danger:var(--ge-red-300);
+  --glow-1:var(--ge-lime-400); --glow-2:var(--ge-olive-700); --glow-3:var(--ge-lime-300);
+  color-scheme:dark;
+}

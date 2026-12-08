@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Manual de marca · Gustavo Elian</title>
+<meta name="description" content="Manual de identidade de @gustavoelian para interface: tokens, logotipo, cor, tipografia, componentes e regras para apps próprios com marca própria.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="/marca/tokens.css">
+<link rel="stylesheet" href="/marca/marca.css">
+<script>try{if(localStorage.getItem('ge-marca-tema')==='dark')document.documentElement.classList.add('dark')}catch(_){}</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="id" href="/" aria-label="Gustavo Elian, ir para o site"><span class="logo" aria-hidden="true"></span><small>Manual de marca</small></a>
+    <button class="theme" id="theme" type="button" aria-pressed="false"><i aria-hidden="true"></i><span><span class="long">Ver no tema </span><span class="nm">Noite</span></span></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">Identidade em interface · v1.0</span>
+    <h1>Um sistema, <em>muitas telas.</em></h1>
+    <p class="lead">As regras para desenhar e programar qualquer tela de @gustavoelian (site, Studio, propostas, PDFs, e-mails) e para os apps próprios que têm nome e cor próprios, mas vestem a identidade oficial.</p>
+    <div class="meta">
+      <span class="tag">Fonte única: <code>/marca/tokens.css</code></span>
+      <span class="tag">Grade de 8 pt</span>
+      <span class="tag">WCAG 2.1 AA</span>
+      <span class="tag">Dezembro de 2026</span>
+    </div>
+  </section>
+
+  <div class="layout">
+    <nav class="toc" aria-label="Seções do manual">
+      <ol>
+        <li><a href="#uso"><span>00</span>Como usar</a></li>
+        <li><a href="#essencia"><span>01</span>Essência</a></li>
+        <li><a href="#logo"><span>02</span>Logotipo</a></li>
+        <li><a href="#cor"><span>03</span>Cor</a></li>
+        <li><a href="#tipo"><span>04</span>Tipografia</a></li>
+        <li><a href="#grade"><span>05</span>Grade e forma</a></li>
+        <li><a href="#componentes"><span>06</span>Componentes</a></li>
+        <li><a href="#movimento"><span>07</span>Movimento</a></li>
+        <li><a href="#imagem"><span>08</span>Imagem e ícones</a></li>
+        <li><a href="#voz"><span>09</span>Voz</a></li>
+        <li><a href="#a11y"><span>10</span>Acessibilidade</a></li>
+        <li><a href="#apps"><span>11</span>Apps próprios</a></li>
+        <li><a href="#entrega"><span>12</span>Checklist</a></li>
+      </ol>
+    </nav>
+
+    <div>
+      <!-- 00 -->
+      <section class="sec" id="uso">
+        <header>
+          <span class="eyebrow">00 · Como usar</span>
+          <h2>Um arquivo manda em tudo</h2>
+          <p class="lead">Toda cor, fonte, espaço, raio e curva de animação mora em <code>tokens.css</code>. O código usa os nomes semânticos e nunca escreve um hexadecimal solto.</p>
+        </header>
+        <div class="grid g3">
+          <div class="card"><h4>1. Importe</h4><p>Ponha o <code>&lt;link&gt;</code> de <code>https://gustavoelian.com/marca/tokens.css</code> antes do CSS do projeto. As fontes vêm junto.</p></div>
+          <div class="card"><h4>2. Use os semânticos</h4><p><code>var(--ink)</code>, <code>var(--card)</code>, <code>var(--accent-ink)</code>. Os primitivos <code>--ge-*</code> só existem para montar os semânticos.</p></div>
+          <div class="card"><h4>3. Troque só o permitido</h4><p>App próprio muda apenas as quatro variáveis <code>--sub-*</code> (seção 11). Todo o resto é herdado.</p></div>
+        </div>
+<pre><code>&lt;link rel="stylesheet" href="https://gustavoelian.com/marca/tokens.css"&gt;
+&lt;link rel="stylesheet" href="/seu-app.css"&gt;
+
+<span class="c">/* seu-app.css: certo */</span>
+.card{ background:var(--card); border-radius:var(--r-lg); padding:var(--s-5) }
+<span class="c">/* errado: valor solto não acompanha o tema Noite nem as próximas versões */</span>
+.card{ background:#F4F4F5; border-radius:28px; padding:22px }</code></pre>
+      </section>
+
+      <!-- 01 -->
+      <section class="sec" id="essencia">
+        <header>
+          <span class="eyebrow">01 · Essência</span>
+          <h2>Pesquisa antes do desenho</h2>
+          <p class="lead">Gustavo Elian é designer e pesquisador. A interface precisa parecer isso: clara, calma e com um porquê por trás de cada decisão.</p>
+        </header>
+        <div class="grid g3">
+          <div class="card"><h4>Clareza</h4><p>Uma ideia por tela e uma ação principal por bloco. Se precisa de legenda para entender, o layout ainda não está pronto.</p></div>
+          <div class="card"><h4>Rigor</h4><p>Grade de 8 pt, escala tipográfica fixa e contraste medido. Nada fica "no olho".</p></div>
+          <div class="card"><h4>Calor</h4><p>Cantos generosos, texto leve e brilhos difusos. Técnico sem ser frio.</p></div>
+        </div>
+        <h3>Como isso aparece na tela</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>Princípio</th><th>Na prática</th></tr></thead>
+          <tbody>
+            <tr><td>Figura e fundo</td><td>Fundo branco absoluto (60%) e muito espaço vazio. O conteúdo é a figura.</td></tr>
+            <tr><td>Região comum</td><td>Coisas relacionadas ficam no mesmo cartão cinza com raio grande, sem bordas extras.</td></tr>
+            <tr><td>Similaridade</td><td>Mesma função, mesmo componente: todo primário é pílula preta, todo link é azul.</td></tr>
+            <tr><td>Continuidade</td><td>Tudo alinha à grade de 8 pt e a leitura desce até uma única chamada principal.</td></tr>
+            <tr><td>Fechamento</td><td>Esqueletos de carregamento, seta circular e cartões inteiros clicáveis.</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <!-- 02 -->
+      <section class="sec" id="logo">
+        <header>
+          <span class="eyebrow">02 · Logotipo</span>
+          <h2>Assinatura e símbolo</h2>
+          <p class="lead">A assinatura <strong>@gustavoelian</strong> é a marca principal. O <strong>@</strong> sozinho é o símbolo, usado onde não cabe a assinatura: favicon, avatar e selo.</p>
+        </header>
+        <div class="grid g2">
+          <figure class="card"><div class="stage"><span class="logo" style="width:min(320px,100%)" aria-label="Assinatura @gustavoelian" role="img"></span></div><figcaption class="cap">Assinatura · tinta sobre fundo claro</figcaption></figure>
+          <figure class="card"><div class="stage night"><span class="logo" style="width:min(320px,100%)" aria-label="Assinatura em versão clara" role="img"></span></div><figcaption class="cap">Assinatura · osso (#F1F1EC) sobre Noite</figcaption></figure>
+          <figure class="card"><div class="stage ice"><span class="at" style="width:88px" aria-label="Símbolo @" role="img"></span></div><figcaption class="cap">Símbolo · favicon, avatar e ícone da marca-mãe</figcaption></figure>
+          <figure class="card"><div class="stage"><span style="display:flex;flex-direction:column;align-items:center;gap:8px;font-size:var(--t-xs);color:var(--ink-3)"><span class="logo" style="width:96px;color:var(--ink)" role="img" aria-label="Assinatura no tamanho mínimo"></span>96 px · tamanho mínimo</span></div><figcaption class="cap">Abaixo de 96 px de largura (25 mm no impresso), use o símbolo.</figcaption></figure>
+        </div>
+        <h3>Área de proteção e cor</h3>
+        <p>Em volta da assinatura fica livre um espaço igual à <strong>metade da altura do @</strong>. Ela só aparece em três cores: tinta (<code>--ink</code>), branco e osso no tema Noite. No código, use sempre a máscara do arquivo oficial pintada com <code>currentColor</code>. Não redesenhe nem exporte versões coloridas.</p>
+<pre><code>.logo{ width:150px; aspect-ratio:902/166; background:currentColor;
+  -webkit-mask:url(https://gustavoelian.com/img/logo_gustavo.png) center/contain no-repeat;
+          mask:url(https://gustavoelian.com/img/logo_gustavo.png) center/contain no-repeat }</code></pre>
+        <h3>Não faça</h3>
+        <div class="grid g3">
+          <div class="rule no"><b>Esticar ou inclinar</b>Mantenha a proporção 902:166.</div>
+          <div class="rule no"><b>Pintar de azul ou lima</b>A cor de ação é da interface, não da marca.</div>
+          <div class="rule no"><b>Recriar em outra fonte</b>A assinatura é desenhada; não é texto digitado.</div>
+          <div class="rule no"><b>Aplicar sobre foto sem véu</b>Use o cartão ou um véu escuro de pelo menos 60%.</div>
+          <div class="rule no"><b>Usar o @ em outra marca</b>O símbolo é exclusivo da marca-mãe (veja a seção 11).</div>
+          <div class="rule no"><b>Contorno, sombra ou brilho</b>A assinatura sempre aparece chapada.</div>
+        </div>
+      </section>
+
+      <!-- 03 -->
+      <section class="sec" id="cor">
+        <header>
+          <span class="eyebrow">03 · Cor</span>
+          <h2>60 · 30 · 10, em dois temas</h2>
+          <p class="lead"><strong>Dia</strong> é o padrão: branco, cinza e grafite, com o azul só na ação. <strong>Noite</strong> é a versão escura: preto, grafite e lima. Os mesmos nomes de token servem aos dois.</p>
+        </header>
+        <div class="bar" aria-label="Proporção 60-30-10 do tema atual">
+          <span style="flex:6;background:var(--bg);color:var(--ink-2)">60 · fundo</span>
+          <span style="flex:3;background:var(--card-2);color:var(--ink-2)">30 · cartão e texto</span>
+          <span style="flex:1;background:var(--accent-ink);color:var(--on-accent)">10</span>
+        </div>
+        <h3>Tema Dia</h3>
+        <div class="grid g4 keep">
+          <div class="sw"><div class="chip" style="background:#FFFFFF;box-shadow:inset 0 0 0 1px #E6E6EA"></div><div class="info"><b>--bg</b>#FFFFFF · fundo</div></div>
+          <div class="sw"><div class="chip" style="background:#F4F4F5"></div><div class="info"><b>--card</b>#F4F4F5 · cartões</div></div>
+          <div class="sw"><div class="chip" style="background:#0E0E10;color:#fff">19,3:1</div><div class="info"><b>--ink</b>#0E0E10 · texto, primário</div></div>
+          <div class="sw"><div class="chip" style="background:#55575E;color:#fff">7,2:1</div><div class="info"><b>--ink-2</b>#55575E · apoio</div></div>
+          <div class="sw"><div class="chip" style="background:#6B6E76;color:#fff">5,1:1</div><div class="info"><b>--ink-3</b>#6B6E76 · legenda</div></div>
+          <div class="sw"><div class="chip" style="background:#2F5FD0;color:#fff">5,7:1</div><div class="info"><b>--accent-ink</b>#2F5FD0 · ação, link</div></div>
+          <div class="sw"><div class="chip" style="background:#6699FF;color:#0E0E10">2,8:1</div><div class="info"><b>--accent</b>#6699FF · só decorativo</div></div>
+          <div class="sw"><div class="chip" style="background:#E6F0FC"></div><div class="info"><b>--surface-ice</b>#E6F0FC · faixa de destaque</div></div>
+        </div>
+        <h3>Tema Noite</h3>
+        <div class="grid g4 keep">
+          <div class="sw"><div class="chip" style="background:#0A0A0B"></div><div class="info"><b>--bg</b>#0A0A0B · fundo</div></div>
+          <div class="sw"><div class="chip" style="background:#141416"></div><div class="info"><b>--card</b>#141416 · cartões</div></div>
+          <div class="sw"><div class="chip" style="background:#F1F1EC;color:#0A0A0B">17,5:1</div><div class="info"><b>--ink</b>#F1F1EC · texto</div></div>
+          <div class="sw"><div class="chip" style="background:#C5DD63;color:#0A0A0B">13,1:1</div><div class="info"><b>--accent</b>#C5DD63 · ação e foco</div></div>
+        </div>
+        <h3>Regras</h3>
+        <div class="grid g2">
+          <div class="rule"><b>Azul de texto é --accent-ink</b>#2F5FD0 passa em AA (5,7:1). Use em link, botão azul e destaque no título.</div>
+          <div class="rule no"><b>#6699FF nunca em texto</b>Com 2,8:1 no branco, fica só para o ponto do eyebrow, brilhos e ilustração.</div>
+          <div class="rule"><b>Um acento por tela</b>O azul (ou o lima, na Noite) marca a ação principal. Se tudo é azul, nada é.</div>
+          <div class="rule"><b>Estado não depende só de cor</b>Sucesso, alerta e erro (<code>--ok</code>, <code>--warn</code>, <code>--danger</code>) sempre vêm com ícone ou texto.</div>
+          <div class="rule"><b>Cases vestem a cor do cliente</b>Na página de um projeto, painel e tinta vêm do tema do projeto em <code>projects.json</code>. Moldura, tipografia e botões continuam da marca.</div>
+          <div class="rule no"><b>Sem degradê na tinta</b>Degradê só nos brilhos de fundo e no primário do tema Noite (oliva → lima).</div>
+        </div>
+      </section>
+
+      <!-- 04 -->
+      <section class="sec" id="tipo">
+        <header>
+          <span class="eyebrow">04 · Tipografia</span>
+          <h2>LT Wave, do título ao rodapé</h2>
+          <p class="lead">Uma família só, em quatro pesos, numa escala Perfect Fourth (×1,333) com base de 17 px. Títulos são leves (300) e apertados; o peso fica para rótulos e botões.</p>
+        </header>
+        <div>
+          <div class="type-row"><small>Display · --t-3xl<br>300 · −0,035em</small><span class="s" style="font-size:var(--t-3xl);font-weight:300;letter-spacing:-.035em;line-height:1.02">Ei, sou o Gustavo</span></div>
+          <div class="type-row"><small>H2 · --t-2xl<br>300</small><span class="s" style="font-size:var(--t-2xl);font-weight:300;letter-spacing:-.035em;line-height:1.02">Trabalhos realizados</span></div>
+          <div class="type-row"><small>H3 · --t-xl 28<br>400</small><span class="s" style="font-size:var(--t-xl);letter-spacing:-.02em;line-height:1.1">Universo Instituto Demian</span></div>
+          <div class="type-row"><small>Lead · --t-lg 22<br>300</small><span class="s" style="font-size:var(--t-lg);font-weight:300;color:var(--ink-2);line-height:1.45">Os cases completos mostram o processo.</span></div>
+          <div class="type-row"><small>Corpo · --t-md 17<br>400 · 1,55</small><span class="s">Conte o que você precisa. Eu monto a proposta com escopo, prazo e investimento.</span></div>
+          <div class="type-row"><small>Botão · --t-sm 15<br>500</small><span class="s" style="font-size:var(--t-sm);font-weight:500">Falar no WhatsApp</span></div>
+          <div class="type-row"><small>Eyebrow · --t-xs 13<br>500 · caixa alta · +0,12em</small><span class="eyebrow">Projetos</span></div>
+          <div class="type-row"><small>Manuscrita · Alisiya<br>só sem acento</small><span class="s" style="font-family:var(--hand);font-size:1.75rem;color:var(--ink-3)">com pitadas de historiografia</span></div>
+        </div>
+        <h3>Regras</h3>
+        <div class="grid g2">
+          <div class="rule"><b>Linhas equilibradas</b>Todo título, parágrafo e botão leva <code>text-wrap:balance</code>. Nada de palavra sozinha na última linha.</div>
+          <div class="rule"><b>Destaque com cor, não com peso</b>No título, a parte importante vai em <code>--accent-ink</code> com o mesmo peso 300.</div>
+          <div class="rule no"><b>Alisiya com acento</b>A fonte manuscrita não tem acentos: use só em palavras sem acento, como assinatura.</div>
+          <div class="rule no"><b>Outras famílias</b>Fontes de cliente só aparecem dentro dos cases, nunca na interface da marca.</div>
+        </div>
+      </section>
+
+      <!-- 05 -->
+      <section class="sec" id="grade">
+        <header>
+          <span class="eyebrow">05 · Grade e forma</span>
+          <h2>Tudo múltiplo de 8</h2>
+          <p class="lead">Espaços em passos de 8 pt (4 só para ajuste fino), conteúdo até 1280 px, margem lateral de 16 px no celular e cantos arredondados que crescem com a tela.</p>
+        </header>
+        <div class="card">
+          <div class="space">
+            <div><i style="--w:4px"></i>--s-1 4</div><div><i style="--w:8px"></i>--s-2 8</div><div><i style="--w:12px"></i>--s-3 12</div><div><i style="--w:16px"></i>--s-4 16</div><div><i style="--w:24px"></i>--s-5 24</div><div><i style="--w:32px"></i>--s-6 32</div><div><i style="--w:48px"></i>--s-7 48</div><div><i style="--w:64px"></i>--s-8 64</div>
+          </div>
+        </div>
+        <div class="tbl-wrap" style="margin-top:var(--gap)"><table class="tbl wide">
+          <thead><tr><th>Token</th><th>Valor</th><th>Uso</th></tr></thead>
+          <tbody>
+            <tr><td>--r-lg</td><td>24 → 36 px</td><td>Cartões, seções, mídia</td></tr>
+            <tr><td>--r-md</td><td>20 px</td><td>Blocos internos, amostras, folhas</td></tr>
+            <tr><td>--r-sm</td><td>12 px</td><td>Campos, itens de menu</td></tr>
+            <tr><td>--r-pill</td><td>999 px</td><td>Botões, filtros, selos</td></tr>
+            <tr><td>Aninhado</td><td>raio de fora − respiro</td><td>Imagem dentro de cartão com 8 px de respiro: <code>calc(var(--r-lg) - 8px)</code></td></tr>
+            <tr><td>--touch</td><td>44 px</td><td>Altura mínima de qualquer alvo de toque</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <!-- 06 -->
+      <section class="sec" id="componentes">
+        <header>
+          <span class="eyebrow">06 · Componentes</span>
+          <h2>Peças de referência</h2>
+          <p class="lead">Estes são os componentes do site, desenhados com os tokens. Um app novo começa copiando estas peças, não inventando outras.</p>
+        </header>
+        <h3>Botões</h3>
+        <div class="card"><div class="row">
+          <a class="btn dark" href="#componentes">Orçar um projeto</a>
+          <a class="btn blue" href="#componentes">Preciso de tudo!</a>
+          <a class="btn" href="#componentes">Ver portfólio</a>
+          <a class="btn line" href="#componentes">Cancelar</a>
+          <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div></div>
+        <div class="tbl-wrap" style="margin-top:var(--gap)"><table class="tbl wide">
+          <thead><tr><th>Variante</th><th>Quando</th><th>Limite</th></tr></thead>
+          <tbody>
+            <tr><td>Primário · preto</td><td>A ação principal da tela: orçar, conversar, aprovar.</td><td>1 por área visível</td></tr>
+            <tr><td>Ação · azul</td><td>A escolha mais ampla de um grupo ou uma confirmação de sistema (aplicar, salvar).</td><td>1 por grupo</td></tr>
+            <tr><td>Secundário · cinza</td><td>Caminhos alternativos.</td><td>Livre</td></tr>
+            <tr><td>Contorno</td><td>Cancelar, voltar, ações neutras em folhas e diálogos.</td><td>Livre</td></tr>
+          </tbody>
+        </table></div>
+        <h3>Filtros, cartão de projeto e campo</h3>
+        <div class="grid g2">
+          <div class="card" style="display:flex;flex-direction:column;gap:16px">
+            <div class="filters" role="group" aria-label="Exemplo de filtros">
+              <button type="button" aria-pressed="true">Todos<span>8</span></button><button type="button" aria-pressed="false">Web · IA · Dev<span>6</span></button><button type="button" aria-pressed="false">Branding<span>4</span></button>
+            </div>
+            <label class="field">E-mail<input type="email" placeholder="voce@empresa.com" autocomplete="off"><small>Usado só para enviar a proposta.</small></label>
+          </div>
+          <div class="card" style="display:grid;place-items:center">
+            <div class="work">
+              <div class="media"><span class="badge">Case completo</span></div>
+              <div class="body"><small>Branding · Embalagem · Web</small><b>Fazenda Encantada</b></div>
+              <div class="foot"><span class="tag">2026</span><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+            </div>
+          </div>
+        </div>
+        <h3>Folha de escolha</h3>
+        <div class="card" style="display:grid;place-items:center">
+          <div class="sheet" role="group" aria-label="Exemplo de folha de escolha">
+            <span class="eyebrow">Antes de rolar</span>
+            <h4>O que você está buscando?</h4>
+            <div class="opt"><i></i>Preciso criar uma marca</div>
+            <div class="opt"><i></i>Preciso de um site</div>
+            <a class="btn blue" href="#componentes">Preciso de tudo!</a>
+          </div>
+        </div>
+        <p style="margin-top:16px">No celular, folhas sobem da base (alcance do polegar) com cantos de 28 px. No computador, viram um cartão centralizado. Sempre têm botão de fechar com 44 px e fecham com Esc.</p>
+      </section>
+
+      <!-- 07 -->
+      <section class="sec" id="movimento">
+        <header>
+          <span class="eyebrow">07 · Movimento</span>
+          <h2>Rápido para responder, lento para revelar</h2>
+        </header>
+        <div class="tbl-wrap"><table class="tbl wide">
+          <thead><tr><th>Token</th><th>Valor</th><th>Uso</th></tr></thead>
+          <tbody>
+            <tr><td>--ease</td><td>cubic-bezier(.2,.8,.2,1)</td><td>A única curva da marca: sai rápido e assenta devagar.</td></tr>
+            <tr><td>--dur-1</td><td>200 ms</td><td>Resposta ao toque: hover (sobe 2 px), pressão (escala .98)</td></tr>
+            <tr><td>--dur-2</td><td>350 ms</td><td>Folhas, menus e trocas de estado</td></tr>
+            <tr><td>--dur-3</td><td>800 ms</td><td>Entrada de seção na rolagem e zoom lento de imagem</td></tr>
+          </tbody>
+        </table></div>
+        <div class="grid g2" style="margin-top:var(--gap)">
+          <div class="rule"><b>Só transform e opacity</b>Animações a 60 fps, sem mexer em largura, altura ou posição de layout.</div>
+          <div class="rule"><b>Respeite o sistema</b>Com <code>prefers-reduced-motion</code>, tudo para (duração de 0,01 ms) e o conteúdo aparece direto.</div>
+        </div>
+      </section>
+
+      <!-- 08 -->
+      <section class="sec" id="imagem">
+        <header>
+          <span class="eyebrow">08 · Imagem e ícones</span>
+          <h2>Foto real, ícone de linha</h2>
+        </header>
+        <div class="grid g3">
+          <div class="card"><h4>Fotografia</h4><p>Pessoas e trabalho reais, nunca banco de imagem. No tema Noite, retratos em preto e branco com brilho lima atrás.</p></div>
+          <div class="card"><h4>Mídia de case</h4><p>16:10 nos cartões, com recorte e zoom definidos no Studio. O selo "Case completo" fica no canto superior esquerdo.</p></div>
+          <div class="card"><h4>Ícones</h4><p>Linha de 1,8 a 2 px, pontas arredondadas, grade de 24 px, cor <code>currentColor</code>. Sem ícones preenchidos misturados.</p></div>
+          <div class="card"><h4>Brilhos</h4><p>Manchas desfocadas em <code>--glow-1/2/3</code> atrás do conteúdo, sempre sutis (até 40% de opacidade).</p></div>
+          <div class="card"><h4>Capa de link</h4><p>1200 × 630, título em LT Wave Light, conteúdo dentro da área segura da miniatura do WhatsApp.</p></div>
+          <div class="card"><h4>Texto alternativo</h4><p>Toda imagem com conteúdo tem <code>alt</code> que descreve o que se vê. Decorativas levam <code>alt=""</code>.</p></div>
+        </div>
+      </section>
+
+      <!-- 09 -->
+      <section class="sec" id="voz">
+        <header>
+          <span class="eyebrow">09 · Voz</span>
+          <h2>Primeira pessoa, frase curta, sem jargão</h2>
+          <p class="lead">Quem fala é o Gustavo, direto com "você". O texto explica o que acontece e o que a pessoa ganha.</p>
+        </header>
+        <div class="grid g2">
+          <div class="rule"><b>"Conte o que você precisa. Eu monto a proposta com escopo, prazo e investimento."</b>Diz quem faz o quê e o que vem depois.</div>
+          <div class="rule no"><b>"Soluções inovadoras e disruptivas para alavancar seu negócio."</b>Promete tudo e não diz nada.</div>
+          <div class="rule"><b>Botão diz a ação</b>"Orçar um projeto", "Aplicar recorte", "Falar no WhatsApp". Nunca "Clique aqui" ou "OK".</div>
+          <div class="rule"><b>Separadores da marca</b>Use "·" entre itens ("Branding · Embalagem · Web") e dois-pontos para explicar. Evite travessão.</div>
+          <div class="rule"><b>Erro que ajuda</b>"Esse e-mail parece incompleto: falta o @." Diz o problema e o conserto, sem culpar.</div>
+          <div class="rule"><b>Português do Brasil</b>Datas em "18 de outubro de 2026", valores em "R$ 3.690,00", horários em 24 h.</div>
+        </div>
+      </section>
+
+      <!-- 10 -->
+      <section class="sec" id="a11y">
+        <header>
+          <span class="eyebrow">10 · Acessibilidade</span>
+          <h2>WCAG 2.1 AA é o piso</h2>
+        </header>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>Critério</th><th>Regra da marca</th></tr></thead>
+          <tbody>
+            <tr><td>Contraste de texto</td><td>Pelo menos 4,5:1 (3:1 para texto acima de 24 px). Todos os pares de tinta deste manual passam nos dois temas.</td></tr>
+            <tr><td>Foco</td><td>Contorno de 2 px em <code>--accent-ink</code>, afastado 3 px. Nunca <code>outline:none</code> sem substituto.</td></tr>
+            <tr><td>Toque</td><td>Alvos com 44 × 44 px no mínimo e 8 px entre eles.</td></tr>
+            <tr><td>Semântica</td><td><code>lang="pt-BR"</code>, um <code>h1</code> por página, botões são <code>&lt;button&gt;</code> e links são <code>&lt;a&gt;</code>.</td></tr>
+            <tr><td>Estados</td><td><code>aria-pressed</code> nos filtros, <code>aria-expanded</code> nos menus, <code>aria-live</code> nas listas que mudam.</td></tr>
+            <tr><td>Celular</td><td>Respeite <code>env(safe-area-inset-*)</code>. Nada de rolagem horizontal na página.</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <!-- 11 -->
+      <section class="sec" id="apps">
+        <header>
+          <span class="eyebrow">11 · Apps próprios</span>
+          <h2>Marca própria, identidade oficial</h2>
+          <p class="lead">Um app pode ter nome, logotipo e cor próprios, mas mora dentro da casa @gustavoelian: mesma fonte, mesma grade, mesmos componentes e o endosso visível. Quem usa deve reconhecer o autor em menos de 5 segundos.</p>
+        </header>
+
+        <h3>Arquitetura de marcas</h3>
+        <div class="tiers">
+          <div class="tier"><span class="n">0</span><div><h4>Marca-mãe</h4><p>@gustavoelian. Site, propostas, contratos, PDFs e e-mails. Usa a ID inteira, sem variações.</p><div class="ex"><span>gustavoelian.com</span><span>Propostas</span><span>Contratos</span></div></div></div>
+          <div class="tier"><span class="n">1</span><div><h4>Ferramentas da marca (monolítica)</h4><p>Produtos que servem ao trabalho do Gustavo. Nome descritivo, acento oficial e título no padrão <code>Nome · Gustavo Elian</code>.</p><div class="ex"><span>Studio</span><span>Prévias</span><span>Pagar</span><span>Acompanhar</span></div></div></div>
+          <div class="tier"><span class="n">2</span><div><h4>Apps próprios com marca (endossada)</h4><p>Produtos com vida própria, para outros públicos. Nome e cor próprios pela "vaga da sub-marca"; todo o resto é herdado; endosso "por @gustavoelian" obrigatório.</p><div class="ex"><span>artig.ia</span><span>novos apps</span></div></div></div>
+          <div class="tier"><span class="n">3</span><div><h4>Marcas-irmãs (independentes)</h4><p>Identidade própria e completa, fora deste manual. Ligam-se à marca-mãe só pela assinatura "Bastidores em ol@b criativo".</p><div class="ex"><span>ol@b criativo</span></div></div></div>
+        </div>
+
+        <h3>O que o app pode mudar</h3>
+        <div class="tbl-wrap"><table class="tbl wide">
+          <thead><tr><th>Elemento</th><th>Nível 1 · Ferramenta</th><th>Nível 2 · App com marca</th></tr></thead>
+          <tbody>
+            <tr><td>Nome</td><td>Descritivo, uma palavra ("Studio")</td><td><span class="ok">Próprio</span>: até 2 sílabas fortes, fácil de dizer</td></tr>
+            <tr><td>Logotipo do app</td><td>Nome em LT Wave Medium</td><td><span class="ok">Próprio</span>, mas em LT Wave (Light ou Medium) com no máximo um gesto gráfico (ponto, sinal, ligadura)</td></tr>
+            <tr><td>Cor de acento</td><td>Oficial (--accent-ink)</td><td><span class="ok">Própria</span>, só pelas 4 variáveis <code>--sub-*</code></td></tr>
+            <tr><td>Ícone do app</td><td colspan="2">Fundo Noite (#0A0A0B) com o orbe de brilhos: o brilho principal é <code>--sub-glow</code>. Sem texto e sem o @.</td></tr>
+            <tr><td>Fonte, escala, grade, raios</td><td colspan="2"><span class="forbid">Herdados, não mudam</span></td></tr>
+            <tr><td>Neutros (fundo, cartão, tinta)</td><td colspan="2"><span class="forbid">Herdados, não mudam</span>, nos dois temas</td></tr>
+            <tr><td>Componentes e movimento</td><td colspan="2"><span class="forbid">Herdados</span>. Componente novo só se não existir equivalente, e desenhado com os tokens</td></tr>
+            <tr><td>Voz</td><td colspan="2">A mesma (seção 09). O app pode ter um tom mais técnico, nunca outra personalidade</td></tr>
+            <tr><td>Símbolo @</td><td colspan="2"><span class="forbid">Proibido</span> no nome, no logotipo e no ícone do app. Só aparece no endosso</td></tr>
+          </tbody>
+        </table></div>
+
+        <h3>A vaga da sub-marca</h3>
+        <p>O app sobrescreve só estas quatro variáveis, nos dois temas. Botão de ação, links, selos e foco passam a usar a cor do app; preto, cinza e branco continuam da marca-mãe.</p>
+<pre><code><span class="c">/* artig.ia · depois de tokens.css */</span>
+:root{
+  --sub-accent:#A8461F;        <span class="c">/* terracota · 5,9:1 no branco */</span>
+  --sub-accent-ink:#A8461F;
+  --sub-on-accent:#FFFFFF;
+  --sub-glow:#F0A07E;
+}
+html.dark{
+  --sub-accent:#F0A07E;        <span class="c">/* versão clara para a Noite · 9,5:1 */</span>
+  --sub-accent-ink:#F0A07E;
+  --sub-on-accent:#0A0A0B;
+  --sub-glow:#A8461F;
+}
+<span class="c">/* componentes do app apontam para a vaga, não para --accent-ink */</span>
+.btn.action{ background:var(--sub-accent-ink); color:var(--sub-on-accent) }
+a{ color:var(--sub-accent-ink) }
+:focus-visible{ outline-color:var(--sub-accent-ink) }</code></pre>
+
+        <h3>Na prática</h3>
+        <div class="apps">
+          <div class="app" style="--sub-accent:var(--accent);--sub-accent-ink:var(--accent-ink);--sub-on-accent:var(--on-accent);--sub-glow:var(--ge-blue-300)">
+            <div class="screen">
+              <div class="bar-top"><span class="wm">Studio</span><span class="icon" aria-hidden="true"></span></div>
+              <span class="pill">3 propostas abertas</span>
+              <div class="kpi"><small>A receber</small>R$ 12.480</div>
+              <span class="btn sub">Novo orçamento</span>
+              <div class="endorse">Studio · Gustavo Elian</div>
+            </div>
+            <p>Nível 1 · acento oficial, título no padrão da marca.</p>
+          </div>
+          <div class="app sub-artigia">
+            <div class="screen">
+              <div class="bar-top"><span class="wm">artig<span class="dot">.</span>ia</span><span class="icon" aria-hidden="true"></span></div>
+              <span class="pill">2 rascunhos em revisão</span>
+              <div class="kpi"><small>Referências</small>148</div>
+              <span class="btn sub">Novo artigo</span>
+              <div class="endorse">por <span class="logo" role="img" aria-label="@gustavoelian"></span></div>
+            </div>
+            <p>Nível 2 · terracota na vaga, gesto do ponto no logotipo.</p>
+          </div>
+          <div class="app sub-pauta">
+            <div class="screen">
+              <div class="bar-top"><span class="wm">pauta</span><span class="icon" aria-hidden="true"></span></div>
+              <span class="pill">Semana 50</span>
+              <div class="kpi"><small>Posts agendados</small>12</div>
+              <span class="btn sub">Planejar semana</span>
+              <div class="endorse">por <span class="logo" role="img" aria-label="@gustavoelian"></span></div>
+            </div>
+            <p>Nível 2 · exemplo ilustrativo com violeta (6,7:1 no branco, matiz a 38° do azul).</p>
+          </div>
+        </div>
+        <p style="margin-top:12px">Troque o tema no topo da página: os três apps mudam juntos, porque cada um definiu a vaga para Dia e para Noite.</p>
+
+        <h3>Regras da cor do app</h3>
+        <div class="grid g2">
+          <div class="rule"><b>Contraste medido nos dois temas</b><code>--sub-accent-ink</code> com 4,5:1 ou mais sobre <code>--bg</code> e <code>--card</code>, e <code>--sub-on-accent</code> com 4,5:1 sobre ela.</div>
+          <div class="rule"><b>Longe do azul oficial</b>O matiz fica a 30° ou mais de 222° (o #2F5FD0) e do lima da Noite (72°), para o app não parecer ferramenta da marca.</div>
+          <div class="rule"><b>Continua 10%</b>A cor do app ocupa só a ação, o foco e os destaques. Fundos e cartões seguem neutros.</div>
+          <div class="rule no"><b>Segunda cor de marca</b>Um app tem uma cor. Gráficos podem usar paleta de dados, mas nunca como identidade.</div>
+        </div>
+
+        <h3>Onde o endosso aparece</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>Lugar</th><th>Forma</th></tr></thead>
+          <tbody>
+            <tr><td>Tela de entrada e login</td><td>"por" + assinatura @gustavoelian em <code>--ink-3</code>, abaixo do logotipo do app</td></tr>
+            <tr><td>Rodapé, Sobre e Ajustes</td><td>"por" + assinatura, com link para gustavoelian.com</td></tr>
+            <tr><td>Título da aba e do app instalado</td><td><code>Nome · por Gustavo Elian</code> (nível 2) ou <code>Nome · Gustavo Elian</code> (nível 1)</td></tr>
+            <tr><td>E-mails e PDFs</td><td>Cabeçalho com o logotipo do app; rodapé "Gustavo Elian · gustavoelian.com"</td></tr>
+            <tr><td>Capa de link (1200 × 630)</td><td>Logotipo do app no topo; endosso no rodapé da área segura</td></tr>
+          </tbody>
+        </table></div>
+        <p style="margin-top:12px">Proporção do endosso: a assinatura tem no máximo metade da altura do logotipo do app e nunca menos de 84 px de largura. O app é o protagonista; a marca-mãe assina.</p>
+      </section>
+
+      <!-- 12 -->
+      <section class="sec" id="entrega">
+        <header>
+          <span class="eyebrow">12 · Checklist</span>
+          <h2>Antes de publicar qualquer tela</h2>
+          <p class="lead">Marque tudo. Se um item não passa, a tela não vai ao ar.</p>
+        </header>
+        <ul class="check">
+          <li><input type="checkbox" id="c1"><label for="c1"><code>tokens.css</code> importado antes do CSS do projeto e sem hexadecimal solto nos componentes.</label></li>
+          <li><input type="checkbox" id="c2"><label for="c2">Uma ação principal por área visível, no botão preto (ou na cor do app).</label></li>
+          <li><input type="checkbox" id="c3"><label for="c3">Espaços e tamanhos múltiplos de 8; margem lateral de 16 px no celular.</label></li>
+          <li><input type="checkbox" id="c4"><label for="c4">Texto só nos pares de tinta do manual; #6699FF nunca em texto.</label></li>
+          <li><input type="checkbox" id="c5"><label for="c5">Funciona nos temas Dia e Noite.</label></li>
+          <li><input type="checkbox" id="c6"><label for="c6">Foco visível, alvos de 44 px, navegação inteira pelo teclado.</label></li>
+          <li><input type="checkbox" id="c7"><label for="c7">Animações só com transform e opacity, e paradas com movimento reduzido.</label></li>
+          <li><input type="checkbox" id="c8"><label for="c8">Linhas equilibradas nos títulos, parágrafos e botões.</label></li>
+          <li><input type="checkbox" id="c9"><label for="c9">Botões dizem a ação; texto em primeira pessoa, sem jargão.</label></li>
+          <li><input type="checkbox" id="c10"><label for="c10">App próprio: só as variáveis <code>--sub-*</code> trocadas, sem @ no nome ou no ícone, endosso nos lugares da tabela.</label></li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap"><span>Manual de marca @gustavoelian · v1.0 · dezembro de 2026</span><a href="/marca/tokens.css">Baixar tokens.css</a></div>
+</footer>
+
+<style>
+  /* Vagas de sub-marca dos exemplos (o mesmo padrão que um app real usa) */
+  .sub-artigia{--sub-accent:#A8461F;--sub-accent-ink:#A8461F;--sub-on-accent:#FFFFFF;--sub-glow:#F0A07E}
+  .sub-pauta{--sub-accent:#6B3FC4;--sub-accent-ink:#6B3FC4;--sub-on-accent:#FFFFFF;--sub-glow:#B9A2F2}
+  html.dark .sub-artigia{--sub-accent:#F0A07E;--sub-accent-ink:#F0A07E;--sub-on-accent:#0A0A0B;--sub-glow:#A8461F}
+  html.dark .sub-pauta{--sub-accent:#B9A2F2;--sub-accent-ink:#B9A2F2;--sub-on-accent:#0A0A0B;--sub-glow:#6B3FC4}
+</style>
+<script>
+  // Tema Dia/Noite: mesma classe que o site usa (html.dark)
+  const root=document.documentElement,tb=document.getElementById('theme');
+  const sync=()=>{const d=root.classList.contains('dark');tb.setAttribute('aria-pressed',d);tb.querySelector('.nm').textContent=d?'Dia':'Noite'};
+  tb.addEventListener('click',()=>{root.classList.toggle('dark');sync();try{localStorage.setItem('ge-marca-tema',root.classList.contains('dark')?'dark':'light')}catch(_){}});
+  sync();
+  // Filtros de exemplo
+  document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+  // Índice: marca a seção visível
+  const links=[...document.querySelectorAll('.toc a')],map=new Map(links.map(a=>[a.hash.slice(1),a]));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.removeAttribute('aria-current'));const a=map.get(e.target.id);if(a){a.setAttribute('aria-current','true');const t=a.closest('.toc');if(t.scrollWidth>t.clientWidth)t.scrollTo({left:a.offsetLeft-16,behavior:'smooth'})}}}),{rootMargin:'-40% 0px -55% 0px'});
+  document.querySelectorAll('.sec').forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
