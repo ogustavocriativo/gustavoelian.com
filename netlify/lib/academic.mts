@@ -51,12 +51,12 @@ export const DEFAULT_ACADEMIC = cleanAcademic({
   profile: {
     name: "Gustavo Elian Siqueira Montes",
     status: [
-      { label: "Mestrando em História Social", org: "PPGH · Universidade Estadual de Montes Claros", logo: "unimontes" },
+      { label: "Mestrado em História Social defendido", org: "PPGH · Universidade Estadual de Montes Claros · defesa em 10 de dezembro de 2026", logo: "unimontes" },
       { label: "Aprovado no Doutorado em Comunicação", org: "PPGCom · FCS · Universidade do Estado do Rio de Janeiro", logo: "uerj" },
       { label: "Associado", org: "Alcar · Associação Brasileira de Pesquisadores de História da Mídia", logo: "alcar" },
     ],
     lattesId: "6725725752399564", orcid: "0009-0007-4985-5658", email: "contato@gustavoelian.com",
-    bio: "Mestrando pelo Programa de Pós-graduação em História Social da Universidade Estadual de Montes Claros. Graduado em Comunicação Social com habilitação em Publicidade e Propaganda pelo Centro Universitário Afya Montes Claros. Pesquisador em história, comunicação e cultura, com ênfase em semiótica, imprensa e política.",
+    bio: "Defendeu o mestrado no Programa de Pós-graduação em História Social da Universidade Estadual de Montes Claros em 10 de dezembro de 2026. Graduado em Comunicação Social com habilitação em Publicidade e Propaganda pelo Centro Universitário Afya Montes Claros. Pesquisador em história, comunicação e cultura, com ênfase em semiótica, imprensa e política.",
     teaching: [
       { org: "SENAI CFP Luiz de Paula Ferreira", role: "Professor visitante · Técnico em Design Gráfico", years: "2025–2026", logo: "senai", subjects: [] },
       { org: "FADENORTE · Faculdade de Desenvolvimento do Norte", role: "Professor · Técnico em Design Gráfico", years: "2024–2025", logo: "fadenorte", subjects: [] },
@@ -66,7 +66,7 @@ export const DEFAULT_ACADEMIC = cleanAcademic({
   },
   formacao: [
     { level: "Doutorado em Comunicação", org: "PPGCom · Faculdade de Comunicação Social · UERJ", years: "Aprovado em 2026", note: "Linha Tecnologias de Comunicação e Cultura.", thesis: "O tempo profundo da veridicção: uma anarqueologia entre mídia oitocentista e a dadosfera eleitoral contemporânea", logos: ["uerj", "fcs", "ppgcom"] },
-    { level: "Mestrado em História Social", org: "PPGH · Universidade Estadual de Montes Claros", years: "2025–2026", note: "Orientação: Prof. Dr. César Henrique de Queiroz Porto.", thesis: "Performances semióticas na imprensa: signos intencionados pela Gazeta de Notícias na transição do Império à República (1888-1890)", logos: ["unimontes", "ppgh"] },
+    { level: "Mestrado em História Social", org: "PPGH · Universidade Estadual de Montes Claros", years: "2025–2026", note: "Dissertação defendida em 10 de dezembro de 2026. Orientação: Prof. Dr. César Henrique de Queiroz Porto.", thesis: "Performances semióticas na imprensa: signos intencionados pela Gazeta de Notícias na transição do Império à República (1888-1890)", logos: ["unimontes", "ppgh"] },
     { level: "Comunicação Social · Publicidade e Propaganda", org: "Afya Montes Claros", years: "2020–2023", note: "Orientação: Prof. Dr. Gustavo Souza Santos.", thesis: "Projetos de país e identidade nacional em disputa: uma análise semiótica das eleições presidenciais de 2022", logos: ["afyapp"] },
   ],
   palco: [
