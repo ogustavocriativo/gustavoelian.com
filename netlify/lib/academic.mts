@@ -52,7 +52,7 @@ export const DEFAULT_ACADEMIC = cleanAcademic({
     name: "Gustavo Elian Siqueira Montes",
     status: [
       { label: "Mestre em História Social", org: "PPGH · Universidade Estadual de Montes Claros · defesa em 10 de dezembro de 2026", logo: "unimontes" },
-      { label: "Aprovado no Doutorado em Comunicação", org: "PPGCom · FCS · Universidade do Estado do Rio de Janeiro", logo: "uerj" },
+      { label: "Doutorando em Comunicação", org: "PPGCom · FCS · Universidade do Estado do Rio de Janeiro", logo: "uerj" },
       { label: "Associado", org: "Alcar · Associação Brasileira de Pesquisadores de História da Mídia", logo: "alcar" },
     ],
     lattesId: "6725725752399564", orcid: "0009-0007-4985-5658", email: "contato@gustavoelian.com",
@@ -65,7 +65,7 @@ export const DEFAULT_ACADEMIC = cleanAcademic({
     lines: ["Semiótica", "Imprensa e política", "História da mídia", "Veridicção política", "Tecnologias de comunicação"],
   },
   formacao: [
-    { level: "Doutorado em Comunicação", org: "PPGCom · Faculdade de Comunicação Social · UERJ", years: "Aprovado em 2026", note: "Linha Tecnologias de Comunicação e Cultura.", thesis: "O tempo profundo da veridicção: uma anarqueologia entre mídia oitocentista e a dadosfera eleitoral contemporânea", logos: ["uerj", "fcs", "ppgcom"] },
+    { level: "Doutorado em Comunicação", org: "PPGCom · Faculdade de Comunicação Social · UERJ", years: "2027–", note: "Linha Tecnologias de Comunicação e Cultura.", thesis: "O tempo profundo da veridicção: uma anarqueologia entre mídia oitocentista e a dadosfera eleitoral contemporânea", logos: ["uerj", "fcs", "ppgcom"] },
     { level: "Mestrado em História Social", org: "PPGH · Universidade Estadual de Montes Claros", years: "2025–2026", note: "Título obtido com a defesa da dissertação em 10 de dezembro de 2026. Orientação: Prof. Dr. César Henrique de Queiroz Porto.", thesis: "Performances semióticas na imprensa: signos intencionados pela Gazeta de Notícias na transição do Império à República (1888-1890)", logos: ["unimontes", "ppgh"] },
     { level: "Comunicação Social · Publicidade e Propaganda", org: "Afya Montes Claros", years: "2020–2023", note: "Orientação: Prof. Dr. Gustavo Souza Santos.", thesis: "Projetos de país e identidade nacional em disputa: uma análise semiótica das eleições presidenciais de 2022", logos: ["afyapp"] },
   ],
