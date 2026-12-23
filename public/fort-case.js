@@ -80,7 +80,8 @@ window.FortCase = (R, h, src) => {
       pic("agrofort/flor-linha.svg", "", "deco"),
       rv(h("figure", { class: "pk" }, pic("agrofort/embalagens.jpg", "Embalagens de pão de queijo Dona Janu e Seu Peruá"))),
       rv(h("figure", { class: "vn" }, pic("agrofort/van.jpg", "Van adesivada da AgroFort")), 1),
-      rv(h("figure", { class: "bd" }, pic("agrofort/backdrop-agrofort.jpg", "Painel de evento com o mosaico da AgroFort")), 2))));
+      rv(h("figure", { class: "bd" }, pic("agrofort/backdrop-agrofort.jpg", "Painel de evento com o mosaico da AgroFort")), 2)),
+    s.uniforme ? h("div", { class: "ft-uni" }, ...s.uniforme.images.map(([f, alt], i) => rv(h("figure", {}, h("img", { src: src(f), alt, loading: "lazy", decoding: "async" })), i)), h("p", {}, s.uniforme.text)) : null));
 
   /* ---------- Fort Tintas ---------- */
   R.ftTintas = (s) => {
@@ -98,6 +99,7 @@ window.FortCase = (R, h, src) => {
       h("div", { class: "blk rx" }, h("div", { class: "wrap" },
         h("div", { class: "ft-tin-a" }, h("div", {}, rv(h("p", { class: "antes" }, s.before)), rv(pic("tintas-neg.svg", "Fort Tintas", "ft-lg"), 1), ...s.text.map((t, i) => rv(h("p", { class: "tx" }, t), i + 1))),
           rv(pic("tintas-slogan.svg", "A vida tem a cor que você pinta", "ft-sl"), 2)),
+        s.real ? h("div", { class: "ft-real" }, h("div", { class: "t" }, rv(h("h3", {}, s.real.title)), rv(h("p", {}, s.real.text), 1)), ...s.real.images.map(([f, alt], i) => rv(h("figure", {}, pic(f, alt)), i))) : null,
         h("div", { class: "ft-mk" }, ...s.mocks.map((m, i) => rv(h("figure", { class: `k${i}` }, pic(m.f, m.t), h("figcaption", {}, m.t)), i % 2)), fac))));
   };
 

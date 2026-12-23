@@ -1754,7 +1754,24 @@
      "text": [
       "A AgroFort abriu o caminho: transformou o orgulho de Januária em nome de queijo, ícone e embalagem. Quando o grupo ganhou um sistema, ela já falava essa língua.",
       "Nada mudou nela. As outras quatro é que aprenderam."
-     ]
+     ],
+     "uniforme": {
+      "text": "Uniforme em uso: a mesma flor na camisa e na fita do chapéu.",
+      "images": [
+       [
+        "img/cases/agrofort/fotos/uniforme-curral.webp",
+        "Camisa polo e chapéu da AgroFort em uso no curral"
+       ],
+       [
+        "img/cases/agrofort/fotos/uniforme-dupla.webp",
+        "Duas pessoas com o uniforme da AgroFort na fazenda"
+       ],
+       [
+        "img/cases/agrofort/fotos/uniforme-trator.webp",
+        "Camisa polo da AgroFort em frente à roda de um trator"
+       ]
+      ]
+     }
     },
     {
      "type": "ftTintas",
@@ -1786,7 +1803,21 @@
        "f": "outdoor.webp",
        "t": "Outdoor"
       }
-     ]
+     ],
+     "real": {
+      "title": "Do projeto para o balcão",
+      "text": "Camisa bordada, crachá e cordão em uso na loja. O nome antigo, 2000 Express, continua no peito, ao lado do novo.",
+      "images": [
+       [
+        "real-vendedora.webp",
+        "Vendedora com camisa, crachá e cordão da Fort Tintas"
+       ],
+       [
+        "real-vendedor.webp",
+        "Vendedor com o uniforme da Fort Tintas segurando uma lata de tinta na loja"
+       ]
+      ]
+     }
     },
     {
      "type": "ftDiesel",
@@ -2483,6 +2514,20 @@
       "img/cases/agrofort/c2-21.jpg",
       "img/cases/agrofort/c2-22.jpg",
       "img/cases/agrofort/c2-23.jpg"
+     ]
+    },
+    {
+     "type": "photos",
+     "bg": "#96462F",
+     "fg": "#FFF3E0",
+     "eyebrow": "Uniforme",
+     "title": "A marca vestida, do curral ao trator",
+     "text": "Camisa polo na cor de barro, gola e punhos em marrom, logo de um lado e flor do outro. O chapéu de palha leva a marca na fita.",
+     "alt": "Equipe com o uniforme da AgroFort na fazenda",
+     "images": [
+      "img/cases/agrofort/fotos/uniforme-curral.webp",
+      "img/cases/agrofort/fotos/uniforme-dupla.webp",
+      "img/cases/agrofort/fotos/uniforme-trator.webp"
      ]
     },
     {
