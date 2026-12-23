@@ -22,7 +22,13 @@
 /* abertura */
 .blk.ft-hero{background:var(--gf);color:#fff;padding:clamp(24px,3.4vw,44px) 0 0!important;display:flex;flex-direction:column;min-height:min(calc(100svh - 68px - var(--gut)),900px)}
 .ft-hero-t{width:100%}
-.ft-back{font-size:.9375rem;text-decoration:none;opacity:.8}
+.ft-back{display:inline-flex;align-items:center;gap:12px;font-size:1rem;text-decoration:none;min-height:44px}
+.ft-seta{display:inline-grid;place-items:center;flex:none;border-radius:50%;transition:transform .35s cubic-bezier(.2,.8,.2,1),background-color .25s,color .25s}.ft-seta svg{width:20px;height:20px;display:block}
+.ft-seta.esq{width:40px;height:40px;border:1.5px solid rgba(255,255,255,.45)}
+.ft-seta.dir{width:40px;height:40px;background:#4A2216;color:#FFE8C2;margin-right:-18px}
+.ft-seta.lados{position:absolute;top:50%;left:50%;width:56px;height:56px;margin:-28px;background:#fff;color:#285070;box-shadow:0 0 0 3px #1d2a33,0 10px 24px rgba(20,40,60,.28)}.ft-seta.lados svg{width:28px;height:28px}
+.ft-cmp:hover .lados{transform:scale(1.08)}
+@media(hover:hover){.ft-back:hover .esq{background:#fff;color:#024F36;transform:translateX(-4px)}.ft-btn:hover .dir{transform:translateX(5px)}}
 .ft-hero-g{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(20px,4vw,64px);align-items:end;margin:clamp(24px,4vw,52px) 0 clamp(28px,4vw,48px)}
 .ft-hero h1{font-size:clamp(2.7rem,7vw,6rem);font-weight:500;line-height:.96;margin-top:14px;max-width:9.5em}
 .ft-hero-g p{font-size:clamp(1.0625rem,1.5vw,1.25rem);line-height:1.5;max-width:30em}
@@ -64,16 +70,15 @@
 .ft-cmp{position:relative;width:min(100%,860px);aspect-ratio:2822/2189;margin:clamp(20px,3vw,36px) auto 0;--x:50%}
 .ft-cmp img{position:absolute;left:0;top:0;width:100%}.ft-cmp .of{clip-path:inset(0 calc(100% - var(--x)) 0 0)}.ft-cmp .nv{clip-path:inset(0 0 0 var(--x))}
 .ft-cmp .pg{position:absolute;top:-2%;bottom:-2%;left:var(--x);width:3px;margin-left:-1.5px;background:#1d2a33;border-radius:3px}
-.ft-cmp .pg::after{content:"↔";position:absolute;top:50%;left:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:#1d2a33;color:#fff;font:500 1.375rem/52px var(--font);text-align:center;font-style:normal}
-.ft-cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}.ft-cmp:focus-within .pg::after{outline:3px solid #4C92CF;outline-offset:3px}
+.ft-cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}.ft-cmp:focus-within .pg .ft-seta{outline:3px solid #4C92CF;outline-offset:3px}
 .ft-ter .lg2{display:flex;justify-content:space-between;gap:20px;max-width:860px;margin:16px auto 0;font-size:1.0625rem}.ft-ter .lg2 span:last-child{text-align:right;color:#285070;font-weight:500}
 
 /* agro */
-.ft-agro{background:var(--gf);color:#FFE8C2}
+.ft-agro{background:#2c1c0c url(/img/cases/agrofort/podio/fundo.webp) 50% 0/cover;color:#FFE8C2}
 .ft-cap{display:grid;gap:18px;justify-items:start}.ft-cl{width:min(300px,70%)}.ft-cap p{font-size:1.125rem;max-width:32em}
 .ft-agro-g{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(12px,1.8vw,24px);align-items:stretch}
 .ft-agro-g>div{grid-column:1/7;align-self:center;padding-right:3vw}
-.ft-agro .ft-btn{background:#FFE8C2;color:#024F36;margin-top:26px}
+.ft-agro .ft-btn{background:#FFE8C2;color:#4A2216;margin-top:26px}
 .ft-agro .deco{position:absolute;width:520px;right:-120px;top:-160px;opacity:.16;pointer-events:none}
 .ft-agro figure{margin:0;border-radius:24px;overflow:hidden;background:#fff;position:relative}
 .ft-agro figure img{width:100%;height:100%;object-fit:cover}
@@ -97,10 +102,11 @@
 .ft-pod h2{font-family:"Vianor",serif;font-weight:400;letter-spacing:0;line-height:.98;display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:.35em;margin:clamp(22px,3vw,36px) 0;font-size:6.05cqw;color:#FFD9A0}
 .ft-pod h2 .a{display:grid;align-content:space-between}.ft-pod h2 .a>span:first-child{color:#ECCD73;font-size:1.3em}.ft-pod h2 .a>span:last-child{color:#fff;white-space:nowrap;font-size:1.08em}.ft-pod h2 i{font-style:normal;color:#FFD9A0;font-size:.86em}
 .ft-pod h2 sup{font-size:.55em;vertical-align:.55em;line-height:0;text-decoration:underline;text-underline-offset:.12em;text-decoration-thickness:.07em}
-.ft-pod h2 .p{color:#fff;font-size:1.5em;line-height:1;align-self:end;transform:scaleY(1.75);transform-origin:50% 84%}
+.ft-pod h2 .p{color:#fff;font-size:1.5em;line-height:1;align-self:end;transform:translateY(.063em) scaleY(1.652);transform-origin:50% 84%}
 .ft-pod h2 .b{grid-column:1/-1;font-size:.8em;margin-top:.42em;white-space:nowrap}.ft-pod h2 em{font-style:normal;color:#ECCD73;background:linear-gradient(#03190f,#03190f) 50% 50%/100% 1.02em no-repeat;padding:0 .16em}
-.ft-pod ul{list-style:none;margin:0;padding:0;display:flex;gap:clamp(18px,3vw,44px);align-items:flex-start}
-.ft-pod li{flex:0 1 150px}.ft-pod li img{width:100%}
+/* mesma medida para a palavra CHICO nos três: cada arquivo tem uma largura diferente em volta dela */
+.ft-pod ul{list-style:none;margin:0;padding:0;display:flex;justify-content:center;align-items:center;gap:7cqw}
+.ft-pod li{flex:none;width:calc(22cqw*var(--k,1))}.ft-pod li:nth-child(2){--k:1.205}.ft-pod li:nth-child(3){--k:1.14}.ft-pod li img{width:100%}
 .ft-pod .nt{font-style:italic;font-weight:300;font-size:1.125rem;margin-top:clamp(20px,2.4vw,30px);color:#fff}
 .ft-med{position:relative;aspect-ratio:1/.98;perspective:1400px}
 .ft-med .md{position:absolute;width:49%;aspect-ratio:1;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -133,6 +139,7 @@
 .ft-pinc .ln p{grid-area:1/1;text-align:center;font-size:clamp(1.5rem,3.4vw,2.75rem);font-weight:500;line-height:1.12;opacity:0;transform:translateY(12px);transition:.4s;text-wrap:balance}
 .ft-pinc .ln p.on{opacity:1;transform:none}
 .ft-pinc .at.l{gap:2.4svh;color:#fff}.ft-pinc .at.l p{font-size:clamp(1.375rem,3vw,2.5rem)}
+.ft-pinc .ant{display:grid;justify-items:center;gap:1.4svh;margin-bottom:1.6svh}.ft-pinc .ant img{width:min(56vw,440px)}
 .ft-pinc .marca{width:min(88vw,1080px);aspect-ratio:360/57}
 .marca path{transition:opacity .35s,translate .7s cubic-bezier(.2,.9,.25,1.15),clip-path .8s ease}
 .ft-pinc [data-e="5"] .marca :is(.n,.d,.a,.s,.h),.ft-pinc [data-e="6"] .marca :is(.a,.s,.h),.ft-pinc [data-e="7"] .marca :is(.s,.h){opacity:0;translate:0 34px}

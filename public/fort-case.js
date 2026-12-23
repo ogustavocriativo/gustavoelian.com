@@ -6,6 +6,9 @@ window.FortCase = (R, h, src) => {
   const IMG = "img/cases/grupo-fort/", AG = "img/cases/agrofort/";
   const $i = (f) => src((/^agrofort\//.test(f) ? "img/cases/" : IMG) + f);
   const pic = (f, alt, cls = "", w, ht) => h("img", { src: $i(f), alt: alt || "", class: cls, loading: "lazy", decoding: "async", width: w, height: ht, ...(alt ? {} : { "aria-hidden": "true" }) });
+  // setas desenhadas (nada de caractere de texto)
+  const seta = (cls, d) => h("span", { class: `ft-seta ${cls}`, "aria-hidden": "true", html: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>` });
+  const DIR = "M5 12h14M13 6l6 6-6 6", ESQ = "M19 12H5M11 18l-6-6 6-6", LADOS = "M9 7l-5 5 5 5M15 7l5 5-5 5";
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const ease = (t) => t * t * (3 - 2 * t);
   // vetor embutido na página: cada parte tem classe própria e pode ser animada
@@ -40,7 +43,7 @@ window.FortCase = (R, h, src) => {
   /* ---------- abertura ---------- */
   R.ftHero = (s) => h("section", { class: "blk ft ft-hero" },
     h("div", { class: "wrap ft-hero-t" },
-      h("a", { class: "ft-back", href: "/#projetos" }, "← Todos os projetos"),
+      h("a", { class: "ft-back", href: "/#projetos" }, seta("esq", ESQ), "Todos os projetos"),
       h("div", { class: "ft-hero-g" },
         h("div", {}, h("span", { class: "ft-eye" }, s.eyebrow), h("h1", {}, s.title)),
         h("p", {}, s.lead))),
@@ -69,7 +72,7 @@ window.FortCase = (R, h, src) => {
     const cmp = h("div", { class: "ft-cmp" }); let mao = false;
     const put = (v) => cmp.style.setProperty("--x", `${v}%`);
     const rg = h("input", { type: "range", min: "0", max: "100", value: "50", "aria-label": "Comparar o contorno oficial de Minas com o mapa da Fort Reboque", oninput: () => { mao = true; put(rg.value); } });
-    cmp.append(pic("mapa-oficial.svg", "Contorno oficial de Minas Gerais", "of"), pic("minas.svg", "Mapa redesenhado da Minas Fort Reboque", "nv"), h("i", { class: "pg", "aria-hidden": "true" }), rg); put(50);
+    cmp.append(pic("mapa-oficial.svg", "Contorno oficial de Minas Gerais", "of"), pic("minas.svg", "Mapa redesenhado da Minas Fort Reboque", "nv"), h("i", { class: "pg", "aria-hidden": "true" }, seta("lados", LADOS)), rg); put(50);
     onScroll(cmp, (b, vh) => { if (mao) return; const t = clamp((vh * 0.85 - b.top) / (vh * 0.75)); const v = t < 0.6 ? 96 - 92 * ease(t / 0.6) : 4 + 46 * ease((t - 0.6) / 0.4); put(v.toFixed(1)); rg.value = v; });
     return h("section", { class: "blk ft ft-ter" }, h("div", { class: "wrap" },
       h("div", { class: "hd" }, h("div", {}, rv(h("span", { class: "ft-eye" }, s.eyebrow)), rv(h("h2", {}, s.title))), h("div", {}, ...s.text.map((t, i) => rv(h("p", {}, t), i)))),
@@ -84,8 +87,7 @@ window.FortCase = (R, h, src) => {
 
   /* ---------- AgroFort ---------- */
   R.ftAgro = (s) => h("section", { class: "blk ft ft-agro", id: "ft-agro" }, h("div", { class: "wrap" },
-    h("div", { class: "ft-agro-g" }, h("div", {}, cap(s, "agro.webp", "AgroFort"), h("a", { class: "ft-btn", href: "/projetos/agrofort" }, "Abrir a página da AgroFort", h("span", { "aria-hidden": "true" }, "→"))),
-      pic("agrofort/flor-linha.svg", "", "deco"),
+    h("div", { class: "ft-agro-g" }, h("div", {}, cap(s, "agro.webp", "AgroFort"), h("a", { class: "ft-btn", href: "/projetos/agrofort" }, "Abrir a página da AgroFort", seta("dir", DIR))),
       rv(h("figure", { class: "pk" }, h("a", { href: "/projetos/agrofort", tabindex: "-1" }, pic("agrofort/embalagens.jpg", "Embalagens de pão de queijo Dona Janu e Seu Peruá")))),
       rv(h("figure", { class: "vn" }, h("a", { href: "/projetos/agrofort", tabindex: "-1" }, pic("agrofort/van.jpg", "Van adesivada da AgroFort"))), 1),
       rv(h("figure", { class: "bd" }, h("a", { href: "/projetos/agrofort", tabindex: "-1" }, pic("agrofort/backdrop-agrofort.jpg", "Painel de evento com o mosaico da AgroFort"))), 2)),
@@ -112,7 +114,7 @@ window.FortCase = (R, h, src) => {
     const brush = vec("tintas-pincel.svg", "pincel", "Ícone da Fort Tintas: um pincel com quatro pinceladas");
     const lines = s.lines.map((t) => h("p", {}, t));
     const st = h("div", { class: "ft-st", "data-e": "0" }, h("div", { class: "at b" }, brush, h("div", { class: "ln" }, ...lines)),
-      h("div", { class: "at l" }, h("p", {}, s.before), vec("tintas-neg.svg", "marca", "Fort Tintas")),
+      h("div", { class: "at l" }, h("p", { class: "ant" }, h("img", { src: $i("2000-express.svg"), alt: "2000 Express", decoding: "async" }), h("span", {}, s.before)), vec("tintas-neg.svg", "marca", "Fort Tintas")),
       h("div", { class: "at s" }, vec("tintas-slogan.svg", "slogan", "A vida tem a cor que você pinta")));
     const pin = h("div", { class: "ft-pinc" }, st), N = 12;
     // 0 a 4: o ícone se pinta; 5 a 8: o nome se monta; 9 a 11: a frase da campanha (mesma ordem do PDF de apresentação)
