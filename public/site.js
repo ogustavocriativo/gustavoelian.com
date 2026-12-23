@@ -67,7 +67,9 @@
       list.push({ ...p, ...pick(e), pf: e || null });
     }
     for (const [id, e] of Object.entries(srv.items)) if (e?.custom && !e.hidden) list.push({ id, custom: true, fronts: ["web"], ...pick(e), pf: e });
-    const pos = (id) => { const i = srv.order.indexOf(id); return i < 0 ? 1e4 : i; };
+    // projeto com "parent" abre por dentro da página do grupo; o grupo novo herda a posição dele na ordem salva no Studio
+    const rank = (id) => { const i = srv.order.indexOf(id); return i < 0 ? 1e4 : i; };
+    const pos = (id) => (rank(id) < 1e4 ? rank(id) : Math.min(1e4, ...list.filter((p) => p.parent === id).map((p) => rank(p.id))));
     const idx = new Map(list.map((p, i) => [p.id, i]));
     list.sort((a, b) => pos(a.id) - pos(b.id) || (srv.order.length ? 0 : (b.featured ? 1 : 0) - (a.featured ? 1 : 0)) || idx.get(a.id) - idx.get(b.id));
     for (const p of list) {
@@ -178,7 +180,7 @@
 
   function works(data) {
     const box = document.getElementById("works"), filters = document.getElementById("filters");
-    const creative = data.list.filter((p) => p.section === "creative");
+    const creative = data.list.filter((p) => p.section === "creative" && !p.parent);
     box.replaceChildren(...creative.map((p) => card(p, data)));
     const tabs = [{ id: "", label: "Todos" }, ...data.base.fronts];
     const set = (id) => {

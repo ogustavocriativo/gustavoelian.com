@@ -1741,12 +1741,28 @@
      "eyebrow": "De onde vêm os desenhos",
      "title": "O mapa de Minas é de todo mundo. Este só existe aqui.",
      "text": [
-      "Qualquer empresa pode usar a silhueta do estado. Para virar marca própria, o contorno foi somado a uma formação rochosa da Caverna do Peruaçu.",
+      "Qualquer empresa pode usar a silhueta do estado. Para virar marca própria, ela foi somada ao Bruxão, uma formação rochosa da Caverna do Peruaçu.",
       "O mesmo raciocínio guia o sistema inteiro: Januária, o Peruaçu e o Norte de Minas entram como matéria-prima do desenho."
      ],
-     "photoAlt": "Formação rochosa na Caverna do Peruaçu",
-     "caption": "A formação do Peruaçu que inspirou o contorno",
-     "alt": "Mapa de Minas Gerais redesenhado, primeiro preenchido com a rocha do Peruaçu, depois com o azul da Fort Reboque"
+     "sum": [
+      {
+       "t": "O mapa do estado",
+       "d": "Contorno serrilhado, igual para todo mundo."
+      },
+      {
+       "t": "O Bruxão",
+       "d": "Rocha do Peruaçu, gasta pela água e pelo tempo."
+      },
+      {
+       "t": "O mapa da Fort Reboque",
+       "d": "Minas com a borda esculpida como a rocha."
+      }
+     ],
+     "cmp": {
+      "t": "Arraste e veja o que a rocha fez com o contorno",
+      "a": "Contorno oficial",
+      "b": "Contorno esculpido"
+     }
     },
     {
      "type": "ftAgro",
@@ -1873,6 +1889,10 @@
       {
        "t": "O sol de Januária",
        "d": "Nasce atrás da cabine e fecha o quadro."
+      },
+      {
+       "t": "A assinatura",
+       "d": "Visto de longe, o quadro inteiro vira o ícone da marca."
       }
      ],
      "call": "Trator estragou? A gente resolve!",
@@ -2029,6 +2049,14 @@
       {
        "k": "Direção e design",
        "v": "Gustavo Elian"
+      },
+      {
+       "k": "Audiovisual",
+       "v": "Deivisson Rodrigues, gerente geral do Grupo Fort"
+      },
+      {
+       "k": "Fotografia",
+       "v": "Pardal PRO Mobile"
       }
      ]
     }
@@ -2527,8 +2555,8 @@
      "image": "img/cases/grupo-fort/capa.jpg",
      "ratio": "4/3",
      "link": {
-      "href": "/projetos/grupo-fort",
-      "label": "Ver o rebranding do Grupo Fort"
+      "href": "/projetos/grupo-fort#ft-agro",
+      "label": "Voltar ao universo do Grupo Fort"
      }
     },
     {
@@ -2637,7 +2665,8 @@
     }
    ],
    "coverVideo": "video/agrofort/vinheta.mp4",
-   "coverPoster": "video/agrofort/vinheta.jpg"
+   "coverPoster": "video/agrofort/vinheta.jpg",
+   "parent": "grupo-fort"
   },
   {
    "id": "ise-training-trancoso",

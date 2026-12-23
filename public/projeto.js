@@ -75,7 +75,7 @@ const R = {
   split(s) {
     return h("section", { class: `blk split reveal${s.panel ? " panel on-panel" : ""}${s.reverse ? " reverse" : ""}${s.wide ? " wide" : ""}` },
       h("div", { class: "wrap" },
-        h("div", { class: "text" }, h("span", { class: "eyebrow" }, s.eyebrow), h("h2", {}, s.title), ...paras(s.text), s.link ? h("div", { class: "row", style: "margin-top:20px" }, h("a", { class: "btn accent", href: s.link.href, target: "_blank", rel: "noopener" }, s.link.label)) : null),
+        h("div", { class: "text" }, h("span", { class: "eyebrow" }, s.eyebrow), h("h2", {}, s.title), ...paras(s.text), s.link ? h("div", { class: "row", style: "margin-top:20px" }, h("a", { class: "btn accent", href: s.link.href, ...(s.link.href.startsWith("/") ? {} : { target: "_blank", rel: "noopener" }) }, s.link.label)) : null),
         s.profile ? igProfile(s.profile, s.title) : s.images && s.mosaic ? h("div", { class: "img mos" }, ...s.images.map((im, i) => h("figure", { class: `m${i}` }, h("img", { src: src(im), alt: "", loading: "lazy" })))) : s.images ? rotator(s) : s.image ? h("figure", { class: `img${s.ratio ? " cover" : ""}${s.bare ? " bare" : ""}${s.poles ? " poles" : ""}`, style: `margin:0${s.ratio ? `;aspect-ratio:${s.ratio}` : ""}` }, h("img", { src: src(s.image), alt: s.title, loading: "lazy", style: s.imagePos ? `object-position:${s.imagePos}` : null })) : null));
   },
   cards(s) {
@@ -233,7 +233,15 @@ async function main() {
       h("p", { class: "soft", style: "max-width:34em" }, "Conte o que você precisa. Eu monto a proposta com escopo, prazo e investimento."),
       h("div", { class: "row" }, h("a", { class: "btn accent", href: `https://wa.me/${WA}?text=${msg}`, target: "_blank", rel: "noopener" }, "Pedir orçamento no WhatsApp"), h("a", { class: "btn ghost", href: "/#projetos" }, "Ver outros projetos")))));
   root.replaceChildren(...blocks.filter(Boolean));
+  // página que mora dentro de outra (AgroFort > Grupo Fort): o "voltar" leva para o grupo
+  const up = p.parent && data.list.find((x) => x.id === p.parent);
+  if (up) {
+    const to = `/projetos/${up.id}#ft-${p.id === "agrofort" ? "agro" : p.id}`;
+    root.querySelectorAll('a[href="/#projetos"]').forEach((a) => { a.href = to; a.textContent = a.classList.contains("btn") ? `Voltar ao ${up.title}` : `← ${up.title}`; });
+  }
   window.CaseFX?.run(root);
+  // o conteúdo nasce por script: a âncora do endereço só existe agora
+  if (location.hash.length > 1) { const alvo = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (alvo) requestAnimationFrame(() => setTimeout(() => alvo.scrollIntoView({ behavior: "instant" }), 60)); }
   if (EDIT) {
     window.__GE_EDIT = { id: p.id, title: p.title, sections: JSON.parse(JSON.stringify(src_)), base: JSON.parse(JSON.stringify(p.sections || [])), saved: JSON.parse(JSON.stringify(edited?.sections?.length && !baseNewer ? edited.sections : p.sections || [])), fromBase: !edited?.sections?.length || !!baseNewer, dirty: !!draft };
     const sc = document.createElement("script"); sc.src = "/editor-canvas.js?v=1"; document.body.append(sc);

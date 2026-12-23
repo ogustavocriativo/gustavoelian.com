@@ -64,23 +64,31 @@ window.FortCase = (R, h, src) => {
 
   /* ---------- território ---------- */
   R.ftTerritorio = (s) => {
-    const map = h("div", { class: "ft-map", role: "img", "aria-label": s.alt, style: `--m:url('${$i("minas.svg")}');--f:url('${$i("peruacu.webp")}')` }, h("i", { class: "foto" }), h("i", { class: "cor" }));
-    onScroll(map, (b, vh) => map.style.setProperty("--p", ease(clamp((vh * 0.62 - b.top) / (vh * 0.6))).toFixed(3)));
-    return h("section", { class: "blk ft ft-ter" }, h("div", { class: "wrap ft-ter-g" },
-      h("div", { class: "tx" }, rv(h("span", { class: "ft-eye" }, s.eyebrow)), rv(h("h2", {}, s.title)), ...s.text.map((t, i) => rv(h("p", {}, t), i))),
-      h("figure", {}, pic("peruacu.webp", s.photoAlt, "", 720, 1280), h("figcaption", {}, s.caption)),
-      map));
+    const eq = s.sum, card = (cls, tag, sub, ...k) => h("figure", { class: `cx ${cls}` }, h("div", { class: "vz" }, ...k), h("figcaption", {}, h("b", {}, tag), sub));
+    // comparador: varre sozinho com a rolagem até a pessoa assumir o controle
+    const cmp = h("div", { class: "ft-cmp" }); let mao = false;
+    const put = (v) => cmp.style.setProperty("--x", `${v}%`);
+    const rg = h("input", { type: "range", min: "0", max: "100", value: "50", "aria-label": "Comparar o contorno oficial de Minas com o mapa da Fort Reboque", oninput: () => { mao = true; put(rg.value); } });
+    cmp.append(pic("mapa-oficial.svg", "Contorno oficial de Minas Gerais", "of"), pic("minas.svg", "Mapa redesenhado da Minas Fort Reboque", "nv"), h("i", { class: "pg", "aria-hidden": "true" }), rg); put(50);
+    onScroll(cmp, (b, vh) => { if (mao) return; const t = clamp((vh * 0.85 - b.top) / (vh * 0.75)); const v = t < 0.6 ? 96 - 92 * ease(t / 0.6) : 4 + 46 * ease((t - 0.6) / 0.4); put(v.toFixed(1)); rg.value = v; });
+    return h("section", { class: "blk ft ft-ter" }, h("div", { class: "wrap" },
+      h("div", { class: "hd" }, h("div", {}, rv(h("span", { class: "ft-eye" }, s.eyebrow)), rv(h("h2", {}, s.title))), h("div", {}, ...s.text.map((t, i) => rv(h("p", {}, t), i)))),
+      h("div", { class: "ft-soma" },
+        rv(card("m1", eq[0].t, eq[0].d, pic("mapa-oficial.svg", "Contorno oficial de Minas Gerais"))), h("i", { class: "op mais", "aria-label": "mais" }, "+"),
+        rv(card("m2", eq[1].t, eq[1].d, pic("peruacu.webp", "", "ft0", 720, 1280), pic("bruxao.webp", "Formação rochosa conhecida como Bruxão, na Caverna do Peruaçu", "bx", 699, 904)), 2), h("i", { class: "op igual", "aria-label": "igual a" }, "="),
+        rv(card("m3", eq[2].t, eq[2].d, pic("minas.svg", "Mapa redesenhado da Minas Fort Reboque")), 4)),
+      h("div", { class: "ft-cmp-w" }, h("h3", {}, s.cmp.t), cmp, h("div", { class: "lg2", "aria-hidden": "true" }, h("span", {}, s.cmp.a), h("span", {}, s.cmp.b)))));
   };
 
   const cap = (s, logo, alt, cls = "") => h("div", { class: `ft-cap ${cls}` }, pic(logo, alt, "ft-cl"), rv(h("h2", {}, s.title)), ...[].concat(s.text).map((t, i) => rv(h("p", {}, t), i)));
 
   /* ---------- AgroFort ---------- */
   R.ftAgro = (s) => h("section", { class: "blk ft ft-agro", id: "ft-agro" }, h("div", { class: "wrap" },
-    h("div", { class: "ft-agro-g" }, h("div", {}, cap(s, "agro.webp", "AgroFort"), h("a", { class: "ft-btn", href: "/projetos/agrofort" }, "Ver o case da AgroFort")),
+    h("div", { class: "ft-agro-g" }, h("div", {}, cap(s, "agro.webp", "AgroFort"), h("a", { class: "ft-btn", href: "/projetos/agrofort" }, "Abrir a página da AgroFort", h("span", { "aria-hidden": "true" }, "→"))),
       pic("agrofort/flor-linha.svg", "", "deco"),
-      rv(h("figure", { class: "pk" }, pic("agrofort/embalagens.jpg", "Embalagens de pão de queijo Dona Janu e Seu Peruá"))),
-      rv(h("figure", { class: "vn" }, pic("agrofort/van.jpg", "Van adesivada da AgroFort")), 1),
-      rv(h("figure", { class: "bd" }, pic("agrofort/backdrop-agrofort.jpg", "Painel de evento com o mosaico da AgroFort")), 2)),
+      rv(h("figure", { class: "pk" }, h("a", { href: "/projetos/agrofort", tabindex: "-1" }, pic("agrofort/embalagens.jpg", "Embalagens de pão de queijo Dona Janu e Seu Peruá")))),
+      rv(h("figure", { class: "vn" }, h("a", { href: "/projetos/agrofort", tabindex: "-1" }, pic("agrofort/van.jpg", "Van adesivada da AgroFort"))), 1),
+      rv(h("figure", { class: "bd" }, h("a", { href: "/projetos/agrofort", tabindex: "-1" }, pic("agrofort/backdrop-agrofort.jpg", "Painel de evento com o mosaico da AgroFort"))), 2)),
     s.uniforme ? h("div", { class: "ft-uni" }, ...s.uniforme.images.map(([f, alt], i) => rv(h("figure", {}, h("img", { src: src(f), alt, loading: "lazy", decoding: "async" })), i)), h("p", {}, s.uniforme.text)) : null));
 
   /* ---------- pódio do Prêmio Queijo Brasil: as medalhas viram e mostram o queijo ---------- */
@@ -103,41 +111,63 @@ window.FortCase = (R, h, src) => {
   R.ftTintas = (s) => {
     const brush = vec("tintas-pincel.svg", "pincel", "Ícone da Fort Tintas: um pincel com quatro pinceladas");
     const lines = s.lines.map((t) => h("p", {}, t));
-    const pin = h("div", { class: "ft-pinc" }, h("div", { class: "ft-st" }, brush, h("div", { class: "ln" }, ...lines)));
-    if (RM) lines.forEach((l) => l.classList.add("on"));
-    pinned(pin, (p) => { const P = p * 5.2;
+    const st = h("div", { class: "ft-st", "data-e": "0" }, h("div", { class: "at b" }, brush, h("div", { class: "ln" }, ...lines)),
+      h("div", { class: "at l" }, h("p", {}, s.before), vec("tintas-neg.svg", "marca", "Fort Tintas")),
+      h("div", { class: "at s" }, vec("tintas-slogan.svg", "slogan", "A vida tem a cor que você pinta")));
+    const pin = h("div", { class: "ft-pinc" }, st), N = 12;
+    // 0 a 4: o ícone se pinta; 5 a 8: o nome se monta; 9 a 11: a frase da campanha (mesma ordem do PDF de apresentação)
+    pinned(pin, (p) => { const P = p * (N + 0.4);
       [1, 2, 3, 4].forEach((k) => brush.style.setProperty(`--l${k}`, `${((1 - ease(clamp(P - k + 0.35))) * 100).toFixed(1)}%`));
-      const at = Math.min(lines.length - 1, Math.floor(P + 0.15)); lines.forEach((l, i) => l.classList.toggle("on", i === at)); });
+      const e = Math.min(N - 1, Math.floor(P + 0.1)); if (st.dataset.e !== String(e)) st.dataset.e = String(e);
+      lines.forEach((l, i) => l.classList.toggle("on", i === Math.min(e, 4))); });
+    if (RM) lines.forEach((l) => l.classList.add("on"));
     const fac = h("figure", { class: "ft-fac" }, pic("fachada.webp", "Fachada da Fort Tintas de dia"), pic("fachada-noite.webp", "Fachada da Fort Tintas à noite, com o letreiro aceso", "nt"));
     const btn = h("button", { type: "button", class: "ft-luz", "aria-pressed": "false", onclick: () => { const on = fac.classList.toggle("on"); btn.setAttribute("aria-pressed", String(on)); btn.lastChild.textContent = on ? "Apagar o letreiro" : "Acender o letreiro"; } }, h("i", { "aria-hidden": "true" }), "Acender o letreiro");
     fac.append(btn);
     return h("section", { class: "ft ft-tin", id: "ft-tintas" }, pin,
       h("div", { class: "blk rx" }, h("div", { class: "wrap" },
-        h("div", { class: "ft-tin-a" }, h("div", {}, rv(h("p", { class: "antes" }, s.before)), rv(pic("tintas-neg.svg", "Fort Tintas", "ft-lg"), 1), ...s.text.map((t, i) => rv(h("p", { class: "tx" }, t), i + 1))),
-          rv(pic("tintas-slogan.svg", "A vida tem a cor que você pinta", "ft-sl"), 2)),
+        h("div", { class: "ft-tin-a" }, ...s.text.map((t, i) => rv(h("p", {}, t), i))),
         s.real ? h("div", { class: "ft-real" }, h("div", { class: "t" }, rv(h("h3", {}, s.real.title)), rv(h("p", {}, s.real.text), 1)), ...s.real.images.map(([f, alt], i) => rv(h("figure", {}, pic(f, alt)), i))) : null,
         h("div", { class: "ft-mk" }, ...s.mocks.map((m, i) => rv(h("figure", { class: `k${i}` }, pic(m.f, m.t), h("figcaption", {}, m.t)), i % 2)), fac))));
   };
 
   /* ---------- Fort Diesel ---------- */
   R.ftDiesel = (s) => {
-    const art = vec("diesel-painel.svg", "painel grande", "Ícone da Fort Diesel: um trator diante de campos ondulados com o sol ao fundo");
+    const art = vec("diesel-cena.svg", "painel grande", "Fort Diesel: o quadro do trator que se afasta até virar o ícone do logo");
     const items = s.steps.map((x, i) => h("li", { class: i ? "" : "on" }, h("b", {}, x.t), h("span", {}, x.d)));
-    const pin = h("div", { class: "ft-die-p" }, h("div", { class: "ft-st" }, h("div", { class: "wrap" }, h("div", { class: "tx" }, h("h2", {}, s.title), h("ol", {}, ...items)), h("div", { class: "qd" }, art))));
-    if (RM) items.forEach((l) => l.classList.add("on")); else art.dataset.e = "0";
-    pinned(pin, (p) => { const at = Math.min(items.length - 1, Math.floor(p * items.length * 0.999)); art.dataset.e = String(at); items.forEach((l, i) => l.classList.toggle("on", i === at)); });
+    const st = h("div", { class: "ft-st", "data-e": "0" }, h("div", { class: "wrap" }, h("div", { class: "tx" }, h("h2", {}, s.title), h("ol", {}, ...items)), h("div", { class: "qd" }, art)));
+    const pin = h("div", { class: "ft-die-p" }, st), n = items.length;
+    if (RM) { items.forEach((l) => l.classList.add("on")); st.dataset.e = String(n - 2); } else st.dataset.e = "-1";
+    // camadas entram por etapa; na última, o enquadramento abre e mostra o logo inteiro
+    let ze = -1;
+    pinned(pin, (p) => { const P = p * (n + 0.5), at = Math.min(n - 1, Math.floor(P));
+      if (st.dataset.e !== String(at)) { st.dataset.e = String(at); items.forEach((l, i) => l.classList.toggle("on", i === at)); }
+      const z = ease(clamp((P - (n - 1)) / 0.9)); if (z !== ze) { ze = z; art.querySelector("svg")?.setAttribute("viewBox", `7.6 ${(12.6 - 1.2 * z).toFixed(2)} ${(40.9 + 242.6 * z).toFixed(2)} ${(31.2 + 2.4 * z).toFixed(2)}`); } });
     return h("section", { class: "ft ft-die", id: "ft-diesel" }, pin,
       h("div", { class: "blk foto" }, pic("trator.webp", "", "bg"), h("div", { class: "wrap" }, rv(h("h3", {}, s.call)), h("div", { class: "as" }, pic("diesel-neg.webp", "Fort Diesel"), h("p", {}, s.sign)))));
   };
 
   /* ---------- Fort Reboque: o nome chega puxado ---------- */
   R.ftReboque = (s) => {
-    const tow = h("div", { class: "ft-tow", role: "img", "aria-label": "Minas Fort Reboque" }, h("i", { class: "a" }), h("i", { class: "b" }));
+    const A = h("i", { class: "a" }), B = h("i", { class: "b" }), C = h("i", { class: "cb" });
+    const tow = h("div", { class: "ft-tow", role: "img", "aria-label": "Minas Fort Reboque" }, C, A, h("i", { class: "bs" }, B));
     tow.style.setProperty("--lg", `url('${$i("reboque.webp")}')`);
-    onScroll(tow, (b, vh) => { const t = clamp((vh * 0.96 - b.top) / (vh * 0.4)); tow.style.setProperty("--a", (1 - ease(clamp(t / 0.8))).toFixed(3)); tow.style.setProperty("--b", (1 - ease(clamp((t - 0.12) / 0.88))).toFixed(3)); });
-    return h("section", { class: "blk ft ft-reb", id: "ft-reboque" }, vec("minas.svg", "fundo"), h("div", { class: "wrap" },
-      h("div", { class: "g" }, rv(h("h2", {}, s.title)), h("div", {}, ...s.text.map((t, i) => rv(h("p", {}, t), i)))), tow), h("div", { class: "ft-road", "aria-hidden": "true" }),
-      h("div", { class: "wrap" }, rv(h("p", { class: "call" }, s.call))));
+    const road = h("div", { class: "ft-road", "aria-hidden": "true" });
+    const cena = h("div", { class: "cena" }, h("div", { class: "wrap" }, tow), road), call = h("p", { class: "call" }, s.call);
+    const st = h("div", { class: "rs" }, vec("minas.svg", "fundo"), h("div", { class: "wrap" }, h("div", { class: "g" }, h("h2", {}, s.title), h("div", {}, ...s.text.map((t) => h("p", {}, t))))), cena, h("div", { class: "wrap" }, call));
+    const sec = h("section", { class: "ft ft-reb", id: "ft-reboque" }, st);
+    const seg = (p, a, b) => ease(clamp((p - a) / (b - a))), mix = (a, b, t) => a + (b - a) * t;
+    // enguiçado > chega o reboque > engata > puxa > marca montada (posições em % da largura do logo)
+    pinned(sec, (p) => {
+      const sai = seg(p, 0.14, 0.4), vem = seg(p, 0.26, 0.52), engata = seg(p, 0.52, 0.6), puxa = seg(p, 0.62, 0.68), segue = seg(p, 0.65, 0.76);
+      const big = innerWidth < 821 ? 3.1 : 2.1;
+      const bx = mix(mix(-37, 5, sai), 0, segue), ax = mix(mix(-112, -4, vem), 0, puxa), sc = mix(big, 1, sai), rot = mix(mix(3, 7, engata), 0, segue);
+      tow.style.transform = `scale(${mix(0.9, 1, segue)})`;
+      A.style.transform = `translateX(${ax}%)`; B.style.transform = `translateX(${bx}%) scale(${sc}) rotate(${rot}deg)`;
+      C.style.left = `${72.4 + ax}%`; C.style.width = `${Math.max(0, (2.2 + bx - ax) * engata)}%`; C.style.opacity = engata > 0 && segue < 1 ? 1 : 0;
+      sec.classList.toggle("pisca", p < 0.6); sec.classList.toggle("anda", p > 0.24 && p < 0.52 || p > 0.66); sec.classList.toggle("fim", p > 0.78); });
+    if (RM) sec.classList.add("fim");
+    return sec;
   };
 
   /* ---------- Center Fort Pátio: o volante gira, o pino não ---------- */
