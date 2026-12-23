@@ -1774,6 +1774,41 @@
      }
     },
     {
+     "type": "ftPodio",
+     "title": "Pelo segundo ano consecutivo no pódio dos melhores queijos do Brasil",
+     "edition": "IX Prêmio Queijo Brasil, 2026",
+     "cheeses": [
+      {
+       "f": "chico-flor",
+       "alt": "Chico Flor, queijo maturado 30 dias"
+      },
+      {
+       "f": "ti-chico",
+       "alt": "Ti Chico, queijo maturado 60 dias"
+      },
+      {
+       "f": "chico-velho",
+       "alt": "Chico Velho, queijo maturado 120 dias"
+      }
+     ],
+     "note": "Queijos premiados no VIII e no IX Prêmio Queijo Brasil, edições 2025 e 2026.",
+     "hint": "Toque nas medalhas para virar.",
+     "medals": [
+      {
+       "id": "bronze",
+       "back": "q3"
+      },
+      {
+       "id": "prata",
+       "back": "q2"
+      },
+      {
+       "id": "ouro",
+       "back": "q1"
+      }
+     ]
+    },
+    {
      "type": "ftTintas",
      "lines": [
       "A vida pede cor!",
@@ -2113,6 +2148,41 @@
      "glyph": "img/cases/agrofort/vec/flor-linha.svg",
      "bg": "#ECCD73",
      "fg": "#591F11"
+    },
+    {
+     "type": "ftPodio",
+     "title": "Pelo segundo ano consecutivo no pódio dos melhores queijos do Brasil",
+     "edition": "IX Prêmio Queijo Brasil, 2026",
+     "cheeses": [
+      {
+       "f": "chico-flor",
+       "alt": "Chico Flor, queijo maturado 30 dias"
+      },
+      {
+       "f": "ti-chico",
+       "alt": "Ti Chico, queijo maturado 60 dias"
+      },
+      {
+       "f": "chico-velho",
+       "alt": "Chico Velho, queijo maturado 120 dias"
+      }
+     ],
+     "note": "Queijos premiados no VIII e no IX Prêmio Queijo Brasil, edições 2025 e 2026.",
+     "hint": "Toque nas medalhas para virar.",
+     "medals": [
+      {
+       "id": "bronze",
+       "back": "q3"
+      },
+      {
+       "id": "prata",
+       "back": "q2"
+      },
+      {
+       "id": "ouro",
+       "back": "q1"
+      }
+     ]
     },
     {
      "type": "board",

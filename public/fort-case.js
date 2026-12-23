@@ -83,6 +83,22 @@ window.FortCase = (R, h, src) => {
       rv(h("figure", { class: "bd" }, pic("agrofort/backdrop-agrofort.jpg", "Painel de evento com o mosaico da AgroFort")), 2)),
     s.uniforme ? h("div", { class: "ft-uni" }, ...s.uniforme.images.map(([f, alt], i) => rv(h("figure", {}, h("img", { src: src(f), alt, loading: "lazy", decoding: "async" })), i)), h("p", {}, s.uniforme.text)) : null));
 
+  /* ---------- pódio do Prêmio Queijo Brasil: as medalhas viram e mostram o queijo ---------- */
+  const agSeal = "img/cases/agrofort/ill/selo.webp";
+  R.ftPodio = (s) => {
+    const med = s.medals.map((m, i) => { const b = h("button", { type: "button", class: `md ${m.id}`, "aria-pressed": "false", "aria-label": `Medalha de ${m.id}, ${s.edition}. Virar para ver o queijo.`, onclick: () => b.setAttribute("aria-pressed", String(b.classList.toggle("vira"))) },
+      h("span", { class: "gira", style: `--i:${i}` }, pic(`agrofort/podio/${m.id}.webp`, "", "fr", 820, 820), h("span", { class: "vs" }, pic(`agrofort/podio/${m.back}.webp`, "", "", 560, 560)))); return b; });
+    const cl = h("div", { class: "ft-med" }, ...med);
+    if (io) requestAnimationFrame(() => io.observe(cl)); else cl.classList.add("in");
+    return h("section", { class: "blk ft ft-pod", id: "ft-podio", style: `--bgp:url('${$i("agrofort/podio/fundo.webp")}')` }, h("div", { class: "wrap" },
+      h("div", { class: "tx" },
+        h("img", { class: "selo", src: src(agSeal), alt: "AgroFort", loading: "lazy", decoding: "async" }),
+        h("h2", { "aria-label": s.title }, h("span", { class: "a", "aria-hidden": "true" }, h("span", {}, "Pelo 2", h("sup", {}, "o"), " ano"), h("span", {}, h("i", {}, "consecutivo "), "no")), h("span", { class: "p", "aria-hidden": "true" }, "PÓDIO"), h("span", { class: "b", "aria-hidden": "true" }, "dos melhores queijos do ", h("em", {}, "Brasil"))),
+        h("ul", {}, ...s.cheeses.map((c, i) => rv(h("li", {}, pic(`agrofort/podio/${c.f}.svg`, c.alt)), i))),
+        h("p", { class: "nt" }, s.note)),
+      h("div", { class: "lado" }, cl, h("p", { class: "dica" }, s.hint), pic("agrofort/podio/premio.webp", "Prêmio Queijo Brasil", "pq", 567, 180))));
+  };
+
   /* ---------- Fort Tintas ---------- */
   R.ftTintas = (s) => {
     const brush = vec("tintas-pincel.svg", "pincel", "Ícone da Fort Tintas: um pincel com quatro pinceladas");
