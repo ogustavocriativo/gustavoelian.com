@@ -451,6 +451,7 @@ window.CaseFX = (() => {
     // Case DriftKids (arquivo próprio: /driftkids-case.js)
     window.DriftCase?.(R, h, src);
     window.FortCase?.(R, h, src);
+    window.AgroCase?.(R, h, src);
 
     R.talkDemo = (s) => {
       const P = s.pedidos || [];

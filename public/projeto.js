@@ -239,6 +239,8 @@ async function main() {
     const to = `/projetos/${up.id}#ft-${p.id === "agrofort" ? "agro" : p.id}`;
     root.querySelectorAll('a[href="/#projetos"]').forEach((a) => { a.href = to; a.textContent = a.classList.contains("btn") ? `Voltar ao ${up.title}` : `← ${up.title}`; });
   }
+  document.documentElement.dataset.case = p.id;
+  if (p.id === "agrofort") window.FT?.refina?.(root);
   window.CaseFX?.run(root);
   // o conteúdo nasce por script: a âncora do endereço só existe agora
   if (location.hash.length > 1) { const alvo = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (alvo) requestAnimationFrame(() => setTimeout(() => alvo.scrollIntoView({ behavior: "instant" }), 60)); }

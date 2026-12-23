@@ -1766,10 +1766,9 @@
     },
     {
      "type": "ftAgro",
-     "title": "A primeira da família",
-     "text": [
-      "A AgroFort abriu o caminho: transformou o orgulho de Januária em nome de queijo, ícone e embalagem. Quando o grupo ganhou um sistema, ela já falava essa língua.",
-      "Nada mudou nela. As outras quatro é que aprenderam."
+     "title": [
+      "É de Januária.",
+      "De dentro do Peruaçu."
      ],
      "uniforme": {
       "text": "Uniforme em uso: a mesma flor na camisa e na fita do chapéu.",
@@ -1787,7 +1786,15 @@
         "Camisa polo da AgroFort em frente à roda de um trator"
        ]
       ]
-     }
+     },
+     "kicker": "A primeira da família",
+     "lines": [
+      "Aqui, o queijo tem nome de gruta.",
+      "O biscoito conta causos.",
+      "A manteiga tem gosto de memória.",
+      "E o pão de queijo, ah… esse tem gosto de mineiridade no café da manhã."
+     ],
+     "close": "Somos tradição, território, afeto e sabor."
     },
     {
      "type": "ftPodio",
@@ -1812,15 +1819,15 @@
      "medals": [
       {
        "id": "bronze",
-       "back": "q3"
+       "back": "queijo-velho"
       },
       {
        "id": "prata",
-       "back": "q2"
+       "back": "queijo-flor"
       },
       {
        "id": "ouro",
-       "back": "q1"
+       "back": "queijo-ti"
       }
      ]
     },
@@ -1875,20 +1882,20 @@
      "title": "Arte para falar de trator quebrado",
      "steps": [
       {
-       "t": "O óbvio",
+       "t": "Obviedade",
        "d": "Quem dirige trator precisa se ver na marca. Então começa pelo trator."
       },
       {
-       "t": "O diesel",
+       "t": "Textura do diesel",
        "d": "O terreno ondula como óleo em movimento."
       },
       {
-       "t": "A terra",
-       "d": "O vermelho e o marrom vêm do chão da região."
+       "t": "Trabalhador local e do campo",
+       "d": "A terra onde ele trabalha, em vermelho e marrom."
       },
       {
-       "t": "O sol de Januária",
-       "d": "Nasce atrás da cabine e fecha o quadro."
+       "t": "A cidade e a história",
+       "d": "O sol de Januária nasce atrás da cabine e fecha o quadro."
       },
       {
        "t": "A assinatura",
@@ -2127,7 +2134,7 @@
         "h1": true,
         "eyebrow": "Branding e rebranding",
         "title": "É de Januária. De dentro do Peruaçu.",
-        "body": "Uma marca de queijos e derivados que fala de território, afeto e sabor: cada produto tem nome de gente da terra, e tudo isso precisava funcionar no rótulo, na embalagem, no catálogo, na van e no outdoor.",
+        "body": "Aqui, o queijo tem nome de gruta. O biscoito conta causos. A manteiga tem gosto de memória. E o pão de queijo, ah… esse tem gosto de mineiridade no café da manhã.",
         "seal": "img/cases/agrofort/ill/selo.webp",
         "sealAlt": "Selo de couro com a assinatura AgroFort",
         "size": "xl",
@@ -2200,15 +2207,15 @@
      "medals": [
       {
        "id": "bronze",
-       "back": "q3"
+       "back": "queijo-velho"
       },
       {
        "id": "prata",
-       "back": "q2"
+       "back": "queijo-flor"
       },
       {
        "id": "ouro",
-       "back": "q1"
+       "back": "queijo-ti"
       }
      ]
     },
@@ -2245,11 +2252,11 @@
        "pattern": "img/cases/agrofort/vec/flor-linha.svg",
        "patSize": "150px",
        "text": {
-        "eyebrow": "Posicionamento",
-        "title": "Tradição, território, afeto e sabor",
+        "eyebrow": "Manifesto",
+        "title": "Somos tradição, território, afeto e sabor.",
         "body": [
-         "A marca se apresenta pelo lugar de onde vem: Januária, no norte de Minas, à beira do Peruaçu. A comunicação usa a fala da região e trata cada produto como um personagem com nome próprio.",
-         "O selo de couro com a assinatura AgroFort e a flor de quatro pétalas, em verde, ocre e terracota, aparecem em todas as aplicações."
+         "É o que nós somos e o que temos de melhor para oferecer ao mundo!",
+         "Conectamos o frescor do campo à sofisticação da sua mesa, levando a autenticidade e o carinho da nossa produção para cada canto do Brasil e do mundo."
         ],
         "size": "l",
         "align": "center"
@@ -2272,37 +2279,153 @@
      ]
     },
     {
-     "type": "mosaic",
-     "bg": "#024F36",
-     "fg": "#F3E6C4",
+     "type": "agMosaico",
      "eyebrow": "Sistema de ícones",
      "title": "Ícones que nascem do território",
-     "text": "As grutas e as pinturas rupestres do Peruaçu, o rio, o mapa de Minas, o queijo e a flor da marca viraram uma família de ícones de traço único. Somados às hashtags e aos selos, eles montam os mosaicos da AgroFort e do Grupo Fort.",
+     "text": "As grutas e as pinturas rupestres do Peruaçu, o rio, o sol, o queijo e a flor viraram uma família de ícones de traço único. Junto com hashtags e selos, eles montam os mosaicos da marca.",
+     "alt": "Mosaico com os ícones da AgroFort trocando de cor",
      "tiles": [
-      "img/cases/agrofort/ill/i11.jpg",
-      "img/cases/agrofort/ill/i12.jpg",
-      "img/cases/agrofort/ill/i13.jpg",
-      "img/cases/agrofort/ill/i19.jpg",
-      "img/cases/agrofort/ill/i22.jpg",
-      "img/cases/agrofort/ill/i23.jpg",
-      "img/cases/agrofort/ill/i24.jpg",
-      "img/cases/agrofort/ill/i28.jpg",
-      "img/cases/agrofort/ill/i32.jpg",
-      "img/cases/agrofort/ill/i35.jpg",
-      "img/cases/agrofort/ill/i36.jpg",
-      "img/cases/agrofort/ill/i40.jpg",
-      "img/cases/agrofort/ill/i45.jpg",
-      "img/cases/agrofort/ill/i46.jpg",
-      "img/cases/agrofort/ill/i49.jpg",
-      "img/cases/agrofort/ill/i51.jpg",
-      "img/cases/agrofort/ill/i54.jpg",
-      "img/cases/agrofort/ill/i56.jpg",
-      "img/cases/agrofort/ill/i58.jpg",
-      "img/cases/agrofort/ill/i14.jpg",
-      "img/cases/agrofort/ill/i18.jpg",
-      "img/cases/agrofort/ill/i09.jpg",
-      "img/cases/agrofort/ill/i00.jpg",
-      "img/cases/agrofort/ill/i43.jpg"
+      {
+       "a": [
+        "vec/flor.svg",
+        "#4A2216",
+        "",
+        74
+       ],
+       "big": true
+      },
+      {
+       "a": [
+        "icones/rupestre.svg",
+        "#FFE8C2",
+        "#96462F"
+       ],
+       "b": [
+        "icones/queijo.svg",
+        "#ECCD73",
+        "#4A2216"
+       ]
+      },
+      {
+       "a": [
+        "icones/sol.svg",
+        "#D69C38",
+        "#4A2216"
+       ],
+       "b": [
+        "icones/maos.svg",
+        "#295071",
+        "#FFE8C2"
+       ]
+      },
+      {
+       "a": [
+        "vec/rio.svg",
+        "#009E64",
+        "",
+        96
+       ],
+       "big": true
+      },
+      {
+       "a": [
+        "icones/queijo.svg",
+        "#295071",
+        "#ECCD73"
+       ],
+       "b": [
+        "icones/lajota.svg",
+        "#4A2216",
+        "#D69C38"
+       ]
+      },
+      {
+       "a": [
+        "icones/lajota.svg",
+        "#96462F",
+        "#FFE8C2"
+       ],
+       "b": [
+        "icones/trator.svg",
+        "#FFE8C2",
+        "#4A2216"
+       ]
+      },
+      {
+       "a": [
+        "icones/trator.svg",
+        "#ECCD73",
+        "#96462F"
+       ],
+       "b": [
+        "icones/sol.svg",
+        "#96462F",
+        "#ECCD73"
+       ]
+      },
+      {
+       "a": [
+        "vec/de-dentro-peruacu.svg",
+        "#295071",
+        "",
+        66
+       ],
+       "b": [
+        "icones/arbusto.svg",
+        "#FFE8C2",
+        "#024F36"
+       ]
+      },
+      {
+       "a": [
+        "icones/maos.svg",
+        "#FFE8C2",
+        "#4A2216"
+       ],
+       "b": [
+        "icones/rupestre.svg",
+        "#009E64",
+        "#FFE8C2"
+       ]
+      },
+      {
+       "a": [
+        "vec/somos-fort.svg",
+        "#D69C38",
+        "",
+        66
+       ],
+       "b": [
+        "icones/trator.svg",
+        "#4A2216",
+        "#FFE8C2"
+       ]
+      },
+      {
+       "a": [
+        "icones/arbusto.svg",
+        "#4A2216",
+        "#ECCD73"
+       ],
+       "b": [
+        "icones/queijo.svg",
+        "#D69C38",
+        "#4A2216"
+       ]
+      },
+      {
+       "a": [
+        "vec/dejanu.svg",
+        "#96462F",
+        "",
+        66
+       ],
+       "b": [
+        "icones/sol.svg",
+        "#295071",
+        "#ECCD73"
+       ]
+      }
      ]
     },
     {
@@ -2466,45 +2589,28 @@
      ]
     },
     {
-     "type": "board",
-     "cols": "repeat(4,1fr)",
-     "rows": "minmax(250px,22vw)",
-     "areas": [
-      "o p t t"
-     ],
-     "mrows": "46vw auto",
-     "mareas": [
-      "o p",
-      "t t"
-     ],
-     "blocks": [
+     "type": "agMedalhas",
+     "eyebrow": "VIII Prêmio Queijo Brasil, 2025",
+     "title": "Onde o pódio começou",
+     "text": "Na edição anterior, os três queijos maturados já tinham subido ao pódio: ouro para o Ti Chico, prata para o Chico Flor e para o Chico Velho.",
+     "items": [
       {
-       "area": "o",
-       "bg": "#ECCD73",
-       "img": "img/cases/agrofort/vec/premio-ouro.svg",
-       "alt": "Selo Prêmio Queijo Brasil, classificação ouro 2025",
-       "w": 74,
-       "anim": "sway"
+       "id": "flor",
+       "logo": "chico-flor",
+       "name": "Chico Flor",
+       "medal": "prata"
       },
       {
-       "area": "p",
-       "bg": "#FFE8C2",
-       "img": "img/cases/agrofort/vec/premio-prata.svg",
-       "alt": "Selo Prêmio Queijo Brasil, classificação prata 2025",
-       "w": 74,
-       "anim": "sway"
+       "id": "ti",
+       "logo": "ti-chico",
+       "name": "Ti Chico",
+       "medal": "ouro"
       },
       {
-       "area": "t",
-       "bg": "#295071",
-       "fg": "#FFE8C2",
-       "text": {
-        "eyebrow": "Reconhecimento",
-        "title": "Ouro e prata no Prêmio Queijo Brasil 2025",
-        "body": "Os selos de classificação entram nas fotos de produto, nos rótulos e no backdrop da marca.",
-        "size": "l",
-        "align": "center"
-       }
+       "id": "velho",
+       "logo": "chico-velho",
+       "name": "Chico Velho",
+       "medal": "prata"
       }
      ]
     },
@@ -2525,7 +2631,10 @@
       "img/cases/agrofort/fotos/f0575.jpg",
       "img/cases/agrofort/fotos/f0545.jpg",
       "img/cases/agrofort/fotos/f0590.jpg"
-     ]
+     ],
+     "compact": true,
+     "cols": 4,
+     "ratio": "3/4"
     },
     {
      "type": "swap",
@@ -2546,6 +2655,68 @@
      ]
     },
     {
+     "type": "agRotulos",
+     "eyebrow": "Rótulos",
+     "title": "Rótulos que se reconhecem na prateleira",
+     "text": "Cada queijo ganhou um rótulo circular com a flor da marca, uma cor própria e o nome em destaque. O verso concentra selo, informação nutricional e dados obrigatórios.",
+     "hint": "Toque em um rótulo para ver o verso.",
+     "items": [
+      {
+       "id": "seu-janu",
+       "name": "Seu Janu"
+      },
+      {
+       "id": "tia-aria",
+       "name": "Tia Ária"
+      },
+      {
+       "id": "chico-flor",
+       "name": "Chico Flor"
+      },
+      {
+       "id": "ti-chico",
+       "name": "Ti Chico"
+      },
+      {
+       "id": "chico-velho",
+       "name": "Chico Velho"
+      }
+     ]
+    },
+    {
+     "type": "agCatalogo",
+     "eyebrow": "Catálogo de produtos",
+     "title": "Um catálogo para folhear",
+     "text": "São 23 páginas com a marca, os parceiros, a linha de queijos, o novo Seu Firmino e os derivados, em português e inglês. Arraste, toque ou use as setas.",
+     "pages": 23
+    },
+    {
+     "type": "agUniforme",
+     "eyebrow": "Uniforme",
+     "title": "A marca vestida, do curral ao trator",
+     "text": "Camisa polo na cor de barro, gola e punhos em marrom, logo de um lado e flor do outro. O chapéu leva a marca na fita.",
+     "images": [
+      [
+       "img/cases/agrofort/fotos/uniforme-curral.webp",
+       "Camisa polo e chapéu da AgroFort em uso no curral"
+      ],
+      [
+       "img/cases/agrofort/fotos/uniforme-dupla.webp",
+       "Duas pessoas com o uniforme da AgroFort na fazenda"
+      ],
+      [
+       "img/cases/agrofort/fotos/uniforme-trator.webp",
+       "Camisa polo da AgroFort em frente à roda de um trator"
+      ]
+     ]
+    },
+    {
+     "type": "agFrota",
+     "eyebrow": "Frota",
+     "title": "A marca na estrada",
+     "text": "De um lado, a origem e a linha de queijos, pão de queijo, laticínios e derivados. Do outro, “Conheça nossos queijos” com toda a família e um QR Code."
+    },
+    {
      "type": "split",
      "eyebrow": "Grupo Fort",
      "title": "Da AgroFort nasceu um universo de marca",
@@ -2558,98 +2729,6 @@
       "href": "/projetos/grupo-fort#ft-agro",
       "label": "Voltar ao universo do Grupo Fort"
      }
-    },
-    {
-     "type": "split",
-     "reverse": true,
-     "eyebrow": "Rótulos",
-     "title": "Rótulos que se reconhecem na prateleira",
-     "text": [
-      "Cada queijo ganhou um rótulo circular com a flor da marca, uma cor própria e o nome em destaque. O verso concentra selo, informação nutricional e dados obrigatórios."
-     ],
-     "image": "img/cases/agrofort/rot-3.jpg",
-     "fx": "tilt"
-    },
-    {
-     "type": "strip",
-     "title": "Rótulos da linha",
-     "images": [
-      "img/cases/agrofort/rot-1.jpg",
-      "img/cases/agrofort/rot-2.jpg",
-      "img/cases/agrofort/rot-3.jpg",
-      "img/cases/agrofort/rot-4.jpg",
-      "img/cases/agrofort/rot-5.jpg",
-      "img/cases/agrofort/rot-6.jpg",
-      "img/cases/agrofort/seu-firmino.jpg",
-      "img/cases/agrofort/seu-perua.jpg"
-     ]
-    },
-    {
-     "type": "split",
-     "eyebrow": "Catálogo de produtos",
-     "title": "Um catálogo para vender e para contar história",
-     "text": [
-      "São 23 páginas com a marca, os parceiros, a linha de queijos, o novo Seu Firmino e os derivados, com fotografia de produto, texto em português e inglês, mapa e contatos."
-     ],
-     "image": "img/cases/agrofort/c2-05.jpg",
-     "fx": "tilt"
-    },
-    {
-     "type": "strip",
-     "title": "Páginas do catálogo",
-     "images": [
-      "img/cases/agrofort/c2-01.jpg",
-      "img/cases/agrofort/c2-02.jpg",
-      "img/cases/agrofort/c2-03.jpg",
-      "img/cases/agrofort/c2-05.jpg",
-      "img/cases/agrofort/c2-06.jpg",
-      "img/cases/agrofort/c2-11.jpg",
-      "img/cases/agrofort/c2-12.jpg",
-      "img/cases/agrofort/c2-16.jpg",
-      "img/cases/agrofort/c2-17.jpg",
-      "img/cases/agrofort/c2-18.jpg",
-      "img/cases/agrofort/c2-19.jpg",
-      "img/cases/agrofort/c2-21.jpg",
-      "img/cases/agrofort/c2-22.jpg",
-      "img/cases/agrofort/c2-23.jpg"
-     ]
-    },
-    {
-     "type": "photos",
-     "bg": "#96462F",
-     "fg": "#FFF3E0",
-     "eyebrow": "Uniforme",
-     "title": "A marca vestida, do curral ao trator",
-     "text": "Camisa polo na cor de barro, gola e punhos em marrom, logo de um lado e flor do outro. O chapéu de palha leva a marca na fita.",
-     "alt": "Equipe com o uniforme da AgroFort na fazenda",
-     "images": [
-      "img/cases/agrofort/fotos/uniforme-curral.webp",
-      "img/cases/agrofort/fotos/uniforme-dupla.webp",
-      "img/cases/agrofort/fotos/uniforme-trator.webp"
-     ]
-    },
-    {
-     "type": "split",
-     "eyebrow": "Frota",
-     "title": "A marca na estrada",
-     "text": [
-      "A van leva a marca para a rua. De um lado, a origem, o selo AgroFort e a linha de queijos, pão de queijo, laticínios e derivados. Do outro, “Conheça nossos queijos” com toda a família e um QR Code."
-     ],
-     "image": "img/cases/agrofort/van.jpg",
-     "fx": "tilt",
-     "bg": "#1F7A45",
-     "fg": "#F4EDE1"
-    },
-    {
-     "type": "split",
-     "reverse": true,
-     "eyebrow": "Mídia exterior",
-     "title": "Outdoor",
-     "text": [
-      "A mesma linguagem foi levada para o outdoor: a marca, a origem e o produto em destaque, com o convite “Experimente”."
-     ],
-     "image": "img/cases/agrofort/out-1.jpg",
-     "fx": "tilt"
     },
     {
      "type": "marquee",

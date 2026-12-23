@@ -28,6 +28,10 @@ window.FortCase = (R, h, src) => {
   const io = "IntersectionObserver" in window && !RM ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.2 }) : null;
   const rv = (el, i = 0) => { el.classList.add("ft-rv"); el.style.setProperty("--d", `${i * 90}ms`); if (io) requestAnimationFrame(() => io.observe(el)); else el.classList.add("in"); return el; };
 
+  // três fotos sempre na mesma linha, entrando em sequência (usado também no case AgroFort)
+  const uniforme = (list) => { const g = h("div", { class: "ft-uni" }, ...list.map(([f, alt], i) => h("figure", { style: `--i:${i}` }, h("img", { src: src(f), alt, loading: "lazy", decoding: "async" })))); if (io) requestAnimationFrame(() => io.observe(g)); else g.classList.add("in"); return g; };
+  window.FT = { RM, clamp, ease, onScroll, rv, seta, uniforme, ARROWS: { DIR, ESQ, LADOS } };
+
   // medidas do "Fort" dentro de cada arquivo oficial: [largura do arquivo, x do F, largura de Fort, base do F]
   const M = { "grupo.webp": [976, 2, 974, 367], "agro.webp": [2134, 825, 1308, 493], "tintas-neg.svg": [360, 0.97, 141.5, 55.7], "diesel.svg": [283, 45.4, 75.6, 30.2], "reboque.webp": [1192, 652, 214, 107.5], "center.webp": [1182, 560, 217, 86] };
   const lock = (f, alt) => { const [w, x, fw, base] = M[f]; return h("img", { class: "ft-lock", src: $i(f), alt, decoding: "async", style: `--w:${(w / fw).toFixed(4)};--x:${(x / fw).toFixed(4)};--b:${(base / fw).toFixed(4)}` }); };
@@ -87,11 +91,11 @@ window.FortCase = (R, h, src) => {
 
   /* ---------- AgroFort ---------- */
   R.ftAgro = (s) => h("section", { class: "blk ft ft-agro", id: "ft-agro" }, h("div", { class: "wrap" },
-    h("div", { class: "ft-agro-g" }, h("div", {}, cap(s, "agro.webp", "AgroFort"), h("a", { class: "ft-btn", href: "/projetos/agrofort" }, "Abrir a página da AgroFort", seta("dir", DIR))),
+    h("div", { class: "ft-agro-g" }, h("div", { class: "ft-mf" }, pic("agro.webp", "AgroFort", "ft-cl"), rv(h("p", { class: "ey" }, s.kicker)), rv(h("h2", {}, ...s.title.map((t) => h("span", {}, t)))), h("div", { class: "vs" }, ...s.lines.map((t, i) => rv(h("p", {}, t), i))), rv(h("p", { class: "fm" }, s.close), 3), h("a", { class: "ft-btn", href: "/projetos/agrofort" }, "Abrir a página da AgroFort", seta("dir", DIR))),
       rv(h("figure", { class: "pk" }, h("a", { href: "/projetos/agrofort", tabindex: "-1" }, pic("agrofort/embalagens.jpg", "Embalagens de pão de queijo Dona Janu e Seu Peruá")))),
       rv(h("figure", { class: "vn" }, h("a", { href: "/projetos/agrofort", tabindex: "-1" }, pic("agrofort/van.jpg", "Van adesivada da AgroFort"))), 1),
       rv(h("figure", { class: "bd" }, h("a", { href: "/projetos/agrofort", tabindex: "-1" }, pic("agrofort/backdrop-agrofort.jpg", "Painel de evento com o mosaico da AgroFort"))), 2)),
-    s.uniforme ? h("div", { class: "ft-uni" }, ...s.uniforme.images.map(([f, alt], i) => rv(h("figure", {}, h("img", { src: src(f), alt, loading: "lazy", decoding: "async" })), i)), h("p", {}, s.uniforme.text)) : null));
+    s.uniforme ? h("div", {}, uniforme(s.uniforme.images), rv(h("p", { class: "ft-uni-t" }, s.uniforme.text))) : null));
 
   /* ---------- pódio do Prêmio Queijo Brasil: as medalhas viram e mostram o queijo ---------- */
   const agSeal = "img/cases/agrofort/ill/selo.webp";
@@ -175,7 +179,7 @@ window.FortCase = (R, h, src) => {
   /* ---------- Center Fort Pátio: o volante gira, o pino não ---------- */
   R.ftCenter = (s) => {
     const vol = vec("volante.svg", "volante escuro grande", "Ícone da Center Fort Pátio: um volante com um pino de localização no centro");
-    const sec = h("section", { class: "blk ft ft-cen", id: "ft-center" }, h("div", { class: "vagas", "aria-hidden": "true" }), h("div", { class: "wrap" }, vol,
+    const sec = h("section", { class: "blk ft ft-cen", id: "ft-center" }, vec("volante.svg", "eco"), h("div", { class: "wrap" }, vol,
       h("div", { class: "tx" }, pic("center.webp", "Center Fort Pátio", "ft-lg"), rv(h("h2", {}, s.title)), ...s.text.map((t, i) => rv(h("p", {}, t), i)), rv(h("p", { class: "call" }, s.call), 2))));
     onScroll(sec, (b, vh) => sec.style.setProperty("--giro", `${(clamp((vh - b.top) / (vh + b.height)) * 300 - 150).toFixed(1)}deg`));
     return sec;
