@@ -1,5 +1,5 @@
 /* Case AgroFort: madeira, couro, barro e verde do catálogo. Títulos em Vianor, texto em LT Wave. */
-.ag{--madeira:url(/img/cases/agrofort/podio/fundo.webp);--cr:#FFE8C2;--mr:#4A2216;--vd:#024F36;letter-spacing:-.01em}
+.ag{--cr:#FFE8C2;--mr:#4A2216;--vd:#024F36;letter-spacing:-.01em}
 .ag h2,.ft-agro h2{font-family:"Vianor",serif;font-weight:400;letter-spacing:0;line-height:1.02}
 html[data-case=agrofort] :is(h1,h2){font-family:"Vianor",serif;font-weight:400;letter-spacing:0;line-height:1.03}
 html[data-case=agrofort] .bk-text h1{font-size:clamp(2.3rem,3.9vw,3.7rem)}
@@ -16,7 +16,7 @@ html[data-case=agrofort] #case>.blk::before,html[data-case=agrofort] #case>.blk:
 .board .ft-seta svg{width:18px;height:18px}
 
 /* medalhas 2025 */
-.ag-med{background:#2c1c0c var(--madeira) 50% 0/cover;color:var(--cr)}
+.ag-med{background:var(--ag-flor) calc(100% + 170px) -190px/clamp(420px,46vw,680px) no-repeat,var(--ag-luz),#2c1c0c var(--ag-mad) 50% 0/max(100%,1100px) auto repeat-y;color:var(--cr)}
 .ag-podio{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,3vw,48px);align-items:start}
 .ag-podio li{display:grid;justify-items:center;gap:clamp(18px,3vw,36px)}
 .ag-podio .qj{position:relative;width:100%;aspect-ratio:1}

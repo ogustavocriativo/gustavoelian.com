@@ -104,7 +104,7 @@ window.FortCase = (R, h, src) => {
       h("span", { class: "gira", style: `--i:${i}` }, pic(`agrofort/podio/${m.id}.webp`, "", "fr", 820, 820), h("span", { class: "vs" }, pic(`agrofort/podio/${m.back}.webp`, "", "", 560, 560)))); return b; });
     const cl = h("div", { class: "ft-med" }, ...med);
     if (io) requestAnimationFrame(() => io.observe(cl)); else cl.classList.add("in");
-    return h("section", { class: "blk ft ft-pod", id: "ft-podio", style: `--bgp:url('${$i("agrofort/podio/fundo.webp")}')` }, h("div", { class: "wrap" },
+    return h("section", { class: "blk ft ft-pod", id: "ft-podio" }, h("div", { class: "wrap" },
       h("div", { class: "tx" },
         h("img", { class: "selo", src: src(agSeal), alt: "AgroFort", loading: "lazy", decoding: "async" }),
         h("h2", { "aria-label": s.title }, h("span", { class: "a", "aria-hidden": "true" }, h("span", {}, "Pelo 2", h("sup", {}, "o"), " ano"), h("span", {}, h("i", {}, "consecutivo "), "no")), h("span", { class: "p", "aria-hidden": "true" }, "PÓDIO"), h("span", { class: "b", "aria-hidden": "true" }, "dos melhores queijos do ", h("em", {}, "Brasil"))),

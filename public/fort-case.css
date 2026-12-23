@@ -74,7 +74,9 @@
 .ft-ter .lg2{display:flex;justify-content:space-between;gap:20px;max-width:860px;margin:16px auto 0;font-size:1.0625rem}.ft-ter .lg2 span:last-child{text-align:right;color:#285070;font-weight:500}
 
 /* agro */
-.ft-agro{background:#2c1c0c url(/img/cases/agrofort/podio/fundo.webp) 50% 0/cover;color:#FFE8C2}
+/* madeira nítida (fotos originais), luz em degradê e flor em vetor: nada é ampliado */
+:root{--ag-mad:url(/img/cases/agrofort/podio/madeira.webp);--ag-flor:url(/img/cases/agrofort/podio/flor-linha.svg);--ag-luz:radial-gradient(95% 70% at 4% 78%,rgba(214,132,34,.34),transparent 70%),linear-gradient(100deg,rgba(24,13,5,.42),rgba(20,11,6,.7))}
+.ft-agro{background:var(--ag-flor) calc(100% + 190px) 34%/760px no-repeat,var(--ag-flor) -210px 101%/560px no-repeat,var(--ag-luz),#2c1c0c var(--ag-mad) 50% 0/max(100%,1100px) auto repeat-y;color:#FFE8C2}
 .ft-cap{display:grid;gap:18px;justify-items:start}.ft-cl{width:min(300px,70%)}.ft-cap p{font-size:1.125rem;max-width:32em}
 .ft-agro-g{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(12px,1.8vw,24px);align-items:stretch}
 .ft-agro-g>div{grid-column:1/7;align-self:center;padding-right:3vw}
@@ -107,7 +109,7 @@
 @font-face{font-family:"Vianor";src:url(/fonts/brands/vianor.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Roihu";src:url(/fonts/brands/roihu.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Roihu";src:url(/fonts/brands/roihu-li.woff2) format("woff2");font-weight:300;font-style:italic;font-display:swap}
-.ft-pod{background:#2c1c0c var(--bgp) 50% 78%/cover;color:#FFE8C2;font-family:"Roihu",var(--font)}
+.ft-pod{background:var(--ag-flor) calc(100% + 16vw) 60%/clamp(560px,58vw,900px) no-repeat,var(--ag-flor) -190px -230px/460px no-repeat,var(--ag-luz),#2c1c0c var(--ag-mad) 50% 100%/max(100%,1100px) auto repeat-y;color:#FFE8C2;font-family:"Roihu",var(--font)}
 .ft-pod .wrap{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(28px,4vw,64px);align-items:center}
 .ft-pod .tx,.ft-pod .lado{min-width:0}.ft-pod .tx{container-type:inline-size}
 .ft-pod .selo{width:min(300px,64%)}
