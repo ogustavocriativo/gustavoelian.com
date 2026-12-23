@@ -93,7 +93,7 @@ window.FortCase = (R, h, src) => {
   R.ftAgro = (s) => h("section", { class: "blk ft ft-agro", id: "ft-agro" }, h("div", { class: "wrap" },
     h("div", { class: "ft-agro-g" }, h("div", { class: "ft-mf" }, pic("agro.webp", "AgroFort", "ft-cl"), rv(h("p", { class: "ey" }, s.kicker)), rv(h("h2", {}, ...s.title.map((t) => h("span", {}, t)))), h("div", { class: "vs" }, ...s.lines.map((t, i) => rv(h("p", {}, t), i))), rv(h("p", { class: "fm" }, s.close), 3), h("a", { class: "ft-btn", href: "/projetos/agrofort" }, "Abrir a página da AgroFort", seta("dir", DIR))),
       rv(h("figure", { class: "pk" }, h("a", { href: "/projetos/agrofort", tabindex: "-1" }, pic("agrofort/embalagens.jpg", "Embalagens de pão de queijo Dona Janu e Seu Peruá")))),
-      rv(h("figure", { class: "vn" }, h("a", { href: "/projetos/agrofort", tabindex: "-1" }, pic("agrofort/van.jpg", "Van adesivada da AgroFort"))), 1),
+      rv(h("figure", { class: "vn" }, h("a", { href: "/projetos/agrofort", tabindex: "-1" }, pic("agrofort/van-1.webp", "Van adesivada da AgroFort"))), 1),
       rv(h("figure", { class: "bd" }, h("a", { href: "/projetos/agrofort", tabindex: "-1" }, pic("agrofort/backdrop-agrofort.jpg", "Painel de evento com o mosaico da AgroFort"))), 2)),
     s.uniforme ? h("div", {}, uniforme(s.uniforme.images), rv(h("p", { class: "ft-uni-t" }, s.uniforme.text))) : null));
 
