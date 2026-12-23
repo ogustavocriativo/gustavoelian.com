@@ -1637,6 +1637,339 @@
    "section": "list"
   },
   {
+   "id": "grupo-fort",
+   "case": true,
+   "featured": true,
+   "title": "Grupo Fort",
+   "kind": "Universo de marca",
+   "client": "Grupo Fort",
+   "year": "2026",
+   "fronts": [
+    "branding"
+   ],
+   "summary": "Arquitetura de marca do Grupo Fort, de Januária (MG): AgroFort, Fort Tintas, Fort Diesel, Fort Reboque e Center Fort Pátio num sistema em que a palavra Fort nunca sai do lugar.",
+   "cover": "img/cases/grupo-fort/capa.jpg",
+   "theme": {
+    "bg": "#FFFFFF",
+    "ink": "#1D2A23",
+    "soft": "#56615B",
+    "panel": "#024F36",
+    "onPanel": "#FFFFFF",
+    "accent": "#ECCD73",
+    "accentInk": "#024F36",
+    "chip": "#E3EFE9"
+   },
+   "sections": [
+    {
+     "type": "ftHero",
+     "eyebrow": "Universo de marca do Grupo Fort",
+     "title": "Cinco marcas presas à mesma palavra",
+     "lead": "Queijo, tinta, trator, reboque e pátio de veículos. Cinco negócios de Januária, no Norte de Minas, ganharam cara própria dentro de um sistema que mostra, na primeira leitura, que são da mesma família.",
+     "brands": [
+      {
+       "id": "agro",
+       "name": "AgroFort",
+       "what": "Queijos e pão de queijo"
+      },
+      {
+       "id": "tintas",
+       "name": "Fort Tintas",
+       "what": "Loja de tintas"
+      },
+      {
+       "id": "diesel",
+       "name": "Fort Diesel",
+       "what": "Mecânica pesada"
+      },
+      {
+       "id": "reboque",
+       "name": "Fort Reboque",
+       "what": "Socorro na estrada"
+      },
+      {
+       "id": "center",
+       "name": "Center Fort Pátio",
+       "what": "Pátio e leilão"
+      }
+     ]
+    },
+    {
+     "type": "ftSistema",
+     "label": "Como o sistema funciona: a palavra Fort tem a mesma proporção em todas as marcas",
+     "panels": [
+      {
+       "id": "grupo",
+       "logo": "grupo.webp",
+       "alt": "Grupo Fort",
+       "big": "Role a página. Só uma palavra não sai do lugar.",
+       "cap": "A letra de Fort é a mesma em toda empresa do grupo."
+      },
+      {
+       "id": "agro",
+       "logo": "agro.webp",
+       "alt": "AgroFort",
+       "cap": "Na AgroFort, a flor entra no lugar do “o”."
+      },
+      {
+       "id": "tintas",
+       "logo": "tintas-neg.svg",
+       "alt": "Fort Tintas",
+       "cap": "Na Fort Tintas, a cor escorre do pincel."
+      },
+      {
+       "id": "diesel",
+       "logo": "diesel.svg",
+       "alt": "Fort Diesel",
+       "cap": "Na Fort Diesel, o trator vira quadro."
+      },
+      {
+       "id": "reboque",
+       "logo": "reboque.webp",
+       "alt": "Minas Fort Reboque",
+       "cap": "Na Fort Reboque, o mapa ganha relevo de caverna."
+      },
+      {
+       "id": "center",
+       "logo": "center.webp",
+       "alt": "Center Fort Pátio",
+       "cap": "Na Center Fort Pátio, o volante marca o endereço."
+      }
+     ]
+    },
+    {
+     "type": "ftTerritorio",
+     "eyebrow": "De onde vêm os desenhos",
+     "title": "O mapa de Minas é de todo mundo. Este só existe aqui.",
+     "text": [
+      "Qualquer empresa pode usar a silhueta do estado. Para virar marca própria, o contorno foi somado a uma formação rochosa da Caverna do Peruaçu.",
+      "O mesmo raciocínio guia o sistema inteiro: Januária, o Peruaçu e o Norte de Minas entram como matéria-prima do desenho."
+     ],
+     "photoAlt": "Formação rochosa na Caverna do Peruaçu",
+     "caption": "A formação do Peruaçu que inspirou o contorno",
+     "alt": "Mapa de Minas Gerais redesenhado, primeiro preenchido com a rocha do Peruaçu, depois com o azul da Fort Reboque"
+    },
+    {
+     "type": "ftAgro",
+     "title": "A primeira da família",
+     "text": [
+      "A AgroFort abriu o caminho: transformou o orgulho de Januária em nome de queijo, ícone e embalagem. Quando o grupo ganhou um sistema, ela já falava essa língua.",
+      "Nada mudou nela. As outras quatro é que aprenderam."
+     ]
+    },
+    {
+     "type": "ftTintas",
+     "lines": [
+      "A vida pede cor!",
+      "E ela tem a cor que damos a ela.",
+      "Quando as misturamos…",
+      "novas oportunidades encontramos.",
+      "Nessas combinações encontramos a cor da nossa vida!"
+     ],
+     "before": "2000 Express agora é",
+     "text": [
+      "É a marca mais colorida do grupo porque vende exatamente isso. Quatro pinceladas saem de um pincel só, terminam dentro do “S” e seguem para a lata, o crachá, a camisa e a vitrine."
+     ],
+     "mocks": [
+      {
+       "f": "lata.webp",
+       "t": "Lata promocional"
+      },
+      {
+       "f": "cracha.webp",
+       "t": "Crachá"
+      },
+      {
+       "f": "uniforme.webp",
+       "t": "Uniforme"
+      },
+      {
+       "f": "outdoor.webp",
+       "t": "Outdoor"
+      }
+     ]
+    },
+    {
+     "type": "ftDiesel",
+     "title": "Arte para falar de trator quebrado",
+     "steps": [
+      {
+       "t": "O óbvio",
+       "d": "Quem dirige trator precisa se ver na marca. Então começa pelo trator."
+      },
+      {
+       "t": "O diesel",
+       "d": "O terreno ondula como óleo em movimento."
+      },
+      {
+       "t": "A terra",
+       "d": "O vermelho e o marrom vêm do chão da região."
+      },
+      {
+       "t": "O sol de Januária",
+       "d": "Nasce atrás da cabine e fecha o quadro."
+      }
+     ],
+     "call": "Trator estragou? A gente resolve!",
+     "sign": "Sua mecânica de tratores, caminhões e veículos pesados em Januária."
+    },
+    {
+     "type": "ftReboque",
+     "title": "Carro parado na estrada procura uma palavra só",
+     "text": [
+      "Ninguém com o carro quebrado quer decifrar logo. O peso da marca está em REBOQUE, a palavra que a pessoa já está procurando.",
+      "O azul traz a seriedade de oficina especializada. O mapa diz que o socorro é daqui."
+     ],
+     "call": "É só ligar que a gente corre pra te ajudar!"
+    },
+    {
+     "type": "ftCenter",
+     "title": "Um volante localizado",
+     "text": [
+      "A versão anterior era um pino de mapa com um volante dentro. Pesava. Bastou inverter: o volante virou a forma principal e o pino virou o miolo.",
+      "No nome, ele ainda faz a vez do “O” de Pátio."
+     ],
+     "call": "O seu próximo veículo está no nosso próximo leilão!"
+    },
+    {
+     "type": "ftJuntas",
+     "title": "Juntas, basta o ícone e a palavra Fort",
+     "text": "Quando as empresas dividem o mesmo espaço, os nomes completos saem de cena. Ficam os ícones em fila e uma assinatura única.",
+     "cap1": "Posto: os ícones das empresas na testeira (estudo de aplicação)",
+     "cap2": "Crachá: a frente é de cada empresa, o cordão é do grupo (estudo de aplicação)"
+    },
+    {
+     "type": "ftCores",
+     "sets": [
+      {
+       "n": "AgroFort",
+       "c": [
+        [
+         "#024F36"
+        ],
+        [
+         "#009E64"
+        ],
+        [
+         "#96462F"
+        ],
+        [
+         "#ECCD73",
+         "#333"
+        ]
+       ]
+      },
+      {
+       "n": "Fort Tintas",
+       "c": [
+        [
+         "#462EE8"
+        ],
+        [
+         "#4AC13E",
+         "#111"
+        ],
+        [
+         "#E1C211",
+         "#333"
+        ],
+        [
+         "#AB4F38"
+        ],
+        [
+         "#47EDDF",
+         "#111"
+        ]
+       ]
+      },
+      {
+       "n": "Fort Diesel",
+       "c": [
+        [
+         "#3B1E1C"
+        ],
+        [
+         "#591F10"
+        ],
+        [
+         "#D59C37",
+         "#111"
+        ],
+        [
+         "#B39F1B",
+         "#111"
+        ],
+        [
+         "#5E5206"
+        ]
+       ]
+      },
+      {
+       "n": "Fort Reboque",
+       "c": [
+        [
+         "#285070"
+        ],
+        [
+         "#4C92CF",
+         "#111"
+        ],
+        [
+         "#A5CDEE",
+         "#111"
+        ],
+        [
+         "#333333"
+        ]
+       ]
+      },
+      {
+       "n": "Center Fort Pátio",
+       "c": [
+        [
+         "#C9D44C",
+         "#111"
+        ],
+        [
+         "#B39F1B",
+         "#111"
+        ],
+        [
+         "#5E5206"
+        ],
+        [
+         "#333333"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "type": "ftFim",
+     "a": "É de Januária,",
+     "b": "do Norte de Minas Gerais.",
+     "items": [
+      {
+       "k": "Cliente",
+       "v": "Grupo Fort"
+      },
+      {
+       "k": "Ano",
+       "v": "2026"
+      },
+      {
+       "k": "Entregas",
+       "v": "Arquitetura de marca, cinco identidades e estudos de aplicação"
+      },
+      {
+       "k": "Direção e design",
+       "v": "Gustavo Elian"
+      }
+     ]
+    }
+   ],
+   "updatedAt": "2026-12-23T19:00:00.000Z"
+  },
+  {
    "id": "agrofort",
    "case": true,
    "featured": true,
@@ -2082,6 +2415,20 @@
        "alt": "Backdrop Grupo Fort montado em treliça"
       }
      ]
+    },
+    {
+     "type": "split",
+     "eyebrow": "Grupo Fort",
+     "title": "Da AgroFort nasceu um universo de marca",
+     "text": [
+      "O jeito de contar Januária que começou aqui virou sistema para mais quatro empresas do grupo: tintas, diesel, reboque e pátio de veículos."
+     ],
+     "image": "img/cases/grupo-fort/capa.jpg",
+     "ratio": "4/3",
+     "link": {
+      "href": "/projetos/grupo-fort",
+      "label": "Ver o rebranding do Grupo Fort"
+     }
     },
     {
      "type": "split",
