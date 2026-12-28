@@ -66,7 +66,7 @@ export const DEFAULT_ACADEMIC = cleanAcademic({
   },
   formacao: [
     { level: "Doutorado em Comunicação", org: "PPGCom · Faculdade de Comunicação Social · UERJ", years: "2027–", note: "Linha Tecnologias de Comunicação e Cultura.", thesis: "O tempo profundo da veridicção: uma anarqueologia entre mídia oitocentista e a dadosfera eleitoral contemporânea", logos: ["uerj", "fcs", "ppgcom"] },
-    { level: "Mestrado em História Social", org: "PPGH · Universidade Estadual de Montes Claros", years: "2025–2026", note: "Título obtido com a defesa da dissertação em 10 de dezembro de 2026. Orientação: Prof. Dr. César Henrique de Queiroz Porto.", thesis: "Performances semióticas na imprensa: signos intencionados pela Gazeta de Notícias na transição do Império à República (1888-1890)", grade: "96,0", gradeLabel: "Coeficiente de rendimento", logos: ["unimontes", "ppgh"] },
+    { level: "Mestrado em História Social", org: "PPGH · Universidade Estadual de Montes Claros", years: "2025–2026", note: "Título obtido com a defesa da dissertação em 10 de dezembro de 2026. Orientação: Prof. Dr. César Henrique de Queiroz Porto.", thesis: "Performances semióticas na imprensa: signos intencionados pela Gazeta de Notícias na transição do Império à República (1888-1890)", grade: "98,0", gradeLabel: "Coeficiente de rendimento", logos: ["unimontes", "ppgh"] },
     { level: "Comunicação Social · Publicidade e Propaganda", org: "Afya Montes Claros", years: "2020–2023", note: "Orientação: Prof. Dr. Gustavo Souza Santos.", thesis: "Projetos de país e identidade nacional em disputa: uma análise semiótica das eleições presidenciais de 2022", grade: "85,7", gradeLabel: "Média geral do curso", logos: ["afyapp"] },
   ],
   palco: [
