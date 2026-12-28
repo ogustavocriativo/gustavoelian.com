@@ -75,6 +75,13 @@
       h("img", { class: "gz-title", src: "/img/academico/gazeta/titulo.webp", alt: "" }),
       h("span", { class: "gz-date" }, "Rio de Janeiro · 1888 — 1890"));
   }
+  // quadros encaixados: reserva para cada um só as linhas da sua altura (sem isso, a linha acompanha o mais alto)
+  function mosaico(box) {
+    if (!window.ResizeObserver) return box;
+    const ro = new ResizeObserver((es) => es.forEach(({ target: c }) => { const a = c.offsetHeight; if (a) { c.style.gridRowEnd = `span ${a + 16}`; box.classList.add("mos"); } }));
+    [...box.children].forEach((c) => ro.observe(c));
+    return box;
+  }
   function projCard(it) {
     const c = coverOf(it);
     const inner = [
@@ -187,7 +194,7 @@
         f.logos.length ? h("div", { class: "logos" }, ...f.logos.map((x) => logo(x, 34))) : null))));
       const list = of(t);
       const n = `${list.length} ${list.length === 1 ? "item" : "itens"}`;
-      if (t === "projeto") return sec(t, l, h("div", { class: "acv-feat" }, ...list.map(projCard)), n);
+      if (t === "projeto") return sec(t, l, mosaico(h("div", { class: "acv-feat" }, ...list.map(projCard))), n);
       if (t === "video") return sec(t, l, h("div", { class: "acv-vids" }, ...list.map(videoCard)), n);
       return sec(t, l, h("div", {}, ...byYear(list).flatMap(([y, g]) => [h("p", { class: "acv-year" }, y), h("ul", { class: "acv-list" }, ...g.map(rowItem))])), n);
     });

@@ -93,6 +93,8 @@
 
 /* projetos em destaque */
 .acv-feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+/* mosaico: cada quadro ocupa só a própria altura e o próximo começa logo abaixo */
+.acv-feat.mos{grid-auto-rows:1px;row-gap:0;align-items:start}
 .acv-proj{position:relative;display:flex;flex-direction:column;border-radius:var(--r-md);background:var(--card);overflow:hidden;text-decoration:none;color:inherit}
 .acv-proj .cv{position:relative;aspect-ratio:16/9;background:var(--card-2,#222);overflow:hidden}
 .acv-proj .cv img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
