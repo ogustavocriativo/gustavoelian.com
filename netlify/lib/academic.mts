@@ -11,7 +11,7 @@ export const ACAD_TYPES = {
   video: "Vídeos e lives",
 } as const;
 export type AcadType = keyof typeof ACAD_TYPES;
-export const LOGOS = ["unimontes", "ppgh", "uerj", "fcs", "ppgcom", "alcar", "senai", "fadenorte", "afyapp"] as const;
+export const LOGOS = ["unimontes", "ppgh", "uerj", "fcs", "ppgcom", "alcar", "anpuh", "senai", "fadenorte", "afyapp"] as const;
 
 const str = (v: any, n: number) => String(v ?? "").trim().slice(0, n);
 const list = (v: any, n: number, m: number) => (Array.isArray(v) ? v : String(v || "").split("\n")).map((x: any) => str(x, m)).filter(Boolean).slice(0, n);
@@ -54,6 +54,7 @@ export const DEFAULT_ACADEMIC = cleanAcademic({
       { label: "Mestre em História Social", org: "PPGH · Universidade Estadual de Montes Claros · defesa em 10 de dezembro de 2026", logo: "unimontes" },
       { label: "Doutorando em Comunicação", org: "PPGCom · FCS · Universidade do Estado do Rio de Janeiro", logo: "uerj" },
       { label: "Associado", org: "Alcar · Associação Brasileira de Pesquisadores de História da Mídia", logo: "alcar" },
+      { label: "Associado", org: "ANPUH · Associação Nacional de História", logo: "anpuh" },
     ],
     lattesId: "6725725752399564", orcid: "0009-0007-4985-5658", email: "contato@gustavoelian.com",
     bio: "Mestre em História Social pelo Programa de Pós-graduação em História Social da Universidade Estadual de Montes Claros (defesa em 10 de dezembro de 2026). Graduado em Comunicação Social com habilitação em Publicidade e Propaganda pelo Centro Universitário Afya Montes Claros. Pesquisador em história, comunicação e cultura, com ênfase em semiótica, imprensa e política.",

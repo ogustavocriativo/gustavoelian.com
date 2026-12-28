@@ -23,7 +23,7 @@
     ext: '<path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>', x: '<path d="M6 6l12 12M18 6 6 18"/>',
     dl: '<path d="M12 4v12M6 10l6 6 6-6M4 20h16"/>', expand: '<path d="m6 9 6 6 6-6"/>',
   };
-  const logo = (name, h_ = 0) => h("span", { class: "lg", role: "img", "aria-label": { unimontes: "Unimontes", ppgh: "PPGH Unimontes", uerj: "UERJ", fcs: "FCS UERJ", ppgcom: "PPGCom UERJ", alcar: "Alcar", senai: "SENAI", fadenorte: "FADENORTE", afyapp: "Publicidade e Propaganda Afya" }[name] || name, style: { "--m": `url(/img/academico/logos/${name}.png)`, aspectRatio: { unimontes: "294/159", ppgh: "1", uerj: "360/412", fcs: "684/704", ppgcom: "1", alcar: "619/237", senai: "762/318", fadenorte: "1748/447", afyapp: "2234/365" }[name] || "1", ...(h_ ? { height: h_ + "px" } : {}) } });
+  const logo = (name, h_ = 0) => h("span", { class: "lg", role: "img", "aria-label": { unimontes: "Unimontes", ppgh: "PPGH Unimontes", uerj: "UERJ", fcs: "FCS UERJ", ppgcom: "PPGCom UERJ", alcar: "Alcar", anpuh: "ANPUH", senai: "SENAI", fadenorte: "FADENORTE", afyapp: "Publicidade e Propaganda Afya" }[name] || name, style: { "--m": `url(/img/academico/logos/${name}.png?v=2)`, aspectRatio: { unimontes: "294/159", ppgh: "1", uerj: "360/412", fcs: "684/704", ppgcom: "1", alcar: "619/237", anpuh: "607/146", senai: "762/318", fadenorte: "1748/447", afyapp: "2234/365" }[name] || "1", ...(h_ ? { height: h_ + "px" } : {}) } });
   const mediaUrl = (m) => (m?.key ? `/api/media/${m.key}` : "");
   const coverOf = (it) => mediaUrl(it.coverMedia) || it.cover || "";
   const SECS = [
