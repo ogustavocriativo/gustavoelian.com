@@ -148,7 +148,7 @@
   let go = () => {};
   function cv(d) {
     const items = d.items.filter((i) => !i.hidden);
-    const of = (t) => items.filter((i) => i.type === t).sort((a, b) => (b.featured - a.featured) || ((b.year || "") > (a.year || "") ? 1 : -1));
+    const of = (t) => items.filter((i) => i.type === t).sort((a, b) => (b.featured - a.featured) || (t === "publicacao" && a.year === b.year ? 0 : (b.year || "") > (a.year || "") ? 1 : -1));
     const p = d.profile;
     const secs = SECS.filter(([t]) => (t === "formacao" ? d.formacao.length : t === "palco" ? (d.palco || []).length : of(t).length));
     const tabs = [["bio", "Biografia"], ...secs];
