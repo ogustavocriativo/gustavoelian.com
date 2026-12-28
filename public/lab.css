@@ -1,0 +1,20 @@
+/* Chamada para o portfólio de sites e sistemas (olabcria.art), com as cores do LAB */
+.lab{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,48px);align-items:center;padding:clamp(20px,3vw,44px);border-radius:28px;background:#F24D16;color:#3B1717}
+.lab.solo{grid-template-columns:1fr}
+.lab-t{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.lab-l{width:72px;height:72px;margin:-8px 0 0 -10px}
+.lab h2{margin:0;font-size:clamp(1.6rem,3vw,2.5rem);line-height:1.08;font-weight:400;letter-spacing:-.02em;color:#3B1717;text-wrap:balance}
+.lab p{margin:0;font-size:1.0625rem;color:#3B1717}
+.lab .btn,html.dark .lab .btn{margin-top:8px;background:#FFF1DC;color:#3B1717;box-shadow:none}
+.lab .btn:hover{background:#fff}
+.lab .btn svg{width:18px;height:18px}
+.lab-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lab-g a{position:relative;display:block;border-radius:16px;overflow:hidden;color:#3B1717;text-decoration:none;background:#FFF1DC}
+.lab-g img,.lab-one img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.lab-g span{display:block;padding:9px 12px 10px;font-size:.875rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lab-one{display:block;border-radius:18px;overflow:hidden}
+.lab a:focus-visible{outline:3px solid #3B1717;outline-offset:3px}
+.lab-blk{padding:clamp(28px,5vw,72px) 0}
+a.svc{color:inherit;text-decoration:none}
+.need-o small{display:block;font-size:.75rem;opacity:.7;margin-top:2px}
+@media (max-width:760px){.lab{grid-template-columns:1fr;border-radius:22px}}

@@ -44,7 +44,7 @@ window.DriftCase = (R, h, src) => {
           h("p", { class: "drk-lead" }, s.lead),
           h("div", { class: "drk-pills" }, ...s.chips.map((c, i) => h("span", { class: `drk-pill c${i % 5}` }, c))),
           h("div", { class: "drk-ctas" },
-            h("a", { class: "drk-btn", href: "#drk-demo" }, ico("eletrico"), "Testar o app agora"),
+            s.lab ? h("a", { class: "drk-btn", href: `https://olabcria.art/#trabalho-${s.lab}`, target: "_blank", rel: "noopener" }, ico("eletrico"), "Ver o sistema no LAB") : h("a", { class: "drk-btn", href: "#drk-demo" }, ico("eletrico"), "Testar o app agora"),
             h("a", { class: "drk-btn alt", href: "#drk-marca" }, "Ver a marca"))),
         h("div", { class: "drk-hero-ph" }, ...floats, ph, tag)));
   };

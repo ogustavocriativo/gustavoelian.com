@@ -36,6 +36,16 @@ function rotator(s) {
   return fig;
 }
 const R = {
+  // sites e sistemas moram no portfólio do LAB: o case mostra a marca e aponta para lá
+  lab(s) {
+    const url = "https://olabcria.art/#" + (s.case ? `trabalho-${s.case}` : "projetos");
+    return h("section", { class: "blk lab-blk" }, h("div", { class: "wrap" }, h("div", { class: "lab" + (s.case ? "" : " solo") },
+      h("div", { class: "lab-t" },
+        h("img", { class: "lab-l", src: "/img/lab/lab.svg", alt: "LAB cri@", width: 72, height: 72 }),
+        h("h2", {}, s.case ? "O sistema deste projeto está no LAB cri@" : "Sites e sistemas ficam no LAB cri@"),
+        h("a", { class: "btn", href: url, target: "_blank", rel: "noopener" }, "Ver no olabcria.art ↗")),
+      s.case ? h("a", { class: "lab-one", href: url, target: "_blank", rel: "noopener", tabindex: "-1", "aria-hidden": "true" }, h("img", { src: `/img/lab/${s.case}.webp`, alt: "", loading: "lazy", width: 640, height: 400 })) : null)));
+  },
   // publicações do Instagram dentro do case (mesmo bloco do Studio, posicionado entre as seções)
   insta(s) { return PF.insta({ insta: s.items || [], instaTitle: s.title, instaCredit: s.credit, instaKicker: s.kicker, instaLead: s.lead }); },
   hero(s, p, data) {

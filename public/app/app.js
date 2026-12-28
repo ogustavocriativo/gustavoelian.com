@@ -1944,17 +1944,17 @@ h("button", { class: "btn ghost small", type: "button", onclick: () => { e.galle
 
 /* Sobre e Trajetória da página inicial */
 const SITE_DEFAULT = {
-  hero: { title: "Ei, sou o Gustavo Elian.", sub: "Vem conhecer um pouco do meu trabalho ;)", hand: "",
-    lead: "Crio sites, sistemas e o reposicionamento da sua marca. Direção criativa com um repertório que pode fazer total sentido pra você!",
-    cards: [{"k": "Marca", "title": "Identidade visual", "sub": "Naming, logo e manual", "href": ""}, {"k": "Web", "title": "Sites e sistemas", "sub": "Lojas, apps e painéis", "href": ""}, {"k": "Comunicação", "title": "Campanhas e redes", "sub": "Direção criativa e eventos", "href": ""}], cardsV: 2 },
+  hero: { title: "Ei, sou o Gustavo Elian.", v: 3, sub: "Sua marca e suas redes falando a mesma língua ;)", hand: "",
+    lead: "Crio identidade visual, rebranding e linhas criativas para redes sociais de empresas que cresceram e precisam se mostrar do tamanho que são.",
+    cards: [{"k": "Marca", "title": "Identidade visual", "sub": "Naming, logo e manual", "href": ""}, {"k": "Reposicionamento", "title": "Rebranding", "sub": "Do diagnóstico à fachada", "href": ""}, {"k": "Comunicação", "title": "Redes sociais", "sub": "Linha criativa e campanhas", "href": ""}], cardsV: 2 },
   services: [
-    { title: "Sites e landing pages", text: "Páginas que explicam rápido o que você oferece e levam o visitante até o contato." },
-    { title: "Sistemas e produtos digitais", text: "Interfaces pensadas como sistema, com componentes, estados e fluxos consistentes." },
     { title: "Identidade visual", text: "Naming, logo, manual de marca e aplicações reais, do cartão à fachada." },
-    { title: "Campanhas e comunicação", text: "Linhas criativas, eventos, ativações e narrativa visual com base em análise semiótica." },
+    { title: "Rebranding", text: "Diagnóstico, reposicionamento e uma marca atualizada sem perder quem já conhece você." },
+    { title: "Redes sociais e campanhas", text: "Linha criativa, posts, reels e campanhas com base em análise semiótica." },
+    { title: "Sites e sistemas", text: "Ficam no LAB cri@, com portfólio próprio." },
   ],
-  about: { v: 2, title: "Marca, site e sistema pensados juntos.", years: "+10", yearsLabel: "anos criando marcas", caption: "",
-    text: ["Sou publicitário e designer. Desde 2015 crio identidades visuais, sites, sistemas e campanhas para marcas, shoppings, clínicas, eventos e instituições.", "Trabalho do diagnóstico à entrega: cada decisão de cor, fonte e layout tem um porquê que você pode defender, e o projeto sai pronto para usar, com manual, painel e suporte."] },
+  about: { v: 3, title: "Marca e redes pensadas juntas.", years: "+10", yearsLabel: "anos criando marcas", caption: "",
+    text: ["Sou publicitário e designer. Desde 2015 crio identidades visuais, rebrandings e campanhas para marcas, shoppings, clínicas, eventos e instituições.", "Trabalho do diagnóstico à entrega: cada decisão de cor, fonte e layout tem um porquê que você pode defender, e o projeto sai pronto para usar, com manual e suporte."] },
   trail: [
     { k: "Marca", title: "Live go de marca e naming", text: "Implantação da marca Afya no Centro Universitário FIPMoc." },
     { k: "Shopping", title: "Coordenação de marketing", text: "Ibi Shopping: campanhas, rebranding e ativações, 2025." },
@@ -1972,8 +1972,8 @@ async function renderSiteContent() {
   while (c.hero.cards.length < 3) c.hero.cards.push({ ...SITE_DEFAULT.hero.cards[c.hero.cards.length] });
   if (!c.services?.length) c.services = JSON.parse(JSON.stringify(SITE_DEFAULT.services));
   // versão comercial: balões, Sobre e trajetória acadêmicos saem da página inicial (ficam em /academico)
-  if (c.hero.cardsV !== 2) { c.hero.cards = JSON.parse(JSON.stringify(SITE_DEFAULT.hero.cards)); c.hero.cardsV = 2; }
-  if (c.about?.v !== 2) { c.about = { ...JSON.parse(JSON.stringify(SITE_DEFAULT.about)), photos: [] }; c.trail = JSON.parse(JSON.stringify(SITE_DEFAULT.trail || [])); }
+  if (c.hero.v !== 3) { const n = JSON.parse(JSON.stringify(SITE_DEFAULT)); Object.assign(c.hero, { v: 3, cardsV: 2, sub: n.hero.sub, lead: n.hero.lead, cards: n.hero.cards }); c.services = n.services; }
+  if (c.about?.v !== 3) { c.about = { ...JSON.parse(JSON.stringify(SITE_DEFAULT.about)), photos: [] }; c.trail = JSON.parse(JSON.stringify(SITE_DEFAULT.trail || [])); }
   let dirty = false;
   const status = h("span", { class: "pf-state", role: "status" }, "Tudo salvo");
   const touch = () => { dirty = true; status.textContent = "Alterações não salvas"; status.className = "pf-state warn"; };

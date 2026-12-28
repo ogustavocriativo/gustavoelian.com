@@ -1,24 +1,29 @@
 {
  "fronts": [
   {
-   "id": "web",
-   "label": "Web · IA · Dev",
-   "description": "Sites, sistemas, apps e inteligência artificial"
+   "id": "branding",
+   "label": "Identidade visual",
+   "description": "Marca, embalagem, manual e aplicações"
+  },
+  {
+   "id": "rebranding",
+   "label": "Rebranding",
+   "description": "Reposicionamento e atualização de marca"
   },
   {
    "id": "social",
-   "label": "Mídias sociais e campanhas",
+   "label": "Redes sociais e campanhas",
    "description": "Linhas criativas, campanhas e canais de conteúdo"
   },
   {
    "id": "trade",
    "label": "Eventos e ativações",
-   "description": "Trade, rebranding, cenografia e ativação de marca"
+   "description": "Trade, cenografia e ativação de marca"
   },
   {
-   "id": "branding",
-   "label": "Branding e rebranding",
-   "description": "Identidade, arquitetura de marca, embalagem e aplicação"
+   "id": "web",
+   "label": "Sites e sistemas",
+   "description": "No portfólio do LAB cri@, em olabcria.art"
   }
  ],
  "projects": [
@@ -27,13 +32,14 @@
    "case": true,
    "featured": true,
    "title": "Universo Instituto Demian",
-   "kind": "Rebranding e ecossistema digital",
+   "kind": "Rebranding e comunicação",
    "client": "Instituto Demian · Assis/SP",
    "year": "2026",
    "fronts": [
-    "web"
+    "rebranding",
+    "branding"
    ],
-   "summary": "Site do instituto, sites dos médicos, três protocolos com marca própria, link na bio e ferramentas internas, todos com a mesma linguagem e o mesmo caminho até a consulta.",
+   "summary": "Rebranding do instituto: marca mais leve, seis versões por voz, três protocolos com o mesmo sobrenome, fachada, faixas e papelaria.",
    "cover": "video/demian/capa.jpg",
    "theme": {
     "bg": "#F6F1EC",
@@ -48,16 +54,15 @@
    "sections": [
     {
      "type": "hero",
-     "kicker": "Web · Marca · IA · Dev",
+     "kicker": "Rebranding · Marca · Comunicação",
      "title": "Ecossistema Demian",
-     "lead": "Um instituto médico em Assis/SP com dois médicos, três protocolos próprios e muitos canais. Cada um ganhou o seu lugar, e todos levam ao mesmo ponto: a consulta.",
+     "lead": "Um instituto médico em Assis/SP com dois médicos e três protocolos próprios. A marca nova dá uma voz a cada um e mantém todos na mesma família.",
      "image": "img/cases/demian26/id/medicos-abraco.webp",
      "chips": [
       "Instituto Demian",
       "Assis/SP",
       "2026",
       "Rebranding",
-      "6 sites no ar",
       "3 protocolos com marca"
      ]
     },
@@ -69,7 +74,8 @@
       "O site do Instituto Demian é o centro: apresenta os dois médicos, os cuidados e o caminho para agendar.",
       "Em volta dele ficam o site da Dra. Mônica, o link na bio do Dr. Marcelo e as páginas de cada protocolo (PELVEiD®, GLÚTEO iD e CONTORNE iD). Cada página fala com um público, mas todas terminam no WhatsApp da equipe do instituto."
      ],
-     "image": "img/cases/demian26/monica-d-00.webp"
+     "image": "img/cases/demian26/monica-d-00.webp",
+     "hidden": true
     },
     {
      "rebrand": true,
@@ -256,7 +262,8 @@
        "image": "img/cases/demian26/marcelo-m-00.webp",
        "tall": true
       }
-     ]
+     ],
+     "hidden": true
     },
     {
      "type": "ids",
@@ -289,6 +296,10 @@
        "text": "Verde sálvia: leveza e forma."
       }
      ]
+    },
+    {
+     "type": "lab",
+     "case": ""
     }
    ],
    "url": "https://instituto-demian.pages.dev",
@@ -304,9 +315,8 @@
    "client": "IBI Shopping",
    "year": "2025",
    "fronts": [
-    "branding",
-    "social",
-    "trade"
+    "rebranding",
+    "social"
    ],
    "summary": "Rebranding do Shopping Ibituruna para IBI Shopping, linha criativa “Celebre cada momento”, calendário de campanhas e o IBI Front na Expomontes 2025.",
    "cover": "img/cases/ibi/lc/p4.jpg",
@@ -1633,8 +1643,7 @@
      "fg": "#F2EFE6"
     }
    ],
-   "coverStyle": "photo",
-   "section": "list"
+   "coverStyle": "photo"
   },
   {
    "id": "grupo-fort",
@@ -3065,7 +3074,8 @@
     }
    ],
    "coverPoster": "video/ise/capa.jpg",
-   "coverVideo": "video/ise/capa.mp4"
+   "coverVideo": "video/ise/capa.mp4",
+   "offHome": true
   },
   {
    "id": "papo-calcinha",
@@ -3188,7 +3198,8 @@
     }
    ],
    "coverPoster": "video/papo/capa.jpg",
-   "coverVideo": "video/papo/capa.mp4"
+   "coverVideo": "video/papo/capa.mp4",
+   "offHome": true
   },
   {
    "id": "jia",
@@ -3196,7 +3207,6 @@
    "kind": "Identidade, ativações e produção executiva",
    "client": "Jogos InterAtléticas · Utopia Eventos",
    "fronts": [
-    "trade",
     "branding"
    ],
    "summary": "Jogos InterAtléticas do Norte de Minas: identidade do evento, ativações com as marcas das atléticas, QG de kits no Montes Claros Shopping e produção executiva de quatro dias de jogos e três noites de festa.",
@@ -4487,7 +4497,8 @@
    "client": "Guaicuí Turismo",
    "year": "2026",
    "fronts": [
-    "branding"
+    "rebranding",
+    "social"
    ],
    "summary": "Rebranding UP Front 2026 da Guaicuí Turismo: nova linha criativa #Vai com Guaicuí, quatro eixos de negócio, fachada, redes e campanhas de verão, Férias de Campeão, Fly & Ski e Copa do Mundo 2026.",
    "cover": "video/guaicui/capa-marca.jpg",
@@ -4800,14 +4811,13 @@
    "case": true,
    "featured": true,
    "title": "DriftKids",
-   "kind": "Marca, app web e painel de gestão",
+   "kind": "Identidade visual",
    "client": "DriftKids",
    "year": "2026",
    "fronts": [
-    "branding",
-    "web"
+    "branding"
    ],
-   "summary": "Marca e sistema de aluguel de triciclos elétricos de drift para crianças: o pai lê o QR do totem, escolhe, paga no Pix e acompanha a corrida pelo celular, sem baixar app. O dono controla frota, pontos, preços e caixa num painel ao vivo.",
+   "summary": "Marca para um aluguel de triciclos elétricos de drift para crianças: símbolo, paleta, ícones e escala de uso.",
    "cover": "video/driftkids/capa.jpg",
    "coverPoster": "video/driftkids/capa.jpg",
    "theme": {
@@ -4823,17 +4833,17 @@
    "sections": [
     {
      "type": "dkHero",
-     "eyebrow": "Marca · App web · Painel do dono",
+     "eyebrow": "Identidade visual",
      "title": [
       "Acelere",
       "a diversão."
      ],
-     "lead": "Marca e sistema completo para alugar triciclos elétricos de drift em praças e orlas: o pai aponta a câmera para o QR do totem e, em menos de dois minutos, a criança está na pista.",
+     "lead": "Marca para um aluguel de triciclos elétricos de drift em praças e orlas: bandeira quadriculada, cor de pista e um traço que serve do totem à tela do celular.",
      "chips": [
-      "Identidade visual",
-      "App do pai",
-      "Painel do dono",
-      "Pix e cartão"
+      "Símbolo e logotipo",
+      "Paleta",
+      "Ícones",
+      "Manual"
      ],
      "screens": [
       "01-inicio",
@@ -4850,7 +4860,8 @@
       "Pagou no Pix",
       "Corrida ao vivo",
       "Cupom para voltar"
-     ]
+     ],
+     "lab": "drift"
     },
     {
      "type": "dkWords",
@@ -4975,7 +4986,8 @@
         }
        ]
       }
-     ]
+     ],
+     "hidden": true
     },
     {
      "type": "dkContext",
@@ -5022,7 +5034,8 @@
         "Faturamento, ticket médio e triciclos em uso no painel, na hora"
        ]
       }
-     ]
+     ],
+     "hidden": true
     },
     {
      "type": "dkJourney",
@@ -5108,7 +5121,8 @@
        "t": "Volta com cupom",
        "d": "Resumo da corrida, comprovante no WhatsApp, avaliação e o cupom VOLTA10 para a próxima vez."
       }
-     ]
+     ],
+     "hidden": true
     },
     {
      "type": "dkDemo",
@@ -5120,7 +5134,8 @@
       "Toque em “Triciclo na pista” e use o modo simulação para ver o aviso do fim do tempo.",
       "No painel, abra “Ao vivo”: a sua corrida aparece com cronômetro, pai e criança."
      ],
-     "note": "Demonstração com dados fictícios. Nada é cobrado e nada sai do seu navegador; “Recomeçar” apaga tudo."
+     "note": "Demonstração com dados fictícios. Nada é cobrado e nada sai do seu navegador; “Recomeçar” apaga tudo.",
+     "hidden": true
     },
     {
      "type": "dkBrand",
@@ -5259,7 +5274,8 @@
        "t": "Configurações",
        "d": "Checkout InfinitePay, webhook de pagamento, link base do totem e texto do termo de responsabilidade."
       }
-     ]
+     ],
+     "hidden": true
     },
     {
      "type": "dkList",
@@ -5273,7 +5289,8 @@
       "LGPD",
       "kids"
      ],
-     "note": "Cada palavra é uma função que o pai usa sem perceber."
+     "note": "Cada palavra é uma função que o pai usa sem perceber.",
+     "hidden": true
     },
     {
      "type": "dkFeatures",
@@ -5320,7 +5337,12 @@
        "t": "Cupons que trazem de volta",
        "d": "Desconto na primeira vez e cupom de recompra no fim da corrida."
       }
-     ]
+     ],
+     "hidden": true
+    },
+    {
+     "type": "lab",
+     "case": "drift"
     },
     {
      "type": "dkCredits",
@@ -5335,10 +5357,10 @@
       },
       {
        "k": "Entregas",
-       "v": "Marca, app web do pai, painel do dono, manual de referências"
+       "v": "Marca, paleta, ícones e manual de referências"
       },
       {
-       "k": "Direção, design e desenvolvimento",
+       "k": "Direção e design",
        "v": "Gustavo Elian"
       }
      ]
@@ -5349,15 +5371,14 @@
   {
    "id": "fazenda-encantada-loja",
    "title": "Fazenda Encantada",
-   "kind": "Identidade visual, embalagens e loja",
+   "kind": "Identidade visual e embalagens",
    "client": "Fazenda Encantada · Itacambira, MG",
    "fronts": [
-    "branding",
-    "web"
+    "branding"
    ],
-   "summary": "Marca, sistema de rótulos com uma lenda por sabor, ilustrações do território e a loja fazendaencantada.store, com pedido pelo WhatsApp e painel interno de pedidos, estoque e financeiro.",
+   "summary": "Marca, sistema de rótulos com uma lenda por sabor, ilustrações do território e caixas de presente.",
    "url": "https://fazendaencantada.store",
-   "cover": "video/fazenda/capa.jpg",
+   "cover": "img/cases/fazencantada/marca/mk-outdoor-arvores.jpg",
    "case": true,
    "year": "2026",
    "theme": {
@@ -5853,7 +5874,8 @@
        "href": "https://fazendaencantada.store",
        "cta": "Visite a loja ↗"
       }
-     ]
+     ],
+     "hidden": true
     },
     {
      "type": "split",
@@ -5889,7 +5911,8 @@
        "t": "Recebe",
        "d": "Envio por SEDEX para todo o Brasil ou retirada em Itacambira e Bocaiúva."
       }
-     ]
+     ],
+     "hidden": true
     },
     {
      "type": "split",
@@ -5898,7 +5921,8 @@
      "text": [
       "Por trás da loja, um painel interno reúne pedidos, estoque e financeiro. A produtora vê o que entrou, o que está no tacho, o que falta repor e quanto a loja vendeu no mês, sem planilha paralela."
      ],
-     "image": "img/cases/fazencantada/marca/fz-colheita.jpg"
+     "image": "img/cases/fazencantada/marca/fz-colheita.jpg",
+     "hidden": true
     },
     {
      "type": "strip",
@@ -5909,12 +5933,15 @@
       "img/cases/fazencantada/loja/fe-d-07.webp",
       "img/cases/fazencantada/loja/fe-m-01.webp",
       "img/cases/fazencantada/loja/fe-m-07.webp"
-     ]
+     ],
+     "hidden": true
+    },
+    {
+     "type": "lab",
+     "case": "fazenda"
     }
    ],
-   "coverStyle": "photo",
-   "coverPoster": "video/fazenda/capa.jpg",
-   "coverVideo": "video/fazenda/capa.mp4"
+   "coverStyle": "photo"
   },
   {
    "id": "fernandes-adv",
@@ -5926,22 +5953,23 @@
    ],
    "summary": "Sistema com clientes, processos, pendências, audiências, calendário, kanban e documentos.",
    "url": "https://fernandes-adv.netlify.app",
-   "cover": "img/proj/fernandes-adv.jpg"
+   "cover": "img/proj/fernandes-adv.jpg",
+   "offHome": true
   },
   {
    "id": "focados",
    "case": true,
-   "title": "Grupo FOCO · Rebranding e App",
-   "kind": "Rebranding, aplicativo, painel de TV e gestão",
-   "client": "Desafios FOCO 2026",
+   "title": "Grupo FOCO",
+   "kind": "Rebranding e arquitetura de marca",
+   "client": "Grupo FOCO",
    "year": "2026",
    "fronts": [
-    "branding",
-    "web"
+    "rebranding",
+    "branding"
    ],
-   "summary": "App de desafios para colaboradores, com registro de atividades, rankings ao vivo, cards de story e painel de TV para o escritório.",
+   "summary": "Rebranding do Grupo FOCO: submarcas com a mesma construção, paletas próprias, grafismo e cultura interna.",
    "url": "https://focados.netlify.app",
-   "cover": "video/focados/fococast-logo.jpg",
+   "cover": "img/cases/focado/rb/p02.webp",
    "theme": {
     "bg": "#F4F6FA",
     "ink": "#0E2340",
@@ -5953,6 +5981,20 @@
     "chip": "#E3E9F4"
    },
    "sections": [
+    {
+     "type": "hero",
+     "kicker": "Rebranding · Arquitetura de marca",
+     "title": "Grupo FOCO",
+     "lead": "Rebranding do Grupo FOCO: submarcas com a mesma construção, paletas próprias, grafismo e cultura interna.",
+     "image": "img/cases/focado/rb/p13.webp",
+     "chips": [
+      "Marketing",
+      "Produtora",
+      "Academy",
+      "Health",
+      "Exclusive"
+     ]
+    },
     {
      "type": "board",
      "cols": "repeat(4,1fr)",
@@ -6029,7 +6071,8 @@
        "w": 64,
        "eager": true
       }
-     ]
+     ],
+     "hidden": true
     },
     {
      "type": "marquee",
@@ -6042,11 +6085,12 @@
      ],
      "glyph": "img/cases/focado/hash-amarelo.webp",
      "bg": "#A6CE3A",
-     "fg": "#0E2340"
+     "fg": "#0E2340",
+     "hidden": true
     },
     {
      "type": "board",
-     "eyebrow": "Antes do app",
+     "eyebrow": "O reposicionamento",
      "title": "Rebranding Grupo FOCO",
      "cols": "repeat(4,1fr)",
      "rows": "minmax(220px,19vw) minmax(220px,19vw)",
@@ -6174,7 +6218,7 @@
      "type": "board",
      "eyebrow": "Cultura e grafismo",
      "title": "Da marca para dentro de casa",
-     "text": "As hashtags de cultura (#SouFocado, #SomosFocados, #SaúdeemFOCO, #EngajaemFOCO) e o forChet levam a identidade para o dia a dia da equipe. #SaúdeemFOCO e #EngajaemFOCO dão nome aos desafios do app apresentado a seguir. O grafismo de linhas paralelas acompanha a família de ícones.",
+     "text": "As hashtags de cultura (#SouFocado, #SomosFocados, #SaúdeemFOCO, #EngajaemFOCO) e o forChet levam a identidade para o dia a dia da equipe. O grafismo de linhas paralelas acompanha a família de ícones.",
      "cols": "repeat(3,1fr)",
      "rows": "minmax(200px,18vw) minmax(200px,18vw)",
      "areas": [
@@ -6305,7 +6349,8 @@
        "tag": "Perfil",
        "fg": "#0E2340"
       }
-     ]
+     ],
+     "hidden": true
     },
     {
      "type": "board",
@@ -6361,7 +6406,8 @@
        "round": true,
        "w": 80
       }
-     ]
+     ],
+     "hidden": true
     },
     {
      "type": "board",
@@ -6416,7 +6462,8 @@
        "w": 80,
        "anim": "bob"
       }
-     ]
+     ],
+     "hidden": true
     },
     {
      "type": "board",
@@ -6464,7 +6511,8 @@
        "fit": "cover",
        "pos": "center 40%"
       }
-     ]
+     ],
+     "hidden": true
     },
     {
      "type": "board",
@@ -6510,7 +6558,8 @@
        "fit": "cover",
        "pos": "left top"
       }
-     ]
+     ],
+     "hidden": true
     },
     {
      "type": "board",
@@ -6571,7 +6620,8 @@
        "tag": "No bolso",
        "fg": "#F4F6FA"
       }
-     ]
+     ],
+     "hidden": true
     },
     {
      "type": "board",
@@ -6607,7 +6657,8 @@
         "align": "center"
        }
       }
-     ]
+     ],
+     "hidden": true
     },
     {
      "type": "board",
@@ -6647,7 +6698,8 @@
        "w": 46,
        "anim": "sway"
       }
-     ]
+     ],
+     "hidden": true
     },
     {
      "type": "marquee",
@@ -6659,12 +6711,15 @@
      ],
      "glyph": "img/cases/focado/hash-amarelo.webp",
      "bg": "#1E5BAA",
-     "fg": "#F4F6FA"
+     "fg": "#F4F6FA",
+     "hidden": true
+    },
+    {
+     "type": "lab",
+     "case": "foco"
     }
    ],
-   "coverStyle": "photo",
-   "coverPoster": "video/focados/fococast-logo.jpg",
-   "coverVideo": "video/focados/fococast-logo.mp4"
+   "coverStyle": "photo"
   },
   {
    "id": "investiga-gazeta",
@@ -6676,18 +6731,19 @@
    ],
    "summary": "Acervo de capas, busca, notas e exportação em ABNT.",
    "url": "https://investiga-gazeta.netlify.app",
-   "cover": "img/proj/investiga-gazeta.jpg"
+   "cover": "img/proj/investiga-gazeta.jpg",
+   "offHome": true
   },
   {
    "id": "enehisp",
    "title": "II ENEHISP",
-   "kind": "Sistema, identidade e comunicação do evento",
+   "kind": "Identidade e comunicação do evento",
    "client": "Encontro de Estudos em História Política",
    "fronts": [
-    "web",
-    "trade"
+    "branding",
+    "social"
    ],
-   "summary": "Do edital à publicação: sistema web, identidade, live de abertura e uma comunicação em três atos para um encontro acadêmico com 257 trabalhos.",
+   "summary": "Identidade, vinhetas de transmissão e uma comunicação em três atos para um encontro acadêmico com 257 trabalhos.",
    "cover": "video/enehisp/capa-abertura.jpg",
    "case": true,
    "year": "2026",
@@ -6704,9 +6760,9 @@
    "sections": [
     {
      "type": "hero",
-     "kicker": "Sistema · Identidade · Comunicação",
+     "kicker": "Identidade · Comunicação",
      "title": "II ENEHISP",
-     "lead": "Um encontro acadêmico inteiro, do edital ao livro. Desenhei o fluxo, construí o sistema, abri a transmissão e contei cada fase em três atos, para que 257 trabalhos chegassem à apresentação e à publicação.",
+     "lead": "Um encontro acadêmico inteiro contado em três atos, da chamada à publicação, com uma identidade só para edital, transmissão e redes.",
      "chips": [
       "GPEPA · PPGH/Unimontes · LAHPS/UFJF",
       "6 a 9 de outubro de 2026",
@@ -6841,13 +6897,15 @@
        "text": "Visão interna por Simpósio Temático: quem confirmou, quem recusou e quem mudou de sessão, sem planilha paralela.",
        "image": "img/cases/enehisp/thumb-painel.jpg"
       }
-     ]
+     ],
+     "hidden": true
     },
     {
      "type": "enehispDemo",
      "eyebrow": "Experimente o sistema",
      "title": "Do código da carta ao parecer",
-     "text": "Uma versão de demonstração, com dados fictícios, dos módulos usados no evento. Os passos se ligam como no dia: a fala concluída no cronômetro registra a presença, a coordenação avalia no mural e essa nota entra no índice de seleção dos pareceres."
+     "text": "Uma versão de demonstração, com dados fictícios, dos módulos usados no evento. Os passos se ligam como no dia: a fala concluída no cronômetro registra a presença, a coordenação avalia no mural e essa nota entra no índice de seleção dos pareceres.",
+     "hidden": true
     },
     {
      "type": "steps",
@@ -6911,6 +6969,10 @@
       "img/cases/enehisp/slide-11.jpg",
       "img/cases/enehisp/slide-12.jpg"
      ]
+    },
+    {
+     "type": "lab",
+     "case": "enehisp"
     },
     {
      "type": "credits",
@@ -7500,7 +7562,8 @@
      ]
     }
    ],
-   "section": "academia"
+   "section": "academia",
+   "offHome": true
   },
   {
    "id": "utopia-eventos",
@@ -7512,7 +7575,8 @@
     "trade"
    ],
    "summary": "Sócio-diretor. Calourada ARCA (3 edições, mais de 2.000 pessoas), Halloween Noite Macabra 2022 (mais de 1.500), Jogos Inter Atléticas e Papo Calcinha com Kamila Simioni (BH, 2023).",
-   "draft": true
+   "draft": true,
+   "offHome": true
   },
   {
    "id": "noite-de-mulher",
@@ -7522,7 +7586,8 @@
     "trade"
    ],
    "summary": "Identidade e comunicação do evento.",
-   "draft": true
+   "draft": true,
+   "offHome": true
   }
  ]
 }

@@ -114,6 +114,7 @@ export function cleanSite(i: any) {
   const a = i?.about || {}, hh = i?.hero || {};
   return {
     hero: {
+      ...(hh.v === 3 ? { v: 3, cardsV: 2 } : {}),
       title: str(hh.title, 120), sub: str(hh.sub, 160), hand: str(hh.hand, 120), lead: str(hh.lead, 400),
       cards: (Array.isArray(hh.cards) ? hh.cards : []).slice(0, 3).map((c: any) => ({ k: str(c?.k, 40), title: str(c?.title, 60), sub: str(c?.sub, 80), href: safeLink(str(c?.href, 300)) })),
       // foto da abertura (já recortada em 4:5) e o original, para reenquadrar depois
@@ -121,6 +122,7 @@ export function cleanSite(i: any) {
     },
     services: (Array.isArray(i?.services) ? i.services : []).slice(0, 8).map((x: any) => ({ title: str(x?.title, 80), text: str(x?.text, 240) })).filter((x: any) => x.title),
     about: {
+      ...(a.v === 3 ? { v: 3 } : {}),
       title: str(a.title, 140), years: str(a.years, 24), yearsLabel: str(a.yearsLabel, 60), caption: str(a.caption, 140),
       text: (Array.isArray(a.text) ? a.text : []).map((t: any) => str(t, 1200)).filter(Boolean).slice(0, 4),
       // fotos da rolagem automática do Sobre (apresentações, palestras)

@@ -135,6 +135,11 @@ const handler = {
     // www → domínio principal
     if (url.hostname.startsWith("www.")) { url.hostname = url.hostname.slice(4); return Response.redirect(url.toString(), 301); }
 
+    // sites e sistemas têm portfólio próprio no LAB
+    const LAB: Record<string, string> = { "/sites": "projetos", "/sistemas": "projetos", "/projetos/fernandes-adv": "projetos", "/projetos/investiga-gazeta": "projetos" };
+    const lab = LAB[path.replace(/\/$/, "")];
+    if (lab) return Response.redirect(`https://olabcria.art/#${lab}`, 302);
+
     for (const r of ROUTES) {
       const m = r.re.exec(path);
       if (!m) continue;

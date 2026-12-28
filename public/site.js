@@ -141,8 +141,8 @@
   const NEEDS = [
     { id: "reposicionar", label: "Tenho uma marca e quero reposicioná-la", ic: '<path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/>' },
     { id: "criar-marca", label: "Preciso criar uma marca", ic: '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/>' },
-    { id: "site", label: "Preciso de um site", ic: '<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M7 21h10"/>' },
-    { id: "sistema", label: "Preciso de um sistema funcional", ic: '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M14 17.5h7M17.5 14v7"/>' },
+    { id: "site", lab: true, label: "Preciso de um site", ic: '<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M7 21h10"/>' },
+    { id: "sistema", lab: true, label: "Preciso de um sistema funcional", ic: '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M14 17.5h7M17.5 14v7"/>' },
     { id: "tudo", label: "Preciso de tudo!", ic: '<path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.8 2.8M16.2 16.2 19 19M5 19l2.8-2.8M16.2 7.8 19 5"/>' },
   ];
   const needsOf = (p) => {
@@ -168,8 +168,8 @@
         h("p", { class: "eyebrow" }, "Antes de rolar"),
         h("h2", { id: "need-h" }, "O que você está buscando?"),
         h("p", { class: "muted" }, "Toque numa opção e eu mostro os projetos que respondem a isso."),
-        h("div", { class: "need-g" }, ...NEEDS.map((n) => h("button", { type: "button", class: "need-o", onclick: () => { setNeed(n.id); close(); document.getElementById("works").scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "start" }); } },
-          h("span", { class: "need-ic", html: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${n.ic}</svg>` }), h("span", {}, n.label))))));
+        h("div", { class: "need-g" }, ...NEEDS.map((n) => h("button", { type: "button", class: "need-o", onclick: () => { if (n.lab) { close(); window.open("https://olabcria.art/#projetos", "_blank", "noopener"); return; } setNeed(n.id); close(); document.getElementById("works").scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "start" }); } },
+          h("span", { class: "need-ic", html: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${n.ic}</svg>` }), h("span", {}, n.label, n.lab ? h("small", {}, "Abre o portfólio do LAB cri@") : null))))));
     document.body.append(dlg);
     const open = () => { prev.el = document.activeElement; dlg.hidden = false; document.body.classList.add("need-on"); document.documentElement.classList.add("need-lock"); requestAnimationFrame(() => dlg.classList.add("show")); document.addEventListener("keydown", esc); setTimeout(() => dlg.querySelector(".need-card")?.focus({ preventScroll: true }), 300); };
     document.getElementById("needAgain")?.addEventListener("click", open);
@@ -180,7 +180,7 @@
 
   function works(data) {
     const box = document.getElementById("works"), filters = document.getElementById("filters");
-    const creative = data.list.filter((p) => p.section === "creative" && !p.parent);
+    const creative = data.list.filter((p) => p.section === "creative" && !p.parent && !p.offHome);
     box.replaceChildren(...creative.map((p) => card(p, data)));
     const tabs = [{ id: "", label: "Todos" }, ...data.base.fronts];
     const set = (id) => {
@@ -213,7 +213,7 @@
 
   /* pesquisa acadêmica e mediações: cards próprios, fora do filtro de frentes */
   function academia(data) {
-    const items = data.list.filter((p) => p.section === "academia");
+    const items = data.list.filter((p) => p.section === "academia" && !p.offHome);
     const sec = document.getElementById("academia");
     if (!sec) return;
     sec.hidden = !items.length;
@@ -355,12 +355,14 @@
     if (!c) return;
     const hh = c.hero || {};
     const setT = (id, v) => { const el = document.getElementById(id); if (el && v) el.textContent = v; };
-    setT("heroTitle", hh.title); setT("heroHand", hh.hand); setT("heroLead", hh.lead);
+    // textos salvos antes da divisão com o LAB (v3) falavam de sites e sistemas: valem os do HTML até salvar de novo no Studio
+    const V3 = hh.v === 3;
+    setT("heroTitle", hh.title); setT("heroHand", hh.hand); if (V3) setT("heroLead", hh.lead);
     // a carinha ;) ou :) do fim da frase ganha a cor de destaque (azul no claro, verde no escuro)
-    if (hh.sub) document.getElementById("heroSub").replaceChildren(...String(hh.sub).split(/(\s*[;:]-?[)D]\s*$)/).filter(Boolean).map((t) => (/^\s*[;:]-?[)D]\s*$/.test(t) ? h("em", {}, " " + t.trim()) : t)));
+    if (V3 && hh.sub) document.getElementById("heroSub").replaceChildren(...String(hh.sub).split(/(\s*[;:]-?[)D]\s*$)/).filter(Boolean).map((t) => (/^\s*[;:]-?[)D]\s*$/.test(t) ? h("em", {}, " " + t.trim()) : t)));
     if (hh.photo?.key) { const ph = document.getElementById("heroPhoto"); if (ph) { ph.src = media(hh.photo); ph.removeAttribute("width"); ph.removeAttribute("height"); ph.alt = hh.photoAlt || "Gustavo Elian"; const st = focusStyle(hh.photo); if (st) ph.setAttribute("style", st); } }
     // os balões só seguem o Studio depois de salvos na versão comercial (v2); antes disso ficam os serviços do HTML
-    (hh.cardsV === 2 ? hh.cards || [] : []).forEach((cd, i) => {
+    (V3 ? hh.cards || [] : []).forEach((cd, i) => {
       const el = document.querySelector(`.datum.d${i + 1}`); if (!el || !cd.title) return;
       const isNext = el.classList.contains("next");
       const k = isNext && /^doutorado$/i.test(cd.k || "") ? "Processo seletivo do Doutorado" : cd.k;
@@ -370,8 +372,8 @@
     });
     heroCards();
     const svc = document.querySelectorAll("#services .svc");
-    (c.services || []).forEach((x, i) => { if (!svc[i]) return; svc[i].querySelector("h3").textContent = x.title; svc[i].querySelector("p").textContent = x.text; });
-    if (!c.about || c.about.v !== 2) return;
+    (V3 ? c.services || [] : []).forEach((x, i) => { if (!svc[i]) return; svc[i].querySelector("h3").textContent = x.title; svc[i].querySelector("p").textContent = x.text; });
+    if (!c.about || c.about.v !== 3) return;
     const set = (id, v) => { const el = document.getElementById(id); if (el && v) el.textContent = v; };
     set("sobre-h", c.about.title); set("aboutYears", c.about.years); set("aboutYearsLabel", c.about.yearsLabel); set("aboutCap", c.about.caption);
     if (c.about.photos?.length) aboutSlides(c.about.photos);
