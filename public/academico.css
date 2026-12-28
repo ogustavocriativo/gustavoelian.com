@@ -84,7 +84,7 @@
 .acv-tl .cr b{font-size:clamp(28px,4vw,38px);font-weight:600;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
 .acv-tl .cr span,.acv-tl .cr small{font-size:var(--t-xs);color:var(--ink-2)}
 .acv-tl .cr small{display:block;margin-top:8px;line-height:1.35;text-wrap:balance}
-@media(max-width:560px){.acv-tl .hd{gap:14px}.acv-tl .cr{width:104px;padding-left:14px}}
+@media(max-width:560px){.acv-tl .hd{gap:12px}.acv-tl .cr{width:112px;padding-left:12px}.acv-tl .cr b{font-size:25px}}
 .acv-tl .note{margin:6px 0 0;color:var(--ink-2);font-size:var(--t-sm);line-height:1.55}
 .acv-tl .thesis{margin:10px 0 0;padding:12px 16px;border-radius:14px;background:var(--card);font-size:var(--t-sm);line-height:1.5}
 .acv-tl .thesis small{display:block;color:var(--ink-2);font-size:var(--t-xs);margin-bottom:2px}
