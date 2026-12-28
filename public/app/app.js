@@ -2108,6 +2108,7 @@ async function renderAcademico() {
     h("div", { class: "pf-sec-h" }, h("strong", {}, x.level || `Formação ${i + 1}`), tools(c.formacao, i, drawFm)),
     h("div", { class: "r2" }, f("Nível e curso", inp(x, "level", { placeholder: "Ex.: Mestrado em História Social" })), f("Período", inp(x, "years", { placeholder: "2025–2026" }))),
     f("Instituição", inp(x, "org")),
+    h("div", { class: "r2" }, f("Coeficiente (de 0 a 100)", inp(x, "grade", { placeholder: "Ex.: 96,0" })), f("Nome do coeficiente", inp(x, "gradeLabel", { placeholder: "Coeficiente de rendimento" }))),
     f("Título do trabalho", inp(x, "thesis", { rows: 2 }, "textarea")),
     f("Observação", inp(x, "note", { placeholder: "Ex.: Orientação: Prof. Dr. …" })),
     h("div", { class: "f" }, h("span", {}, "Logos"), h("div", { class: "btns" }, ...Object.entries(ACAD_LOGOS).map(([k, v]) => { x.logos ||= []; return h("label", { class: "chk", style: "display:flex;gap:6px;align-items:center;min-height:44px;margin-right:10px" }, h("input", { type: "checkbox", checked: x.logos.includes(k), onchange: (e) => { x.logos = e.target.checked ? [...x.logos, k] : x.logos.filter((y) => y !== k); touch(); } }), v); }))))),

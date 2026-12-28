@@ -181,7 +181,8 @@
         return fig;
       })), `${palco.reduce((n, x) => n + 1 + (x.more?.length || 0), 0)} fotos`);
       if (t === "formacao") return sec(t, "Formação acadêmica", h("ol", { class: "acv-tl" }, ...d.formacao.map((f) => h("li", {},
-        h("span", { class: "yrs" }, f.years), h("h3", {}, f.level), h("div", { class: "org" }, f.org), f.note ? h("p", { class: "note" }, f.note) : null,
+        h("div", { class: "hd" }, h("div", {}, h("span", { class: "yrs" }, f.years), h("h3", {}, f.level), h("div", { class: "org" }, f.org)),
+          f.grade ? h("div", { class: "cr" }, h("p", {}, h("b", {}, f.grade), h("span", {}, " / 100")), h("small", {}, f.gradeLabel || "Coeficiente de rendimento")) : null), f.note ? h("p", { class: "note" }, f.note) : null,
         f.thesis ? h("div", { class: "thesis" }, h("small", {}, /Doutorado/.test(f.level) ? "Projeto de tese" : /Mestrado/.test(f.level) ? "Dissertação" : "Trabalho de conclusão"), f.thesis) : null,
         f.logos.length ? h("div", { class: "logos" }, ...f.logos.map((x) => logo(x, 34))) : null))));
       const list = of(t);

@@ -30,7 +30,7 @@ export function cleanAcademic(b: any) {
       bio: str(p.bio, 2000), citation: str(p.citation, 300), lines: list(p.lines, 10, 60),
     },
     formacao: (Array.isArray(b?.formacao) ? b.formacao : []).slice(0, 12).map((f: any) => ({
-      level: str(f.level, 140), org: str(f.org, 160), years: str(f.years, 40), note: str(f.note, 300), thesis: str(f.thesis, 300), logos: logos(f.logos),
+      level: str(f.level, 140), org: str(f.org, 160), years: str(f.years, 40), note: str(f.note, 300), thesis: str(f.thesis, 300), grade: str(f.grade, 6), gradeLabel: str(f.gradeLabel, 40), logos: logos(f.logos),
     })).filter((f: any) => f.level),
     palco: (Array.isArray(b?.palco) ? b.palco : []).slice(0, 24).map((x: any) => ({ src: url(x.src), media: media(x.media), more: (Array.isArray(x.more) ? x.more : []).map((m: any) => (typeof m === "string" ? url(m) : media(m))).filter(Boolean).slice(0, 8), caption: str(x.caption, 160) })).filter((x: any) => x.src || x.media),
     items: (Array.isArray(b?.items) ? b.items : []).slice(0, 300).map((i: any) => ({
@@ -66,8 +66,8 @@ export const DEFAULT_ACADEMIC = cleanAcademic({
   },
   formacao: [
     { level: "Doutorado em Comunicação", org: "PPGCom · Faculdade de Comunicação Social · UERJ", years: "2027–", note: "Linha Tecnologias de Comunicação e Cultura.", thesis: "O tempo profundo da veridicção: uma anarqueologia entre mídia oitocentista e a dadosfera eleitoral contemporânea", logos: ["uerj", "fcs", "ppgcom"] },
-    { level: "Mestrado em História Social", org: "PPGH · Universidade Estadual de Montes Claros", years: "2025–2026", note: "Título obtido com a defesa da dissertação em 10 de dezembro de 2026. Orientação: Prof. Dr. César Henrique de Queiroz Porto.", thesis: "Performances semióticas na imprensa: signos intencionados pela Gazeta de Notícias na transição do Império à República (1888-1890)", logos: ["unimontes", "ppgh"] },
-    { level: "Comunicação Social · Publicidade e Propaganda", org: "Afya Montes Claros", years: "2020–2023", note: "Orientação: Prof. Dr. Gustavo Souza Santos.", thesis: "Projetos de país e identidade nacional em disputa: uma análise semiótica das eleições presidenciais de 2022", logos: ["afyapp"] },
+    { level: "Mestrado em História Social", org: "PPGH · Universidade Estadual de Montes Claros", years: "2025–2026", note: "Título obtido com a defesa da dissertação em 10 de dezembro de 2026. Orientação: Prof. Dr. César Henrique de Queiroz Porto.", thesis: "Performances semióticas na imprensa: signos intencionados pela Gazeta de Notícias na transição do Império à República (1888-1890)", grade: "96,0", gradeLabel: "Coeficiente de rendimento", logos: ["unimontes", "ppgh"] },
+    { level: "Comunicação Social · Publicidade e Propaganda", org: "Afya Montes Claros", years: "2020–2023", note: "Orientação: Prof. Dr. Gustavo Souza Santos.", thesis: "Projetos de país e identidade nacional em disputa: uma análise semiótica das eleições presidenciais de 2022", grade: "85,7", gradeLabel: "Média geral do curso", logos: ["afyapp"] },
   ],
   palco: [
     { src: "/img/alcar.jpg", caption: "IX ALCAR Sudeste · ECO/UFRJ, 2026 · A invenção visual da República" },
