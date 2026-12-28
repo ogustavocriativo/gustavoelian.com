@@ -1488,7 +1488,7 @@ async function renderPortfolioList() {
       h("div", { class: "gap24" }),
       secH(`Pesquisa acadêmica e mediações · ${ac.length}`), ...(ac.length ? ac.map((id) => row(id, ac)) : [h("p", { class: "hint" }, "Nenhum item. Em um projeto, escolha \"Pesquisa e mediações\" em Onde aparece.")]),
       h("div", { class: "gap24" }),
-      secH(`Extracurriculares e universitários · ${un.length}`), ...(un.length ? un.map((id) => row(id, un)) : [h("p", { class: "hint" }, "Nenhum item. Em um projeto, escolha \"Universitários\" em Onde aparece.")]),
+      secH(`Eventos e universitários · ${un.length}`), ...(un.length ? un.map((id) => row(id, un)) : [h("p", { class: "hint" }, "Nenhum item. Em um projeto, escolha \"Universitários\" em Onde aparece.")]),
       h("div", { class: "gap24" }),
       secH(`Lista de experiência · ${ls.length}`), ...(ls.length ? ls.map((id) => row(id, ls)) : [h("p", { class: "hint" }, "Nenhum item. Em um projeto, escolha \"Lista de experiência\" em Onde aparece.")]));
   };
@@ -1500,7 +1500,7 @@ async function renderPortfolioList() {
     const chips = h("div", { class: "chips" }, ...catalog.fronts.map((f) => { const b = h("button", { class: "chip" + (picked.has(f.id) ? " on" : ""), type: "button", "aria-pressed": String(picked.has(f.id)), onclick: () => { picked.has(f.id) ? picked.delete(f.id) : picked.add(f.id); b.classList.toggle("on"); b.setAttribute("aria-pressed", String(picked.has(f.id))); } }, f.label); return b; }));
     let section = "creative";
     const segSec = h("div", { class: "seg", role: "radiogroup", "aria-label": "Onde aparece" });
-    const drawSeg = () => segSec.replaceChildren(...[["creative", "Projetos criativos"], ["academia", "Pesquisa e mediações"], ["universitario", "Universitários"], ["list", "Lista de experiência"]].map(([k, l]) => h("button", { type: "button", role: "radio", "aria-checked": String(section === k), class: section === k ? "on" : "", onclick: () => { section = k; drawSeg(); } }, l)));
+    const drawSeg = () => segSec.replaceChildren(...[["creative", "Projetos criativos"], ["academia", "Pesquisa e mediações"], ["universitario", "Eventos e universitários"], ["list", "Lista de experiência"]].map(([k, l]) => h("button", { type: "button", role: "radio", "aria-checked": String(section === k), class: section === k ? "on" : "", onclick: () => { section = k; drawSeg(); } }, l)));
     drawSeg();
     sheet("Novo projeto", (close) => [
       h("label", { class: "f" }, h("span", {}, "Nome"), t), h("div", { class: "f" }, h("span", {}, "Onde aparece"), segSec), h("div", { class: "f" }, h("span", {}, "Frentes"), chips),
@@ -1765,7 +1765,7 @@ async function renderPortfolioEdit(id) {
     h("input", { type: "checkbox", role: "switch", checked: !!e.topicOnly, onchange: (ev) => { e.topicOnly = ev.target.checked; touch(); } }));
   topicSw.hidden = curSec() !== "list";
   const placeSec = h("section", { class: "form-card glass" }, h("h2", {}, "Onde aparece no site"),
-    seg({ creative: "Projetos criativos", academia: "Pesquisa e mediações", universitario: "Universitários", list: "Lista de experiência" }, curSec(), (k) => { e.section = k; topicSw.hidden = k !== "list"; touch(); }, "Vitrine"),
+    seg({ creative: "Projetos criativos", academia: "Pesquisa e mediações", universitario: "Eventos e universitários", list: "Lista de experiência" }, curSec(), (k) => { e.section = k; topicSw.hidden = k !== "list"; touch(); }, "Vitrine"),
     h("p", { class: "hint" }, "Projetos criativos viram cards com imagem. Pesquisa e mediações tem seção própria na página inicial (eventos científicos, talks, aulas). A lista de experiência mostra tópicos compactos."),
     topicSw);
   const cardSec = h("section", { class: "form-card glass" }, h("h2", {}, "Card do projeto"),
