@@ -275,6 +275,7 @@ async function renderHome() {
   shell({ title: `${hello}, Gustavo`, eyebrow: now.toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" }), actions: headerActions(), fab: fabNew() },
     hero, h("div", { style: "height:10px" }), tiles,
     h("a", { class: "todo glass", href: "#/previas", style: "margin-top:10px" }, h("span", { class: "ic" }, icon("eye")), h("div", {}, h("p", {}, "Prévias para clientes"), h("small", {}, "Suba um .zip e mande o link de visualização e aprovação")), h("span", { class: "go" }, icon("chev"))),
+    h("a", { class: "todo glass", href: "#/briefings", style: "margin-top:10px" }, h("span", { class: "ic" }, icon("chat")), h("div", {}, h("p", {}, "Briefings"), h("small", {}, "Respostas dos clientes sobre a marca")), h("span", { class: "go" }, icon("chev"))),
     secH("Precisa de você"), todoBox,
     secH("Atividade recente", h("a", { href: "#/atividade" }, "Ver tudo")),
     recent.length ? h("div", { class: "glass card" }, ...recent.map((e) => evRow(e, true))) : emptyState("As interações dos clientes aparecem aqui."));
@@ -531,6 +532,22 @@ async function renderPreviews() {
     h("button", { class: "btn primary block", type: "button", onclick: () => zipSheet(null, redraw) }, icon("plus"), "Nova prévia a partir de um .zip"),
     h("p", { class: "hint", style: "margin:2px 2px 6px" }, "Sobe o projeto aqui e manda o link. O cliente vê no navegador e aprova ou pede ajustes pela barra no rodapé. Sem deploy e sem gastar crédito do Netlify."),
     ...(list.length ? list.map((p) => previewCard(p, redraw)) : [emptyState("Nenhuma prévia ainda. Suba o .zip do projeto para gerar o primeiro link.")]));
+}
+
+/* ================= briefings (respostas do cliente sobre a marca) ================= */
+async function renderBriefings() {
+  loading("Briefings");
+  const list = await api("/api/briefings");
+  shell({ title: "Briefings", back: "#/", actions: headerActions() },
+    ...(list.length ? list.map((b) => h("section", { class: "glass card", style: "display:grid;gap:12px" },
+      h("div", { style: "display:flex;gap:10px;align-items:flex-start;justify-content:space-between" },
+        h("div", { style: "min-width:0;flex:1" }, h("strong", { style: "display:block;font-weight:500" }, b.cliente || b.slug),
+          h("div", { class: "faint", style: "font-size:var(--t-sm)" }, `${b.titulo || "Briefing"} · ${when(b.atualizadoEm)}`)),
+        h("span", { class: "pill " + (b.enviadoEm ? "ok" : "info") }, b.enviadoEm ? "Enviado" : `Na etapa ${b.etapa} de 13`)),
+      h("div", { class: "btns grid2" },
+        h("a", { class: "btn primary", href: b.link, target: "_blank", rel: "noopener" }, icon("eye"), "Ver respostas"),
+        h("button", { class: "btn danger", type: "button", onclick: () => confirmSheet("Apagar respostas?", "As respostas deste briefing são removidas de vez.", "Apagar", async () => { await api(`/api/briefing/${b.slug}/${b.id}`, { method: "DELETE" }); toast("Respostas apagadas"); renderBriefings(); }) }, icon("trash"), "Apagar"))))
+      : [emptyState("Nenhuma resposta ainda. Mande o link do briefing ao cliente e as respostas aparecem aqui.")]));
 }
 
 /* ================= propostas ================= */
@@ -2374,6 +2391,7 @@ async function route() {
     if (r === "/contratos") return await renderContracts();
     if (r === "/financeiro") return await renderFinance();
     if (r === "/previas") return await renderPreviews();
+    if (r === "/briefings") return await renderBriefings();
     if (r === "/servicos") return await renderServices();
     if (r === "/atividade" || r === "/inbox") return await renderInbox();
     if (r === "/ajustes") return await renderSettings();

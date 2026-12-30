@@ -8,6 +8,7 @@ import * as m_client from "../netlify/functions/client.mts";
 import * as m_emails from "../netlify/functions/emails.mts";
 import * as m_reviews from "../netlify/functions/reviews.mts";
 import * as m_academic from "../netlify/functions/academic.mts";
+import * as m_briefing from "../netlify/functions/briefing.mts";
 import { requestDueReviews } from "../netlify/lib/reviews.mts";
 import { sendDueReminders } from "../netlify/lib/charge-reminders.mts";
 import * as m_clientlogo from "../netlify/functions/clientlogo.mts";
@@ -33,7 +34,7 @@ import * as m_signing from "../netlify/functions/signing-api.mts";
 import { checkGoogleSignatures, recoverStuckSigning, sendPendingFichas } from "../netlify/lib/signing.mts";
 import { runHealth } from "../netlify/lib/health.mts";
 import ogEdge from "../netlify/edge-functions/proposta-og.ts";
-const MODS: any[] = [m_auth,m_charges,m_client,m_clientlogo,m_delivery,m_files,m_google,m_history,m_inbox,m_infinitepay,m_manage,m_og,m_pay,m_pdf,m_portfolio,m_preview,m_previews,m_public,m_quotes,m_review,m_settings,m_emailimg,m_signing,m_emails,m_reviews,m_academic];
+const MODS: any[] = [m_auth,m_charges,m_client,m_clientlogo,m_delivery,m_files,m_google,m_history,m_inbox,m_infinitepay,m_manage,m_og,m_pay,m_pdf,m_portfolio,m_preview,m_previews,m_public,m_quotes,m_review,m_settings,m_emailimg,m_signing,m_emails,m_reviews,m_academic,m_briefing];
 
 // ---------- rotas: os mesmos caminhos do netlify (config.path) ----------
 type Route = { re: RegExp; keys: string[]; score: number; mod: any };
